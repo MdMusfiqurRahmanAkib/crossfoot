@@ -12,17 +12,21 @@ To *crossfoot* is an accounting term: add a table down and across, and see wheth
 - **PDF against PDF, PDF against Excel.** Two sets of documents are compared row by row: different amounts, mistyped numbers, missing entries.
 - **Runs on your own machine.** OCR, extraction and search need no external service. A language model can be connected for difficult pages.
 
+**[Try the demo](https://mdmusfiqurrahmanakib.github.io/crossfoot/demo.html)**, a recording of the sample documents that opens in the browser with nothing to install. The [walkthrough video](docs/walkthrough.mp4) shows the live system in just under three minutes.
+
 ## Start
 
 You need [Docker](https://docs.docker.com/get-docker/) with Compose. Then:
 
 ```bash
-git clone <this repository>
+git clone https://github.com/MdMusfiqurRahmanAkib/crossfoot.git
 cd crossfoot
 docker compose up --build
 ```
 
 Open <http://localhost:8080> and drop the files from [`samples/`](samples/CONTENTS.md) on the page. API documentation is at <http://localhost:8000/api/docs> when running without Docker, or through the web port at <http://localhost:8080/api/docs>.
+
+It also runs on GitHub without installing anything: open the repository in a Codespace (**Code**, **Codespaces**), run `docker compose up --build` in the terminal there, and open port 8080.
 
 Settings are optional. Copy `.env.example` to `.env` to change the number of workers, set an API key, or connect a language model.
 
@@ -51,7 +55,18 @@ Open <http://localhost:8000>. The default database address is `postgresql://cros
 3. Open **Cross-check**. Put `march-invoices.pdf` on the left and `march-register.xlsx` on the right. Five differences were planted.
 4. **Search** for "computer screens". No document contains that phrase.
 
-The [walkthrough video](docs/walkthrough.mp4) shows the same round in just under three minutes.
+## What it covers
+
+| Task | Where | Notes |
+|---|---|---|
+| Read PDF, JPG, PNG, TIFF, XLSX, XLS, CSV | [`ingest/`](backend/crossfoot/ingest) | OCR for scans and photos, many pages, many sheets, damaged files explained |
+| Extract the invoice fields and line items | [`extract/`](backend/crossfoot/extract) | structured JSON, each value with its source and a confidence |
+| Validate | [`validate.py`](backend/crossfoot/validate.py) | missing fields, sums, duplicates, odd dates, review flags |
+| Compare PDF with PDF and PDF with Excel | [`reconcile.py`](backend/crossfoot/reconcile.py) | row by row, with the difference stated |
+| API and background processing | [`api/`](backend/crossfoot/api), [`worker.py`](backend/crossfoot/worker.py) | queue in PostgreSQL, retries, recovery after a crash |
+| Database and search | [`migrations/`](backend/crossfoot/migrations), [`search.py`](backend/crossfoot/search.py) | filters, keywords and meaning in one query |
+| Web interface | [`frontend/`](frontend/src) | upload, progress, review, search, cross-check |
+| Tests and evaluation | [`tests/`](backend/tests), [`evaluation/`](backend/evaluation) | measured on real and generated documents |
 
 ## Results
 
@@ -82,6 +97,7 @@ Files are stored by the API and read by background workers, page by page. Every 
 | [Database](docs/database.md) | schema and the reasons behind it |
 | [API](docs/api.md) | endpoints and examples |
 | [Evaluation](docs/evaluation.md) | measured accuracy, speed, failures |
+| [Models and prompt](docs/models.md) | what runs inside the product, and the prompt of the optional step |
 
 ## Tests
 
@@ -90,7 +106,7 @@ cd backend && pytest            # needs PostgreSQL with pgvector, see XF_TEST_DA
 cd frontend && npm test
 ```
 
-207 backend tests cover file detection, PDF, OCR, spreadsheets, extraction, the language model step, validation, cross-checking, the queue and the API, including workers that die halfway. 18 frontend tests cover the review screen. The last results are in [`docs/test-results.txt`](docs/test-results.txt).
+207 backend tests cover file detection, PDF, OCR, spreadsheets, extraction, the language model step, validation, cross-checking, the queue and the API, including workers that die halfway. 19 frontend tests cover the review screen and the formatting. The last results are in [`docs/test-results.txt`](docs/test-results.txt).
 
 ## Layout
 
@@ -104,6 +120,7 @@ backend/crossfoot/
   api/          REST endpoints
 backend/evaluation/   generated documents, training, measuring, report
 frontend/src/         the web page
+frontend/demo/        makes docs/demo.html from a running system
 samples/              documents to try
 ```
 

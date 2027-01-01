@@ -254,11 +254,12 @@ TOTAL                              3437    224    93%
 
 Frontend: node v22.24.0
 
- ✓ src/pages/Record.test.tsx > a corrected total is sent with the version that was open, and the finding goes away 239ms
- ✓ src/pages/Record.test.tsx > a record with open errors cannot be approved by accident 16ms
- ✓ src/pages/Record.test.tsx > a clash with another reviewer keeps the edit on screen and offers a reload 99ms
- ✓ src/pages/Record.test.tsx > an ambiguous date offers both readings 64ms
- ✓ src/pages/Record.test.tsx > marks follow the findings 0ms
+ ✓ src/pages/Record.test.tsx > a corrected total is sent with the version that was open, and the finding goes away 238ms
+ ✓ src/pages/Record.test.tsx > tabbing into an amount and typing replaces it 86ms
+ ✓ src/pages/Record.test.tsx > a record with open errors cannot be approved by accident 26ms
+ ✓ src/pages/Record.test.tsx > a clash with another reviewer keeps the edit on screen and offers a reload 95ms
+ ✓ src/pages/Record.test.tsx > an ambiguous date offers both readings 86ms
+ ✓ src/pages/Record.test.tsx > marks follow the findings 1ms
  ✓ src/pages/Record.test.tsx > a printed amount RM 1,234.50 becomes 1234.50 0ms
  ✓ src/pages/Record.test.tsx > a printed amount 1.234,50 EUR becomes 1234.50 0ms
  ✓ src/pages/Record.test.tsx > a printed amount 12,000 becomes 12000 0ms
@@ -273,6 +274,6 @@ Frontend: node v22.24.0
  ✓ src/format.test.ts > quantities lose their trailing zeros 1ms
  ✓ src/format.test.ts > progress counts pages 1ms
  Test Files  2 passed (2)
-      Tests  18 passed (18)
-   Start at  13:49:42
-   Duration  1.75s (environment 58%, tests 28%, import 10%, transform 2%)
+      Tests  19 passed (19)
+   Start at  14:49:09
+   Duration  1.75s (environment 53%, tests 36%, import 9%, transform 1%)
