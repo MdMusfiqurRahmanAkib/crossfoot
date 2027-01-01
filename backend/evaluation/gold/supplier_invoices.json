@@ -1,0 +1,13 @@
+{
+ "AmazonWebServices.pdf": {"invoice_number": "42183017", "invoice_date": "2014-08-03", "supplier_name": "Amazon Web Services", "customer_name": "iViveLabs Limited", "subtotal": "4.11", "tax": "0.00", "total": "4.11", "currency": "USD"},
+ "AzureInterior.pdf": {"invoice_number": "INV/2023/03/0008", "invoice_date": "2023-03-20", "supplier_name": "Azure Interior", "customer_name": "YourCompany, Mitchell Admin", "subtotal": "262.90", "tax": "16.94", "total": "279.84", "currency": "USD"},
+ "FlipkartInvoice.pdf": {"invoice_number": "BLR_WFLD20151000982590", "invoice_date": "2015-10-20", "supplier_name": "WS Retail Services Pvt. Ltd.", "customer_name": "Anushrut Singh", "subtotal": "278.61", "tax": "40.39", "total": "319.00", "currency": "INR"},
+ "NetpresseInvoice.pdf": {"invoice_number": "2022089083", "invoice_date": "2022-11-28", "supplier_name": "NETPRESSE", "customer_name": "ALEXINUX", "subtotal": "46.68", "tax": "9.34", "total": "56.02", "currency": "EUR"},
+ "QualityHosting.pdf": {"invoice_number": "30064443", "invoice_date": "2014-05-07", "supplier_name": "QualityHosting AG", "customer_name": "iViveLabs Ltd.", "subtotal": null, "tax": null, "total": "34.73", "currency": "EUR"},
+ "SammyMaystoneLinesTest.pdf": {"invoice_number": "invoice_number_1", "invoice_date": "2022-01-01", "supplier_name": "Sammy Maystone", "customer_name": "Taylor Riddel", "subtotal": "127.50", "tax": "0.00", "total": "127.50", "currency": "USD"},
+ "coolblue1.pdf": {"invoice_number": "993548900", "invoice_date": "2014-04-19", "supplier_name": "Coolblue B.V.", "customer_name": "Pino Bluebird", "subtotal": "593.36", "tax": "124.61", "total": "717.97", "currency": "EUR"},
+ "coolblue2.pdf": {"invoice_number": "992288600", "invoice_date": "2014-03-29", "supplier_name": "Coolblue B.V.", "customer_name": "Pino Bluebird", "subtotal": "4053.67", "tax": "851.27", "total": "4904.94", "currency": "EUR"},
+ "free_fiber.pdf": {"invoice_number": "562044387", "invoice_date": "2015-07-02", "supplier_name": "Free", "customer_name": "de Lattre Alexis", "subtotal": "24.99", "tax": "5.00", "total": "29.99", "currency": "EUR"},
+ "oyo.pdf": {"invoice_number": "IBZY2087", "invoice_date": "2017-12-31", "supplier_name": "OYO", "customer_name": "Sanjay", "subtotal": null, "tax": null, "total": "1939.00", "currency": "INR"},
+ "saeco.pdf": {"invoice_number": "VF1005193039", "invoice_date": "2022-09-08", "supplier_name": "e-Luscious Nederland B.V.", "customer_name": "Strategic Corp", "subtotal": "41.31", "tax": "8.68", "total": "49.99", "currency": "EUR"}
+}
