@@ -16,13 +16,21 @@ HERE = Path(__file__).parent
 DOCS = HERE.parents[1] / "docs"
 R = json.loads((HERE / "results/results.json").read_text())
 
-# accuracy on the test receipts in the first complete run, kept for comparison
-FIRST = {"total": 0.75, "supplier_name": 0.773, "invoice_date": 0.968}
+# Accuracy in the earlier complete runs: receipts (total, supplier, date), generated invoices (all fields)
+EARLIER = [
+    ("First", (0.750, 0.773, 0.968), 0.988, "one model for all documents"),
+    ("Second", (0.766, 0.832, 0.968), 0.964, "receipts weighted up, wrapped names joined, confidence curves per document type"),
+]
 
 NAMES = {
     "invoice_number": "Invoice number", "invoice_date": "Invoice date", "supplier_name": "Supplier", "customer_name": "Customer",
     "subtotal": "Subtotal", "tax": "Tax", "total": "Total", "currency": "Currency", "all fields": "All fields",
 }  # fmt: skip
+
+
+def rows_of(name: str) -> list[dict]:
+    with open(HERE / f"results/{name}.csv", encoding="utf-8") as f:
+        return list(csv.DictReader(f))
 
 
 def pct(x: float) -> str:
@@ -89,9 +97,21 @@ def main() -> None:
     normal = [rec, dig, scan, real, sheets]
     docs = sum(x["timing"]["documents"] for x in normal) + 2
     ok = sum(x["timing"]["status"].get("done", 0) + x["timing"]["status"].get("partial", 0) for x in normal) + 2
-    with open(HERE / "results/receipts.csv", encoding="utf-8") as f:
-        misses = [r for r in csv.DictReader(f) if r["outcome"] != "correct"]
+    misses = [r for r in rows_of("receipts") if r["outcome"] != "correct"]
     absent = sum(r["outcome"] == "blank" for r in misses)
+
+    shop = {r["document"]: r["expected"] for r in rows_of("receipts") if r["field"] == "supplier_name"}
+    totals = [(shop.get(r["document"]), r["outcome"] == "correct") for r in rows_of("receipts") if r["field"] == "total"]
+    worst, failed = Counter(name for name, good in totals if not good).most_common(1)[0]
+    others = [good for name, good in totals if name != worst]
+    history = "\n".join(
+        f"| {n} | {pct(t)} | {pct(s_)} | {pct(d)} | {pct(g)} | {w} |"
+        for n, (t, s_, d), g, w in [
+            *EARLIER,
+            ("Third, this page", tuple(rec["fields"][f]["accuracy"] for f in ("total", "supplier_name", "invoice_date")),
+             dig["fields"]["all fields"]["accuracy"], "separate models for receipts and invoices"),
+        ]
+    )  # fmt: skip
 
     def through(x):
         s = x["straight_through"]
@@ -151,9 +171,11 @@ The SROIE set (ICDAR 2019) has 626 scanned receipts from Malaysia labelled with 
 
 {fields("receipts")}
 
-Of the {len(misses)} misses, {absent} are blanks. Looking at the same kind of misses among the training receipts, the usual causes are OCR losing the decimal point of a total, a figure before tax or before rounding chosen in place of the final one, and a label that uses the registered company where the receipt leads with the brand.
+The totals are uneven. {failed} of the {sum(not good for _, good in totals)} missed totals come from one supplier, {worst.title()}, whose delivery slips have a layout nothing in the training set resembles and who makes up {pct(sum(n == worst for n, _ in totals) / len(totals))} of the test. Without it the figure would be {pct(sum(others) / len(others))}. That is what meeting an unfamiliar format looks like in practice.
 
-Released without review: {through(rec)[0]}, of which {through(rec)[1]} had a wrong value.
+Of all {len(misses)} misses, {absent} are blanks. Looking at the same kind of misses among the training receipts, the usual causes are OCR losing the decimal point of a total, a figure before tax or before rounding chosen in place of the final one, and a label that uses the registered company where the receipt leads with the brand.
+
+Released without review: {through(rec)[0]}, of which {through(rec)[1]} had a wrong value. That is too many to let receipts from unknown shops through unseen. For them the system saves typing, not checking.
 
 ## Generated invoices, unfamiliar layouts
 
@@ -179,11 +201,11 @@ Eleven PDFs from the test files of the invoice2data project, labelled by hand. T
 
 {fields("supplier_invoices")}
 
-This is the hardest set and it shows the limits. Supplier names that are only in a logo, a customer given without any label, and a bare dollar sign account for most blanks. None of the eleven was released without review.
+This is the hardest set and it shows the limits. Supplier names that are only in a logo, a customer given without any label, and a bare dollar sign account for most misses. None of the eleven was released without review.
 
 ## Spreadsheets
 
-{sheets["timing"]["documents"]} files: registers as XLSX, XLS and CSV with four separators and encodings, workbooks used as invoice forms, and one list of 5,000 rows. {sheets["rows_found"]:,} of {sheets["rows_expected"]:,} rows were found, and {pct(sheets["fields"]["all fields"]["accuracy"])} of {sheets["fields"]["all fields"]["n"]:,} cells were right. All of it took {sheets["timing"]["wall_seconds"]:.0f} seconds.
+{sheets["timing"]["documents"]} files: registers as XLSX, XLS and CSV with three separators and encodings, workbooks used as invoice forms, and one list of 5,000 rows. {sheets["rows_found"]:,} of {sheets["rows_expected"]:,} rows were found, and {sheets["fields"]["all fields"]["correct"]:,} of {sheets["fields"]["all fields"]["n"]:,} cells were right. All of it took {sheets["timing"]["wall_seconds"]:.0f} seconds.
 
 ## Long files
 
@@ -200,7 +222,7 @@ Both were made from the training templates. They test splitting and speed rather
 |---|---|---|
 {faults}
 
-Of these {sum(planted.values())} documents, {held} were sent to review. Where the matching rule did not fire, one of the figures had been left blank, which is itself a finding. On {clean} documents without a fault there {"was" if alarms == 1 else "were"} {alarms} false arithmetic alarm{"" if alarms == 1 else "s"}.
+Of these {sum(planted.values())} documents, {held} were sent to review. Where the matching rule did not fire, the record was held for another reason in all cases but {sum(planted.values()) - held}: a figure had been left blank, or, with the date removed, a different date on the page had been taken with low confidence. On {clean} documents without a fault there {"was" if alarms == 1 else "were"} {alarms} false arithmetic alarm{"" if alarms == 1 else "s"}.
 
 ## Cross-checking
 
@@ -231,6 +253,8 @@ On the real receipts, how often was a published value right, given what the syst
 |---|---|---|---|
 {calibration}
 
+Above 0.90 the claim holds. Between 0.60 and 0.80 it is too optimistic for shops it has never seen. Everything below 0.80 goes to a person for that reason.
+
 ## Time
 
 {m["workers"]} worker processes on a virtual machine with {m["cpu_count"]} cores and no GPU, all files of a set uploaded at once.
@@ -260,9 +284,18 @@ OCR is almost the whole cost of a scan. It runs on the processor and scales with
 ## What to keep in mind
 
 - The language model step has never been measured, for want of an API key. It should help most on the real supplier invoices.
-- The system changed between evaluation runs. Two early runs, stopped before the receipts, exposed faults in date handling, in the treatment of truncated images and in the scoring script. The first complete run scored {pct(FIRST["total"])} on receipt totals, {pct(FIRST["supplier_name"])} on suppliers and {pct(FIRST["invoice_date"])} on dates. The extractor was then improved using out-of-fold errors of the *training* receipts only, and everything was measured once more. That makes this the second use of the test receipts. Generated sets were drawn with new seeds each time.
 - SROIE does not label invoice numbers, tax or lines, so those are unproven on real receipts. Line items on till receipts are the weakest part, from looking at them.
 - All real documents are in Latin script.
+
+## Earlier runs
+
+Two partial runs came first. They exposed faults in date handling, in the treatment of truncated images and in the scoring script, and were stopped before the receipts. Three complete runs followed:
+
+| Run | Receipts: total | Receipts: supplier | Receipts: date | Generated invoices | System |
+|---|---|---|---|---|---|
+{history}
+
+The changes after the first run were worked out on out-of-fold errors of the *training* receipts, and the change after the second on the generated invoices, where totals had dropped. Nothing was adjusted by looking at test receipts. Still, they have now been used three times, and the next honest measurement needs new ones. Generated sets were drawn with new seeds each time.
 
 ## Running it again
 

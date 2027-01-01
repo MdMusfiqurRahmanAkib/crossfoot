@@ -32,7 +32,7 @@ All readers produce the same thing, so there is a single extractor for PDFs, pho
 
 **Candidates.** Code lists every amount, date, identifier and name that is printed. Each candidate carries about 70 features: which known labels stand to its left and above it, where it sits on the page, whether it equals the sum of two other figures, and so on. Labels are kept in six languages.
 
-**Ranker.** For every field a small gradient boosted model scores the candidates. Subtotal, tax and total are chosen together, with a mild preference for a combination that adds up. The preference is small on purpose: an invoice with a wrong total must come out with its wrong total, or validation would have nothing to report.
+**Ranker.** For every field a small gradient boosted model scores the candidates. Till receipts have models of their own for supplier, date and total. Subtotal, tax and total are chosen together, with a mild preference for a combination that adds up. The preference is small on purpose: an invoice with a wrong total must come out with its wrong total, or validation would have nothing to report.
 
 **Confidence.** Raw scores are converted into a probability on documents the scoring model had not seen. Below 0.50 the field stays empty and the best candidate is kept as a suggestion. Between 0.50 and 0.80 the value is published and flagged.
 
@@ -76,4 +76,4 @@ Records with the same normalised number are paired and compared field by field. 
 
 ## Scaling
 
-Add worker processes, then worker machines pointed at the same database and file share. OCR is the bottleneck by two orders of magnitude, and it scales with cores. The queue itself is a single indexed table. The next step, if it is ever needed, is object storage in place of the shared folder.
+Add worker processes, then worker machines pointed at the same database and file share. OCR is by far the slowest step, and it scales with cores. The queue itself is a single indexed table. The next step, if it is ever needed, is object storage in place of the shared folder.

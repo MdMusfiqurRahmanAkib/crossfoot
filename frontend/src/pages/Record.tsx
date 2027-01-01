@@ -129,7 +129,7 @@ export function RecordPage({ id }: { id: string }) {
 
       <form ref={form} onSubmit={(e) => { e.preventDefault(); save() }}>
         <div className="title">
-          <h1>{r.supplier_name ?? 'Unknown supplier'}</h1>
+          <h1>{r.supplier_name ?? 'Supplier not stated'}</h1>
           <p>{KIND[r.kind]} from <a href={`#/documents/${r.document_id}`}>{r.filename}</a>. {RECORD_STATUS[r.status]}{r.approved_by && ` by ${r.approved_by}, ${moment(r.approved_at!)}`}.</p>
         </div>
 

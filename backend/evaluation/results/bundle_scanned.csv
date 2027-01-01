@@ -1,0 +1,649 @@
+document,field,expected,extracted,outcome,confidence
+bundle-100-scanned.pdf,invoice_number,SI78067,SI78067,correct,1.0
+bundle-100-scanned.pdf,invoice_date,2023-09-26,2023-09-26,correct,0.953
+bundle-100-scanned.pdf,supplier_name,Ballard Supplies Ltd,Ballard Supplies Ltd,correct,1.0
+bundle-100-scanned.pdf,customer_name,Anchor Steel Inc.,Anchor Steel Inc,correct,1.0
+bundle-100-scanned.pdf,subtotal,70027.60,70027.60,correct,1.0
+bundle-100-scanned.pdf,tax,5777.28,5777.28,correct,1.0
+bundle-100-scanned.pdf,total,75804.88,75804.88,correct,1.0
+bundle-100-scanned.pdf,currency,SGD,SGD,correct,0.99
+bundle-100-scanned.pdf,invoice_number,2025-5878,2025-5878,correct,0.997
+bundle-100-scanned.pdf,invoice_date,2025-09-21,2025-09-21,correct,0.97
+bundle-100-scanned.pdf,supplier_name,Quarry Systems LLC,Quarry Systems LLC,correct,1.0
+bundle-100-scanned.pdf,customer_name,Armstrong & Hyde LLC,Armstrong & Hyde LLC,correct,1.0
+bundle-100-scanned.pdf,subtotal,154.13,154.13,correct,0.999
+bundle-100-scanned.pdf,tax,15.41,15.41,correct,1.0
+bundle-100-scanned.pdf,total,169.54,169.54,correct,1.0
+bundle-100-scanned.pdf,currency,USD,USD,correct,0.99
+bundle-100-scanned.pdf,invoice_number,1591,1591,correct,0.984
+bundle-100-scanned.pdf,invoice_date,2025-01-22,2025-01-22,correct,0.974
+bundle-100-scanned.pdf,supplier_name,Lewis Logistics,Lewis Logistics,correct,1.0
+bundle-100-scanned.pdf,customer_name,Quarry Foods Limited,Quarry Foods Limited,correct,0.989
+bundle-100-scanned.pdf,subtotal,613.88,613.88,correct,1.0
+bundle-100-scanned.pdf,tax,122.78,122.78,correct,1.0
+bundle-100-scanned.pdf,total,736.66,736.66,correct,1.0
+bundle-100-scanned.pdf,currency,,,correct,0.0
+bundle-100-scanned.pdf,invoice_number,A274532,A274532,correct,0.999
+bundle-100-scanned.pdf,invoice_date,2026-05-15,2026-05-15,correct,0.989
+bundle-100-scanned.pdf,supplier_name,Meridian Print Supplies Ltd,Meridian Print Supplies Ltd,correct,0.998
+bundle-100-scanned.pdf,customer_name,Smith & Foley Services,Smith & Foley Services,correct,1.0
+bundle-100-scanned.pdf,subtotal,54290.23,54290.23,correct,1.0
+bundle-100-scanned.pdf,tax,0.00,0.00,correct,0.997
+bundle-100-scanned.pdf,total,54290.23,54290.23,correct,1.0
+bundle-100-scanned.pdf,currency,USD,USD,correct,0.99
+bundle-100-scanned.pdf,invoice_number,CF-2602-414,CF-2602-414,correct,1.0
+bundle-100-scanned.pdf,invoice_date,2026-02-12,2026-02-12,correct,0.992
+bundle-100-scanned.pdf,supplier_name,Zuniga Ltd,Zuniga Ltd,correct,0.999
+bundle-100-scanned.pdf,customer_name,Kingsway Systems Inc.,Kingsway Systems Inc,correct,0.999
+bundle-100-scanned.pdf,subtotal,379367.42,379367.42,correct,0.998
+bundle-100-scanned.pdf,tax,0.00,0.00,correct,0.998
+bundle-100-scanned.pdf,total,360399.05,360399.05,correct,0.877
+bundle-100-scanned.pdf,currency,EUR,EUR,correct,0.99
+bundle-100-scanned.pdf,invoice_number,NB-2312-467,NB-2312-467,correct,0.999
+bundle-100-scanned.pdf,invoice_date,2023-12-21,2023-12-21,correct,0.982
+bundle-100-scanned.pdf,supplier_name,Marin Logistics,Marin Logistics,correct,0.998
+bundle-100-scanned.pdf,customer_name,Tideway S.A.,Tideway S.A,correct,0.999
+bundle-100-scanned.pdf,subtotal,436460.02,436460.02,correct,0.999
+bundle-100-scanned.pdf,tax,87292.00,87292.00,correct,1.0
+bundle-100-scanned.pdf,total,523752.02,523752.02,correct,1.0
+bundle-100-scanned.pdf,currency,EUR,EUR,correct,0.99
+bundle-100-scanned.pdf,invoice_number,NB-2403-663,NB-2403-663,correct,0.999
+bundle-100-scanned.pdf,invoice_date,2024-03-02,2024-03-02,correct,0.99
+bundle-100-scanned.pdf,supplier_name,Atlas Paper SARL,Atlas Paper SARL,correct,1.0
+bundle-100-scanned.pdf,customer_name,Highland SARL,Highland SARL,correct,1.0
+bundle-100-scanned.pdf,subtotal,96480.45,96480.45,correct,1.0
+bundle-100-scanned.pdf,tax,19296.09,19296.09,correct,1.0
+bundle-100-scanned.pdf,total,115776.54,115776.54,correct,1.0
+bundle-100-scanned.pdf,currency,EUR,EUR,correct,0.99
+bundle-100-scanned.pdf,invoice_number,TX-2303-802,TX-2303-802,correct,1.0
+bundle-100-scanned.pdf,invoice_date,2023-03-08,2023-03-08,correct,0.996
+bundle-100-scanned.pdf,supplier_name,Deol and Bajwa & Co.,Deol and Bajwa & Co,correct,0.998
+bundle-100-scanned.pdf,customer_name,Mohanty & Co.,Mohanty & Co,correct,0.998
+bundle-100-scanned.pdf,subtotal,6165639.40,6165639.40,correct,1.0
+bundle-100-scanned.pdf,tax,924845.91,924845.91,correct,1.0
+bundle-100-scanned.pdf,total,7090485.31,7090485.31,correct,1.0
+bundle-100-scanned.pdf,currency,INR,INR,correct,0.99
+bundle-100-scanned.pdf,invoice_number,SI23958,SI23958,correct,1.0
+bundle-100-scanned.pdf,invoice_date,2025-11-12,2025-11-12,correct,0.985
+bundle-100-scanned.pdf,supplier_name,Larkspur Paper,Larkspur Paper,correct,1.0
+bundle-100-scanned.pdf,customer_name,Delmas SAS,Delmas SAS,correct,0.998
+bundle-100-scanned.pdf,subtotal,337361.32,337361.32,correct,1.0
+bundle-100-scanned.pdf,tax,33736.13,33736.13,correct,1.0
+bundle-100-scanned.pdf,total,371097.45,371097.45,correct,1.0
+bundle-100-scanned.pdf,currency,EUR,EUR,correct,0.99
+bundle-100-scanned.pdf,invoice_number,6803,6803,correct,0.999
+bundle-100-scanned.pdf,invoice_date,2023-12-29,2023-12-29,correct,0.949
+bundle-100-scanned.pdf,supplier_name,Anchor Ltd,Anchor Ltd,correct,1.0
+bundle-100-scanned.pdf,customer_name,Anchor Textiles Services,Anchor Textiles Services,correct,1.0
+bundle-100-scanned.pdf,subtotal,2862.89,2862.89,correct,0.999
+bundle-100-scanned.pdf,tax,286.29,286.29,correct,1.0
+bundle-100-scanned.pdf,total,3149.18,3149.18,correct,1.0
+bundle-100-scanned.pdf,currency,,,correct,0.0
+bundle-100-scanned.pdf,invoice_number,2025-8878,2025-8878,correct,1.0
+bundle-100-scanned.pdf,invoice_date,2025-10-11,2025-10-11,correct,0.995
+bundle-100-scanned.pdf,supplier_name,Delta Hardware Inc.,Delta Hardware Inc,correct,0.999
+bundle-100-scanned.pdf,customer_name,Lees Group,Lees Group,correct,0.998
+bundle-100-scanned.pdf,subtotal,334182.19,334182.19,correct,1.0
+bundle-100-scanned.pdf,tax,66836.44,66836.44,correct,1.0
+bundle-100-scanned.pdf,total,401018.63,401018.63,correct,1.0
+bundle-100-scanned.pdf,currency,,,correct,0.0
+bundle-100-scanned.pdf,invoice_number,K350061,K350061,correct,0.997
+bundle-100-scanned.pdf,invoice_date,2024-03-31,2024-03-31,correct,0.987
+bundle-100-scanned.pdf,supplier_name,Hall Services,Hall Services,correct,1.0
+bundle-100-scanned.pdf,customer_name,Harvest Foods Trading Co.,Harvest Foods Trading Co,correct,1.0
+bundle-100-scanned.pdf,subtotal,25184.12,25184.12,correct,1.0
+bundle-100-scanned.pdf,tax,1435.49,1435.49,correct,0.999
+bundle-100-scanned.pdf,total,25360.40,25360.40,correct,1.0
+bundle-100-scanned.pdf,currency,MYR,MYR,correct,0.99
+bundle-100-scanned.pdf,invoice_number,6157686,6157686,correct,0.993
+bundle-100-scanned.pdf,invoice_date,2024-01-22,2024-01-22,correct,0.979
+bundle-100-scanned.pdf,supplier_name,Miller LLC,Miller LLC,correct,0.991
+bundle-100-scanned.pdf,customer_name,Riverside Catering Group,Riverside Catering Group,correct,0.999
+bundle-100-scanned.pdf,subtotal,356194.91,356194.91,correct,1.0
+bundle-100-scanned.pdf,tax,35619.49,,blank,0.118
+bundle-100-scanned.pdf,total,391826.40,391826.40,correct,1.0
+bundle-100-scanned.pdf,currency,SGD,SGD,correct,0.99
+bundle-100-scanned.pdf,invoice_number,104,104,correct,0.989
+bundle-100-scanned.pdf,invoice_date,2025-12-19,2025-12-19,correct,0.966
+bundle-100-scanned.pdf,supplier_name,Jenkins Services,Jenkins Services,correct,1.0
+bundle-100-scanned.pdf,customer_name,Kim and Gonzalez,Kim and Gonzalez,correct,0.999
+bundle-100-scanned.pdf,subtotal,5852.06,5852.06,correct,1.0
+bundle-100-scanned.pdf,tax,877.81,877.81,correct,1.0
+bundle-100-scanned.pdf,total,6729.87,6729.87,correct,1.0
+bundle-100-scanned.pdf,currency,EUR,EUR,correct,0.99
+bundle-100-scanned.pdf,invoice_number,INV-74069,INV-74069,correct,1.0
+bundle-100-scanned.pdf,invoice_date,2023-06-21,2023-06-21,correct,0.976
+bundle-100-scanned.pdf,supplier_name,Quarry Logistics Inc.,Quarry Logistics Inc,correct,1.0
+bundle-100-scanned.pdf,customer_name,North Harbour Office & Sons,North Harbour Office & Sons,correct,1.0
+bundle-100-scanned.pdf,subtotal,15419.62,15419.62,correct,1.0
+bundle-100-scanned.pdf,tax,1272.12,1272.12,correct,1.0
+bundle-100-scanned.pdf,total,16691.74,16691.74,correct,0.999
+bundle-100-scanned.pdf,currency,MYR,MYR,correct,0.99
+bundle-100-scanned.pdf,invoice_number,SI67886,SI67886,correct,1.0
+bundle-100-scanned.pdf,invoice_date,2026-03-20,2026-03-20,correct,0.989
+bundle-100-scanned.pdf,supplier_name,Union Office,Union Office,correct,0.999
+bundle-100-scanned.pdf,customer_name,Halcyon GmbH & Co. KG,Halcyon GmbH & Co. KG,correct,1.0
+bundle-100-scanned.pdf,subtotal,28251.76,28251.76,correct,1.0
+bundle-100-scanned.pdf,tax,5367.83,5367.83,correct,1.0
+bundle-100-scanned.pdf,total,33619.59,33619.59,correct,1.0
+bundle-100-scanned.pdf,currency,EUR,EUR,correct,0.99
+bundle-100-scanned.pdf,invoice_number,B867118,B867118,correct,0.996
+bundle-100-scanned.pdf,invoice_date,2025-02-27,2025-02-27,correct,0.991
+bundle-100-scanned.pdf,supplier_name,Padma Print Trading Co.,Padma Print Trading Co,correct,1.0
+bundle-100-scanned.pdf,customer_name,Anchor Trading Co.,Anchor Trading Co,correct,1.0
+bundle-100-scanned.pdf,subtotal,141853.49,141853.49,correct,0.999
+bundle-100-scanned.pdf,tax,20214.12,20214.12,correct,0.998
+bundle-100-scanned.pdf,total,154974.94,154974.94,correct,1.0
+bundle-100-scanned.pdf,currency,GBP,GBP,correct,0.99
+bundle-100-scanned.pdf,invoice_number,TX-2511-906,TX-2511-906,correct,0.998
+bundle-100-scanned.pdf,invoice_date,2025-11-29,2025-11-29,correct,0.717
+bundle-100-scanned.pdf,supplier_name,Ryan Group,Ryan Group,correct,1.0
+bundle-100-scanned.pdf,customer_name,White Inc.,White Inc,correct,0.999
+bundle-100-scanned.pdf,subtotal,87463.94,87463.94,correct,1.0
+bundle-100-scanned.pdf,tax,8746.39,8746.39,correct,1.0
+bundle-100-scanned.pdf,total,96210.33,96210.33,correct,1.0
+bundle-100-scanned.pdf,currency,MYR,MYR,correct,0.99
+bundle-100-scanned.pdf,invoice_number,INV/2026/07/0266,INV/2026/07/0266,correct,0.989
+bundle-100-scanned.pdf,invoice_date,2026-07-11,2026-07-11,correct,0.94
+bundle-100-scanned.pdf,supplier_name,Davis and Smith & Sons,Davis and Smith & Sons,correct,1.0
+bundle-100-scanned.pdf,customer_name,Orchid Design Supplies Ltd,Orchid Design Supplies Ltd,correct,1.0
+bundle-100-scanned.pdf,subtotal,72.00,72.00,correct,1.0
+bundle-100-scanned.pdf,tax,5.94,5.94,correct,0.999
+bundle-100-scanned.pdf,total,77.94,77.94,correct,1.0
+bundle-100-scanned.pdf,currency,AUD,AUD,correct,0.99
+bundle-100-scanned.pdf,invoice_number,K298358,K298358,correct,0.997
+bundle-100-scanned.pdf,invoice_date,2024-08-06,2024-08-06,correct,0.979
+bundle-100-scanned.pdf,supplier_name,Sims Catering,Sims Catering,correct,1.0
+bundle-100-scanned.pdf,customer_name,Jamuna Steel,Jamuna Steel,correct,0.999
+bundle-100-scanned.pdf,subtotal,257.04,257.04,correct,1.0
+bundle-100-scanned.pdf,tax,0.00,0.00,correct,0.999
+bundle-100-scanned.pdf,total,257.04,257.04,correct,1.0
+bundle-100-scanned.pdf,currency,SGD,SGD,correct,0.99
+bundle-100-scanned.pdf,invoice_number,9191056,9191056,correct,0.999
+bundle-100-scanned.pdf,invoice_date,2025-01-03,2025-01-03,correct,0.55
+bundle-100-scanned.pdf,supplier_name,Larkspur Office Trading Co.,Larkspur Office Trading Co,correct,0.999
+bundle-100-scanned.pdf,customer_name,Jones and Kelly Supplies Ltd,Jones and Kelly Supplies Ltd,correct,0.998
+bundle-100-scanned.pdf,subtotal,22818.36,22818.36,correct,1.0
+bundle-100-scanned.pdf,tax,2281.84,2281.84,correct,1.0
+bundle-100-scanned.pdf,total,25108.95,25108.95,correct,1.0
+bundle-100-scanned.pdf,currency,,,correct,0.0
+bundle-100-scanned.pdf,invoice_number,9457143,9457143,correct,0.999
+bundle-100-scanned.pdf,invoice_date,2025-05-08,2025-05-08,correct,0.979
+bundle-100-scanned.pdf,supplier_name,Maple Logistics Ltd,Maple Logistics Ltd,correct,1.0
+bundle-100-scanned.pdf,customer_name,Pioneer Builders,Pioneer Builders,correct,1.0
+bundle-100-scanned.pdf,subtotal,7672.46,7672.46,correct,1.0
+bundle-100-scanned.pdf,tax,460.35,460.35,correct,1.0
+bundle-100-scanned.pdf,total,8132.81,8132.81,correct,1.0
+bundle-100-scanned.pdf,currency,MYR,MYR,correct,0.99
+bundle-100-scanned.pdf,invoice_number,SI57224,SI57224,correct,0.999
+bundle-100-scanned.pdf,invoice_date,2025-11-06,2025-11-06,correct,0.978
+bundle-100-scanned.pdf,supplier_name,Hill Supplies Ltd,Hill Supplies Ltd,correct,1.0
+bundle-100-scanned.pdf,customer_name,Foxglove Trading Co.,Foxglove Trading Co,correct,1.0
+bundle-100-scanned.pdf,subtotal,10602.88,10602.88,correct,1.0
+bundle-100-scanned.pdf,tax,0.00,0.00,correct,1.0
+bundle-100-scanned.pdf,total,10614.88,10614.88,correct,1.0
+bundle-100-scanned.pdf,currency,MYR,MYR,correct,0.99
+bundle-100-scanned.pdf,invoice_number,INV/2023/01/0777,INV/2023/01/0777,correct,0.999
+bundle-100-scanned.pdf,invoice_date,2023-01-26,2023-01-26,correct,0.987
+bundle-100-scanned.pdf,supplier_name,Wood Ltd,Wood Ltd,correct,0.979
+bundle-100-scanned.pdf,customer_name,Meridian Ltd,Meridian Ltd,correct,1.0
+bundle-100-scanned.pdf,subtotal,299309.15,299309.15,correct,1.0
+bundle-100-scanned.pdf,tax,59861.83,59861.83,correct,1.0
+bundle-100-scanned.pdf,total,359170.98,359170.98,correct,1.0
+bundle-100-scanned.pdf,currency,AUD,AUD,correct,0.99
+bundle-100-scanned.pdf,invoice_number,108184,108184,correct,0.993
+bundle-100-scanned.pdf,invoice_date,2024-12-08,2024-12-08,correct,0.989
+bundle-100-scanned.pdf,supplier_name,Orchid Logistics Supplies Ltd,Orchid Logistics Supplies Ltd,correct,1.0
+bundle-100-scanned.pdf,customer_name,Kline Ltd,Kline Ltd,correct,1.0
+bundle-100-scanned.pdf,subtotal,19264.87,19264.87,correct,1.0
+bundle-100-scanned.pdf,tax,1444.87,1444.87,correct,1.0
+bundle-100-scanned.pdf,total,20709.74,20709.74,correct,1.0
+bundle-100-scanned.pdf,currency,AUD,AUD,correct,0.99
+bundle-100-scanned.pdf,invoice_number,INV-44852,INV-44852,correct,0.999
+bundle-100-scanned.pdf,invoice_date,2023-02-13,2023-02-13,correct,0.976
+bundle-100-scanned.pdf,supplier_name,Williams Services,Williams Services,correct,1.0
+bundle-100-scanned.pdf,customer_name,Union Services,Union Services,correct,1.0
+bundle-100-scanned.pdf,subtotal,65589.38,65589.38,correct,1.0
+bundle-100-scanned.pdf,tax,3279.47,3279.47,correct,1.0
+bundle-100-scanned.pdf,total,68868.85,68868.85,correct,1.0
+bundle-100-scanned.pdf,currency,SGD,SGD,correct,0.99
+bundle-100-scanned.pdf,invoice_number,6582091,6582091,correct,0.995
+bundle-100-scanned.pdf,invoice_date,2023-06-30,2023-06-30,correct,0.991
+bundle-100-scanned.pdf,supplier_name,Lawrence,Lawrence,correct,0.978
+bundle-100-scanned.pdf,customer_name,Burke and Liu Services,Burke and Liu Services,correct,1.0
+bundle-100-scanned.pdf,subtotal,283072.62,283072.62,correct,1.0
+bundle-100-scanned.pdf,tax,0.00,0.00,correct,0.999
+bundle-100-scanned.pdf,total,283072.62,283072.62,correct,1.0
+bundle-100-scanned.pdf,currency,USD,USD,correct,0.99
+bundle-100-scanned.pdf,invoice_number,3818,3818,correct,0.998
+bundle-100-scanned.pdf,invoice_date,2026-03-30,2026-03-30,correct,0.986
+bundle-100-scanned.pdf,supplier_name,Soto Limited,Soto Limited,correct,1.0
+bundle-100-scanned.pdf,customer_name,Silverline Marine Ltd,Silverline Marine Ltd,correct,1.0
+bundle-100-scanned.pdf,subtotal,63.72,63.72,correct,1.0
+bundle-100-scanned.pdf,tax,3.19,3.19,correct,0.999
+bundle-100-scanned.pdf,total,66.91,66.91,correct,0.999
+bundle-100-scanned.pdf,currency,SGD,SGD,correct,0.99
+bundle-100-scanned.pdf,invoice_number,HQ-2307-919,HQ-2307-919,correct,1.0
+bundle-100-scanned.pdf,invoice_date,2023-07-28,2023-07-28,correct,0.993
+bundle-100-scanned.pdf,supplier_name,Tideway Builders & Co.,Tideway Builders & Co,correct,0.999
+bundle-100-scanned.pdf,customer_name,Castle Hardware & Co.,Castle Hardware & Co,correct,0.999
+bundle-100-scanned.pdf,subtotal,12640157.40,12640157.40,correct,1.0
+bundle-100-scanned.pdf,tax,632007.87,632007.87,correct,1.0
+bundle-100-scanned.pdf,total,13272165.27,13272165.27,correct,1.0
+bundle-100-scanned.pdf,currency,BDT,BDT,correct,0.99
+bundle-100-scanned.pdf,invoice_number,INV/2024/04/0813,INV/2024/04/0813,correct,0.999
+bundle-100-scanned.pdf,invoice_date,2024-04-11,2024-04-11,correct,0.55
+bundle-100-scanned.pdf,supplier_name,North Harbour Inc.,North Harbour Inc,correct,1.0
+bundle-100-scanned.pdf,customer_name,Karnaphuli Hardware Services,Karnaphuli Hardware Services,correct,1.0
+bundle-100-scanned.pdf,subtotal,58459.79,58459.79,correct,1.0
+bundle-100-scanned.pdf,tax,3507.59,3507.59,correct,1.0
+bundle-100-scanned.pdf,total,61976.13,61976.13,correct,1.0
+bundle-100-scanned.pdf,currency,,,correct,0.0
+bundle-100-scanned.pdf,invoice_number,INV-89685,INV-89685,correct,1.0
+bundle-100-scanned.pdf,invoice_date,2024-09-16,2024-09-16,correct,0.997
+bundle-100-scanned.pdf,supplier_name,Silverline Foods Group,Silverline Foods Group,correct,0.998
+bundle-100-scanned.pdf,customer_name,Huff and Burch & Sons,Huff and Burch & Sons,correct,0.999
+bundle-100-scanned.pdf,subtotal,192278.59,192278.59,correct,0.999
+bundle-100-scanned.pdf,tax,15069.83,15069.83,correct,0.999
+bundle-100-scanned.pdf,total,197734.49,197734.49,correct,1.0
+bundle-100-scanned.pdf,currency,USD,USD,correct,0.99
+bundle-100-scanned.pdf,invoice_number,TX-2605-904,TX-2605-904,correct,1.0
+bundle-100-scanned.pdf,invoice_date,2026-05-08,2026-05-08,correct,0.986
+bundle-100-scanned.pdf,supplier_name,Karnaphuli Systems Trading Co.,Karnaphuli Systems Trading Co,correct,0.995
+bundle-100-scanned.pdf,customer_name,Kelley & Parker Services,Kelley & Parker Services,correct,0.999
+bundle-100-scanned.pdf,subtotal,366805.99,366805.99,correct,0.999
+bundle-100-scanned.pdf,tax,26134.93,26134.93,correct,0.999
+bundle-100-scanned.pdf,total,374600.62,374600.62,correct,0.999
+bundle-100-scanned.pdf,currency,GBP,GBP,correct,0.99
+bundle-100-scanned.pdf,invoice_number,INV/2025/03/0080,INV/2025/03/0080,correct,1.0
+bundle-100-scanned.pdf,invoice_date,2025-03-13,2025-03-13,correct,0.986
+bundle-100-scanned.pdf,supplier_name,Griffiths Group,Griffiths Group,correct,0.999
+bundle-100-scanned.pdf,customer_name,Bluegate Group,Bluegate Group,correct,0.999
+bundle-100-scanned.pdf,subtotal,15285.31,15285.31,correct,1.0
+bundle-100-scanned.pdf,tax,0.00,0.00,correct,0.998
+bundle-100-scanned.pdf,total,15285.31,15285.31,correct,0.999
+bundle-100-scanned.pdf,currency,USD,USD,correct,0.99
+bundle-100-scanned.pdf,invoice_number,2024-5967,2024-5967,correct,1.0
+bundle-100-scanned.pdf,invoice_date,2024-01-30,2024-01-30,correct,0.982
+bundle-100-scanned.pdf,supplier_name,Tyler & Webster Group,Tyler & Webster Group,correct,0.999
+bundle-100-scanned.pdf,customer_name,Frost Supplies Ltd,Frost Supplies Ltd,correct,0.999
+bundle-100-scanned.pdf,subtotal,1468.76,1468.76,correct,1.0
+bundle-100-scanned.pdf,tax,209.30,209.30,correct,1.0
+bundle-100-scanned.pdf,total,1630.12,1630.12,correct,1.0
+bundle-100-scanned.pdf,currency,MYR,MYR,correct,0.99
+bundle-100-scanned.pdf,invoice_number,B843032,B843032,correct,1.0
+bundle-100-scanned.pdf,invoice_date,2023-07-27,2023-07-27,correct,0.985
+bundle-100-scanned.pdf,supplier_name,Halcyon Hardware & Co.,Halcyon Hardware & Co,correct,1.0
+bundle-100-scanned.pdf,customer_name,Narula & Rege Pvt. Ltd.,Narula & Rege Pvt. Ltd,correct,1.0
+bundle-100-scanned.pdf,subtotal,10913.20,10913.20,correct,1.0
+bundle-100-scanned.pdf,tax,1555.13,1555.13,correct,0.999
+bundle-100-scanned.pdf,total,11922.67,11922.67,correct,0.999
+bundle-100-scanned.pdf,currency,BDT,BDT,correct,0.99
+bundle-100-scanned.pdf,invoice_number,SI60223,SI60223,correct,1.0
+bundle-100-scanned.pdf,invoice_date,2026-06-18,2026-06-18,correct,0.975
+bundle-100-scanned.pdf,supplier_name,Courtois SARL,Courtois SARL,correct,0.985
+bundle-100-scanned.pdf,customer_name,Meridian Paper S.A.,Meridian Paper S.A,correct,1.0
+bundle-100-scanned.pdf,subtotal,236644.28,236644.28,correct,0.999
+bundle-100-scanned.pdf,tax,47328.86,47328.86,correct,1.0
+bundle-100-scanned.pdf,total,283973.14,283973.14,correct,1.0
+bundle-100-scanned.pdf,currency,EUR,EUR,correct,0.99
+bundle-100-scanned.pdf,invoice_number,NB-2511-354,NB-2511-354,correct,0.999
+bundle-100-scanned.pdf,invoice_date,2025-11-04,2025-11-04,correct,0.984
+bundle-100-scanned.pdf,supplier_name,Eastern Builders Group,Eastern Builders Group,correct,1.0
+bundle-100-scanned.pdf,customer_name,Castle Marine LLC,Castle Marine LLC,correct,1.0
+bundle-100-scanned.pdf,subtotal,29779.44,29779.44,correct,1.0
+bundle-100-scanned.pdf,tax,0.00,0.00,correct,1.0
+bundle-100-scanned.pdf,total,29779.44,29779.44,correct,1.0
+bundle-100-scanned.pdf,currency,SGD,SGD,correct,0.99
+bundle-100-scanned.pdf,invoice_number,2026-3471,2026-3471,correct,1.0
+bundle-100-scanned.pdf,invoice_date,2026-04-28,2026-04-28,correct,0.988
+bundle-100-scanned.pdf,supplier_name,Bluegate Design Ltd,Bluegate Design Ltd,correct,1.0
+bundle-100-scanned.pdf,customer_name,Perez & Hayes Ltd,Perez & Hayes Ltd,correct,1.0
+bundle-100-scanned.pdf,subtotal,3152.33,3152.33,correct,0.999
+bundle-100-scanned.pdf,tax,472.85,472.85,correct,1.0
+bundle-100-scanned.pdf,total,3625.18,3625.18,correct,1.0
+bundle-100-scanned.pdf,currency,MYR,MYR,correct,0.99
+bundle-100-scanned.pdf,invoice_number,TX-2506-548,TX-2506-548,correct,1.0
+bundle-100-scanned.pdf,invoice_date,2025-06-28,2025-06-28,correct,0.969
+bundle-100-scanned.pdf,supplier_name,Young and Perez & Sons,Young and Perez & Sons,correct,1.0
+bundle-100-scanned.pdf,customer_name,Orchid Foods Group,Orchid Foods Group,correct,1.0
+bundle-100-scanned.pdf,subtotal,63109.62,63109.62,correct,1.0
+bundle-100-scanned.pdf,tax,0.00,0.00,correct,1.0
+bundle-100-scanned.pdf,total,63109.62,63109.62,correct,1.0
+bundle-100-scanned.pdf,currency,,,correct,0.0
+bundle-100-scanned.pdf,invoice_number,SI68199,SI68199,correct,1.0
+bundle-100-scanned.pdf,invoice_date,2025-04-19,2025-04-19,correct,0.974
+bundle-100-scanned.pdf,supplier_name,Johnson and Ball,Johnson and Ball,correct,1.0
+bundle-100-scanned.pdf,customer_name,Union Inc.,Union Inc,correct,1.0
+bundle-100-scanned.pdf,subtotal,20493.30,20493.30,correct,1.0
+bundle-100-scanned.pdf,tax,1690.70,1690.70,correct,1.0
+bundle-100-scanned.pdf,total,22184.00,22184.00,correct,1.0
+bundle-100-scanned.pdf,currency,,,correct,0.0
+bundle-100-scanned.pdf,invoice_number,S166496,S166496,correct,0.997
+bundle-100-scanned.pdf,invoice_date,2025-06-22,2025-06-22,correct,0.97
+bundle-100-scanned.pdf,supplier_name,Beacon & Sons,Beacon & Sons,correct,1.0
+bundle-100-scanned.pdf,customer_name,Wilson,,blank,0.158
+bundle-100-scanned.pdf,subtotal,9844.20,9844.20,correct,1.0
+bundle-100-scanned.pdf,tax,1968.84,1968.84,correct,1.0
+bundle-100-scanned.pdf,total,11813.04,11813.04,correct,0.999
+bundle-100-scanned.pdf,currency,SGD,SGD,correct,0.99
+bundle-100-scanned.pdf,invoice_number,2025-0504,2025-0504,correct,0.999
+bundle-100-scanned.pdf,invoice_date,2025-11-10,2025-11-10,correct,0.973
+bundle-100-scanned.pdf,supplier_name,Jamuna Builders Supplies Ltd,Jamuna Builders Supplies Ltd,correct,1.0
+bundle-100-scanned.pdf,customer_name,Stewart and Hill & Sons,Stewart and Hill & Sons,correct,1.0
+bundle-100-scanned.pdf,subtotal,422.72,422.72,correct,1.0
+bundle-100-scanned.pdf,tax,34.87,34.87,correct,1.0
+bundle-100-scanned.pdf,total,457.59,457.59,correct,0.999
+bundle-100-scanned.pdf,currency,EUR,EUR,correct,0.99
+bundle-100-scanned.pdf,invoice_number,SI13049,SI13049,correct,1.0
+bundle-100-scanned.pdf,invoice_date,2023-09-27,2023-09-27,correct,0.967
+bundle-100-scanned.pdf,supplier_name,Quarry Builders SAS,Quarry Builders SAS,correct,1.0
+bundle-100-scanned.pdf,customer_name,Redbrick Packaging et Fils,Redbrick Packaging et Fils,correct,1.0
+bundle-100-scanned.pdf,subtotal,236691.12,236691.12,correct,1.0
+bundle-100-scanned.pdf,tax,23669.11,23669.11,correct,1.0
+bundle-100-scanned.pdf,total,260360.23,260360.23,correct,1.0
+bundle-100-scanned.pdf,currency,EUR,EUR,correct,0.99
+bundle-100-scanned.pdf,invoice_number,3291923,3291923,correct,0.997
+bundle-100-scanned.pdf,invoice_date,2025-12-14,2025-12-14,correct,0.989
+bundle-100-scanned.pdf,supplier_name,Sterling Logistics Limited,Sterling Logistics Limited,correct,0.999
+bundle-100-scanned.pdf,customer_name,Bridgewater Builders LLC,Bridgewater Builders LLC,correct,0.999
+bundle-100-scanned.pdf,subtotal,107822.11,107822.11,correct,1.0
+bundle-100-scanned.pdf,tax,16173.32,16173.32,correct,1.0
+bundle-100-scanned.pdf,total,123995.43,123995.43,correct,1.0
+bundle-100-scanned.pdf,currency,EUR,EUR,correct,0.99
+bundle-100-scanned.pdf,invoice_number,TX-2605-001,TX-2605-001,correct,0.999
+bundle-100-scanned.pdf,invoice_date,2026-05-22,2026-05-22,correct,0.971
+bundle-100-scanned.pdf,supplier_name,Chapman Ltd,Chapman Ltd,correct,0.999
+bundle-100-scanned.pdf,customer_name,Galloway Ltd,Galloway Ltd,correct,1.0
+bundle-100-scanned.pdf,subtotal,368123.36,368123.36,correct,1.0
+bundle-100-scanned.pdf,tax,30370.18,30370.18,correct,1.0
+bundle-100-scanned.pdf,total,398493.54,398493.54,correct,1.0
+bundle-100-scanned.pdf,currency,MYR,MYR,correct,0.99
+bundle-100-scanned.pdf,invoice_number,3783,3783,correct,0.99
+bundle-100-scanned.pdf,invoice_date,2023-03-22,2023-03-22,correct,0.979
+bundle-100-scanned.pdf,supplier_name,Tideway Design LLC,Tideway Design LLC,correct,1.0
+bundle-100-scanned.pdf,customer_name,Monsoon Logistics Trading Co.,Monsoon Logistics Trading Co,correct,1.0
+bundle-100-scanned.pdf,subtotal,37073.17,37073.17,correct,1.0
+bundle-100-scanned.pdf,tax,3058.54,3058.54,correct,1.0
+bundle-100-scanned.pdf,total,40131.71,40131.71,correct,1.0
+bundle-100-scanned.pdf,currency,AUD,AUD,correct,0.99
+bundle-100-scanned.pdf,invoice_number,SI96815,SI96815,correct,1.0
+bundle-100-scanned.pdf,invoice_date,2024-12-24,2024-12-24,correct,0.954
+bundle-100-scanned.pdf,supplier_name,Falcon Supplies Ltd,Falcon Supplies Ltd,correct,1.0
+bundle-100-scanned.pdf,customer_name,Summit Office,Summit Office,correct,0.999
+bundle-100-scanned.pdf,subtotal,1138.57,1138.57,correct,1.0
+bundle-100-scanned.pdf,tax,85.39,85.39,correct,1.0
+bundle-100-scanned.pdf,total,1223.96,1223.96,correct,0.999
+bundle-100-scanned.pdf,currency,MYR,MYR,correct,0.99
+bundle-100-scanned.pdf,invoice_number,7856,7856,correct,0.998
+bundle-100-scanned.pdf,invoice_date,2023-10-13,2023-10-13,correct,0.991
+bundle-100-scanned.pdf,supplier_name,Ironwood Builders,Ironwood Builders,correct,0.998
+bundle-100-scanned.pdf,customer_name,Monsoon,Monsoon,correct,1.0
+bundle-100-scanned.pdf,subtotal,13549.85,13549.85,correct,1.0
+bundle-100-scanned.pdf,tax,677.49,677.49,correct,0.999
+bundle-100-scanned.pdf,total,14227.34,14227.34,correct,1.0
+bundle-100-scanned.pdf,currency,,,correct,0.0
+bundle-100-scanned.pdf,invoice_number,A672226,A672226,correct,0.999
+bundle-100-scanned.pdf,invoice_date,2023-03-29,2023-03-29,correct,0.946
+bundle-100-scanned.pdf,supplier_name,Miller & Payne Ltd,Miller & Payne Ltd,correct,1.0
+bundle-100-scanned.pdf,customer_name,Vargas & Alexander Services,Vargas & Alexander Services,correct,1.0
+bundle-100-scanned.pdf,subtotal,136876.35,136876.35,correct,1.0
+bundle-100-scanned.pdf,tax,11292.30,11292.30,correct,1.0
+bundle-100-scanned.pdf,total,148168.65,148168.65,correct,1.0
+bundle-100-scanned.pdf,currency,GBP,GBP,correct,0.99
+bundle-100-scanned.pdf,invoice_number,INV/2024/08/0217,INV/2024/08/0217,correct,1.0
+bundle-100-scanned.pdf,invoice_date,2024-08-17,2024-08-17,correct,0.989
+bundle-100-scanned.pdf,supplier_name,Foxglove Foods LLC,Foxglove Foods LLC,correct,0.998
+bundle-100-scanned.pdf,customer_name,Thomas Group,Thomas Group,correct,0.994
+bundle-100-scanned.pdf,subtotal,202346.46,202346.46,correct,1.0
+bundle-100-scanned.pdf,tax,0.00,0.00,correct,0.996
+bundle-100-scanned.pdf,total,202346.46,202346.46,correct,1.0
+bundle-100-scanned.pdf,currency,USD,USD,correct,0.99
+bundle-100-scanned.pdf,invoice_number,A644400,A644400,correct,0.999
+bundle-100-scanned.pdf,invoice_date,2024-03-19,2024-03-19,correct,0.989
+bundle-100-scanned.pdf,supplier_name,Boyer & Howard Inc.,Boyer & Howard Inc,correct,0.997
+bundle-100-scanned.pdf,customer_name,Rodriguez LLC,Rodriguez LLC,correct,0.999
+bundle-100-scanned.pdf,subtotal,560872.63,560872.63,correct,1.0
+bundle-100-scanned.pdf,tax,56087.26,56087.26,correct,1.0
+bundle-100-scanned.pdf,total,616959.89,616959.89,correct,1.0
+bundle-100-scanned.pdf,currency,MYR,MYR,correct,0.99
+bundle-100-scanned.pdf,invoice_number,8492,8492,correct,0.998
+bundle-100-scanned.pdf,invoice_date,2026-02-04,2026-02-04,correct,0.985
+bundle-100-scanned.pdf,supplier_name,Monsoon Systems S.A.,Monsoon Systems S.A,correct,1.0
+bundle-100-scanned.pdf,customer_name,Evergreen Foods,Evergreen Foods,correct,0.999
+bundle-100-scanned.pdf,subtotal,245351.31,245351.31,correct,1.0
+bundle-100-scanned.pdf,tax,24535.13,24535.13,correct,1.0
+bundle-100-scanned.pdf,total,269886.44,269886.44,correct,1.0
+bundle-100-scanned.pdf,currency,EUR,EUR,correct,0.99
+bundle-100-scanned.pdf,invoice_number,SI27016,SI27016,correct,1.0
+bundle-100-scanned.pdf,invoice_date,2023-11-14,2023-11-14,correct,0.99
+bundle-100-scanned.pdf,supplier_name,Quarry Design,Quarry Design,correct,0.999
+bundle-100-scanned.pdf,customer_name,Summit Textiles Inc.,Summit Textiles Inc,correct,1.0
+bundle-100-scanned.pdf,subtotal,2255.08,2255.08,correct,1.0
+bundle-100-scanned.pdf,tax,186.04,186.04,correct,1.0
+bundle-100-scanned.pdf,total,2441.12,2441.12,correct,1.0
+bundle-100-scanned.pdf,currency,GBP,GBP,correct,0.99
+bundle-100-scanned.pdf,invoice_number,2023-3378,2023-3378,correct,0.999
+bundle-100-scanned.pdf,invoice_date,2023-09-04,2023-09-04,correct,0.982
+bundle-100-scanned.pdf,supplier_name,Riverside Office Supplies Ltd,Riverside Office Supplies Ltd,correct,1.0
+bundle-100-scanned.pdf,customer_name,Foxglove Print Group,Foxglove Print Group,correct,0.937
+bundle-100-scanned.pdf,subtotal,23360.90,23360.90,correct,0.999
+bundle-100-scanned.pdf,tax,0.00,0.00,correct,0.998
+bundle-100-scanned.pdf,total,23372.90,23372.90,correct,1.0
+bundle-100-scanned.pdf,currency,SGD,SGD,correct,0.99
+bundle-100-scanned.pdf,invoice_number,2023-0791,,blank,0.0
+bundle-100-scanned.pdf,invoice_date,2023-09-09,2023-09-09,correct,0.983
+bundle-100-scanned.pdf,supplier_name,Tideway Foods GmbH & Co. KG,Tideway Foods GmbH & Co. KG,correct,0.999
+bundle-100-scanned.pdf,customer_name,Atlas Systems GmbH,Atlas Systems GmbH,correct,1.0
+bundle-100-scanned.pdf,subtotal,45392.50,45392.50,correct,1.0
+bundle-100-scanned.pdf,tax,8624.58,8624.58,correct,1.0
+bundle-100-scanned.pdf,total,54017.08,54017.08,correct,1.0
+bundle-100-scanned.pdf,currency,EUR,EUR,correct,0.99
+bundle-100-scanned.pdf,invoice_number,INV/2023/04/0653,INV/2023/04/0653,correct,0.999
+bundle-100-scanned.pdf,invoice_date,2023-04-09,2023-04-09,correct,0.979
+bundle-100-scanned.pdf,supplier_name,Harvest Paper SARL,Harvest Paper SARL,correct,1.0
+bundle-100-scanned.pdf,customer_name,Rivière Sanchez SARL,Rivière Sanchez SARL,correct,1.0
+bundle-100-scanned.pdf,subtotal,145760.49,145760.49,correct,1.0
+bundle-100-scanned.pdf,tax,29152.10,29152.10,correct,1.0
+bundle-100-scanned.pdf,total,174912.59,174912.59,correct,1.0
+bundle-100-scanned.pdf,currency,EUR,EUR,correct,0.99
+bundle-100-scanned.pdf,invoice_number,TX-2504-817,TX-2504-817,correct,0.999
+bundle-100-scanned.pdf,invoice_date,2025-04-15,2025-04-15,correct,0.976
+bundle-100-scanned.pdf,supplier_name,Parry Inc.,Parry Inc,correct,0.996
+bundle-100-scanned.pdf,customer_name,North Harbour Foods Supplies Ltd,North Harbour Foods Supplies Ltd,correct,0.999
+bundle-100-scanned.pdf,subtotal,161875.94,161875.94,correct,1.0
+bundle-100-scanned.pdf,tax,16187.59,16187.59,correct,1.0
+bundle-100-scanned.pdf,total,178063.53,178063.53,correct,1.0
+bundle-100-scanned.pdf,currency,EUR,EUR,correct,0.99
+bundle-100-scanned.pdf,invoice_number,B190919,B190919,correct,0.999
+bundle-100-scanned.pdf,invoice_date,2025-12-30,2025-12-30,correct,0.982
+bundle-100-scanned.pdf,supplier_name,Riverside Steel & Sons,Riverside Steel & Sons,correct,1.0
+bundle-100-scanned.pdf,customer_name,Monsoon Trading Co.,Monsoon Trading Co,correct,1.0
+bundle-100-scanned.pdf,subtotal,15500.98,15500.98,correct,1.0
+bundle-100-scanned.pdf,tax,930.06,930.06,correct,1.0
+bundle-100-scanned.pdf,total,16431.04,16431.04,correct,1.0
+bundle-100-scanned.pdf,currency,USD,USD,correct,0.99
+bundle-100-scanned.pdf,invoice_number,2025-2859,2025-2859,correct,0.999
+bundle-100-scanned.pdf,invoice_date,2025-12-10,2025-12-10,correct,0.978
+bundle-100-scanned.pdf,supplier_name,Decker Ltd,Decker Ltd,correct,1.0
+bundle-100-scanned.pdf,customer_name,Elliott,Elliott,correct,0.998
+bundle-100-scanned.pdf,subtotal,79470.42,79470.42,correct,1.0
+bundle-100-scanned.pdf,tax,3973.52,3973.52,correct,1.0
+bundle-100-scanned.pdf,total,83443.94,83443.94,correct,1.0
+bundle-100-scanned.pdf,currency,,,correct,0.0
+bundle-100-scanned.pdf,invoice_number,8101,8101,correct,0.996
+bundle-100-scanned.pdf,invoice_date,2023-11-27,2023-11-27,correct,0.99
+bundle-100-scanned.pdf,supplier_name,Bluegate Electric,Bluegate Electric,correct,0.999
+bundle-100-scanned.pdf,customer_name,Summit Group,Summit Group,correct,1.0
+bundle-100-scanned.pdf,subtotal,7590.14,7590.14,correct,1.0
+bundle-100-scanned.pdf,tax,455.41,455.41,correct,1.0
+bundle-100-scanned.pdf,total,8071.05,8071.05,correct,1.0
+bundle-100-scanned.pdf,currency,EUR,EUR,correct,0.99
+bundle-100-scanned.pdf,invoice_number,9410,9410,correct,0.998
+bundle-100-scanned.pdf,invoice_date,2024-09-20,2024-09-20,correct,0.927
+bundle-100-scanned.pdf,supplier_name,Kingsway Logistics SARL,Kingsway Logistics SARL,correct,1.0
+bundle-100-scanned.pdf,customer_name,Bluegate Packaging SAS,Bluegate Packaging SAS,correct,1.0
+bundle-100-scanned.pdf,subtotal,42664.79,42664.79,correct,1.0
+bundle-100-scanned.pdf,tax,4266.48,4266.48,correct,1.0
+bundle-100-scanned.pdf,total,46931.27,46931.27,correct,1.0
+bundle-100-scanned.pdf,currency,EUR,EUR,correct,0.99
+bundle-100-scanned.pdf,invoice_number,8413610,8413610,correct,0.997
+bundle-100-scanned.pdf,invoice_date,2025-02-07,2025-02-07,correct,0.994
+bundle-100-scanned.pdf,supplier_name,Taylor Trading Co.,Taylor Trading Co,correct,1.0
+bundle-100-scanned.pdf,customer_name,O'Donnell & Davies Trading Co.,O'Donnell & Davies Trading Co,correct,1.0
+bundle-100-scanned.pdf,subtotal,162306.54,162306.54,correct,1.0
+bundle-100-scanned.pdf,tax,32461.31,32461.31,correct,1.0
+bundle-100-scanned.pdf,total,194767.85,194767.85,correct,1.0
+bundle-100-scanned.pdf,currency,GBP,GBP,correct,0.99
+bundle-100-scanned.pdf,invoice_number,INV-4279,INV-4279,correct,0.963
+bundle-100-scanned.pdf,invoice_date,2024-05-29,2024-05-29,correct,0.973
+bundle-100-scanned.pdf,supplier_name,Wood Inc.,Wood Inc,correct,0.999
+bundle-100-scanned.pdf,customer_name,Halcyon Trading Co.,Halcyon Trading Co,correct,1.0
+bundle-100-scanned.pdf,subtotal,7607.23,7607.23,correct,1.0
+bundle-100-scanned.pdf,tax,760.72,760.72,correct,1.0
+bundle-100-scanned.pdf,total,8376.70,8376.70,correct,1.0
+bundle-100-scanned.pdf,currency,EUR,EUR,correct,0.99
+bundle-100-scanned.pdf,invoice_number,INV/2024/10/0990,INV/2024/10/0990,correct,0.999
+bundle-100-scanned.pdf,invoice_date,2024-10-24,2024-10-24,correct,0.981
+bundle-100-scanned.pdf,supplier_name,Granite Marine,Granite Marine,correct,1.0
+bundle-100-scanned.pdf,customer_name,Summit Packaging,,blank,0.075
+bundle-100-scanned.pdf,subtotal,70994.16,70994.16,correct,0.992
+bundle-100-scanned.pdf,tax,0.00,0.00,correct,0.998
+bundle-100-scanned.pdf,total,67453.20,67453.20,correct,0.517
+bundle-100-scanned.pdf,currency,EUR,EUR,correct,0.99
+bundle-100-scanned.pdf,invoice_number,TX-2401-445,TX-2401-445,correct,1.0
+bundle-100-scanned.pdf,invoice_date,2024-01-03,2024-01-03,correct,0.996
+bundle-100-scanned.pdf,supplier_name,Upadhyay & Goda Pvt. Ltd.,Upadhyay & Goda Pvt. Ltd,correct,0.985
+bundle-100-scanned.pdf,customer_name,Pal & Khalsa Pvt. Ltd.,Pal & Khalsa Pvt. Ltd,correct,1.0
+bundle-100-scanned.pdf,subtotal,6670516.90,6670516.90,correct,1.0
+bundle-100-scanned.pdf,tax,1000577.54,1000577.54,correct,1.0
+bundle-100-scanned.pdf,total,7671094.44,7671094.44,correct,1.0
+bundle-100-scanned.pdf,currency,INR,INR,correct,0.99
+bundle-100-scanned.pdf,invoice_number,6082899,6082899,correct,1.0
+bundle-100-scanned.pdf,invoice_date,2024-11-13,2024-11-13,correct,0.96
+bundle-100-scanned.pdf,supplier_name,Bluegate Hardware Limited,Bluegate Hardware Limited,correct,1.0
+bundle-100-scanned.pdf,customer_name,Anchor Textiles Trading Co.,Anchor Textiles Trading Co,correct,1.0
+bundle-100-scanned.pdf,subtotal,50563.10,50563.10,correct,0.997
+bundle-100-scanned.pdf,tax,3962.88,3962.88,correct,1.0
+bundle-100-scanned.pdf,total,52006.57,52006.57,correct,1.0
+bundle-100-scanned.pdf,currency,,,correct,0.0
+bundle-100-scanned.pdf,invoice_number,SI23163,SI23163,correct,1.0
+bundle-100-scanned.pdf,invoice_date,2024-12-29,2024-12-29,correct,0.987
+bundle-100-scanned.pdf,supplier_name,Tideway Logistics,Tideway Logistics,correct,0.999
+bundle-100-scanned.pdf,customer_name,Meridian Systems KG,Meridian Systems KG,correct,1.0
+bundle-100-scanned.pdf,subtotal,155490.34,155490.34,correct,1.0
+bundle-100-scanned.pdf,tax,29543.16,29543.16,correct,1.0
+bundle-100-scanned.pdf,total,185033.50,185033.50,correct,1.0
+bundle-100-scanned.pdf,currency,EUR,EUR,correct,0.99
+bundle-100-scanned.pdf,invoice_number,4903000,4903000,correct,0.999
+bundle-100-scanned.pdf,invoice_date,2025-05-22,2025-05-22,correct,0.99
+bundle-100-scanned.pdf,supplier_name,Atlas Steel,Atlas Steel,correct,0.999
+bundle-100-scanned.pdf,customer_name,Nixon & Sons,Nixon & Sons,correct,1.0
+bundle-100-scanned.pdf,subtotal,24602.61,24602.61,correct,1.0
+bundle-100-scanned.pdf,tax,3690.39,3690.39,correct,1.0
+bundle-100-scanned.pdf,total,28293.00,28293.00,correct,1.0
+bundle-100-scanned.pdf,currency,,,correct,0.0
+bundle-100-scanned.pdf,invoice_number,SI48820,SI48820,correct,1.0
+bundle-100-scanned.pdf,invoice_date,2023-09-05,2023-05-09,wrong,0.55
+bundle-100-scanned.pdf,supplier_name,Washington Trading Co.,Washington Trading Co,correct,0.999
+bundle-100-scanned.pdf,customer_name,Mcdaniel & Sons,Mcdaniel & Sons,correct,1.0
+bundle-100-scanned.pdf,subtotal,23405.14,23405.14,correct,1.0
+bundle-100-scanned.pdf,tax,4681.03,4681.03,correct,1.0
+bundle-100-scanned.pdf,total,28086.17,28086.17,correct,1.0
+bundle-100-scanned.pdf,currency,USD,USD,correct,0.99
+bundle-100-scanned.pdf,invoice_number,INV/2026/04/0902,INV/2026/04/0902,correct,1.0
+bundle-100-scanned.pdf,invoice_date,2026-04-02,2026-04-02,correct,0.997
+bundle-100-scanned.pdf,supplier_name,Silverline Hardware Inc.,Silverline Hardware Inc,correct,1.0
+bundle-100-scanned.pdf,customer_name,Castle Electric LLC,Castle Electric LLC,correct,1.0
+bundle-100-scanned.pdf,subtotal,29208.64,29208.64,correct,0.999
+bundle-100-scanned.pdf,tax,2774.82,2774.82,correct,0.998
+bundle-100-scanned.pdf,total,30583.03,30583.03,correct,1.0
+bundle-100-scanned.pdf,currency,SGD,SGD,correct,0.99
+bundle-100-scanned.pdf,invoice_number,2024-8514,2024-8514,correct,0.999
+bundle-100-scanned.pdf,invoice_date,2024-07-18,2024-07-18,correct,0.992
+bundle-100-scanned.pdf,supplier_name,Castle Textiles Trading Co.,Castle Textiles Trading Co,correct,1.0
+bundle-100-scanned.pdf,customer_name,Lawrence,Lawrence,correct,0.676
+bundle-100-scanned.pdf,subtotal,129410.80,129410.80,correct,1.0
+bundle-100-scanned.pdf,tax,12941.08,12941.08,correct,0.999
+bundle-100-scanned.pdf,total,142351.88,142351.88,correct,0.997
+bundle-100-scanned.pdf,currency,MYR,MYR,correct,0.99
+bundle-100-scanned.pdf,invoice_number,CF-2410-425,CF-2410-425,correct,0.999
+bundle-100-scanned.pdf,invoice_date,2024-10-03,2024-10-03,correct,0.985
+bundle-100-scanned.pdf,supplier_name,Poirier S.A.,Poirier S.A,correct,0.999
+bundle-100-scanned.pdf,customer_name,Halcyon Office SAS,Halcyon Office SAS,correct,1.0
+bundle-100-scanned.pdf,subtotal,37693.16,37693.16,correct,1.0
+bundle-100-scanned.pdf,tax,3769.32,3769.32,correct,1.0
+bundle-100-scanned.pdf,total,41462.48,41462.48,correct,1.0
+bundle-100-scanned.pdf,currency,EUR,EUR,correct,0.99
+bundle-100-scanned.pdf,invoice_number,TX-2501-708,TX-2501-708,correct,1.0
+bundle-100-scanned.pdf,invoice_date,2025-01-20,2025-01-20,correct,0.973
+bundle-100-scanned.pdf,supplier_name,Stein Trading Co.,Stein Trading Co,correct,0.999
+bundle-100-scanned.pdf,customer_name,Evergreen Steel Services,Evergreen Steel Services,correct,0.999
+bundle-100-scanned.pdf,subtotal,770.82,770.82,correct,0.999
+bundle-100-scanned.pdf,tax,0.00,0.00,correct,0.998
+bundle-100-scanned.pdf,total,779.57,779.57,correct,0.999
+bundle-100-scanned.pdf,currency,AUD,AUD,correct,0.99
+bundle-100-scanned.pdf,invoice_number,B301773,B301773,correct,0.996
+bundle-100-scanned.pdf,invoice_date,2025-11-24,2025-11-24,correct,0.987
+bundle-100-scanned.pdf,supplier_name,Beacon Print & Sons,Beacon Print & Sons,correct,0.999
+bundle-100-scanned.pdf,customer_name,Pioneer Services,Pioneer Services,correct,1.0
+bundle-100-scanned.pdf,subtotal,59599.14,59599.14,correct,1.0
+bundle-100-scanned.pdf,tax,8939.87,8939.87,correct,1.0
+bundle-100-scanned.pdf,total,68539.01,68539.01,correct,1.0
+bundle-100-scanned.pdf,currency,,,correct,0.0
+bundle-100-scanned.pdf,invoice_number,INV/2025/05/0034,INV/2025/05/0034,correct,1.0
+bundle-100-scanned.pdf,invoice_date,2025-05-03,2025-05-03,correct,0.97
+bundle-100-scanned.pdf,supplier_name,Brown and Park Supplies Ltd,Brown and Park Supplies Ltd,correct,0.999
+bundle-100-scanned.pdf,customer_name,Redbrick Catering Inc.,Redbrick Catering Inc,correct,0.996
+bundle-100-scanned.pdf,subtotal,19120.96,19120.96,correct,1.0
+bundle-100-scanned.pdf,tax,0.00,0.00,correct,1.0
+bundle-100-scanned.pdf,total,19120.96,19120.96,correct,1.0
+bundle-100-scanned.pdf,currency,EUR,EUR,correct,0.99
+bundle-100-scanned.pdf,invoice_number,608405,608405,correct,0.996
+bundle-100-scanned.pdf,invoice_date,2026-02-26,2026-02-26,correct,0.991
+bundle-100-scanned.pdf,supplier_name,Jones Inc.,Jones Inc,correct,0.998
+bundle-100-scanned.pdf,customer_name,Maple Electric Group,Maple Electric Group,correct,0.999
+bundle-100-scanned.pdf,subtotal,285480.81,285480.81,correct,1.0
+bundle-100-scanned.pdf,tax,17128.85,17128.85,correct,1.0
+bundle-100-scanned.pdf,total,302609.66,302609.66,correct,1.0
+bundle-100-scanned.pdf,currency,SGD,SGD,correct,0.99
+bundle-100-scanned.pdf,invoice_number,9888,9888,correct,1.0
+bundle-100-scanned.pdf,invoice_date,2023-09-15,2023-09-15,correct,0.995
+bundle-100-scanned.pdf,supplier_name,Karnaphuli Marine Services,Karnaphuli Marine Services,correct,1.0
+bundle-100-scanned.pdf,customer_name,Castle Marine Ltd,Castle Marine Ltd,correct,1.0
+bundle-100-scanned.pdf,subtotal,106983.62,106983.62,correct,1.0
+bundle-100-scanned.pdf,tax,5349.18,5349.18,correct,1.0
+bundle-100-scanned.pdf,total,112332.80,112332.80,correct,1.0
+bundle-100-scanned.pdf,currency,,,correct,0.0
+bundle-100-scanned.pdf,invoice_number,2025-7897,2025-7897,correct,1.0
+bundle-100-scanned.pdf,invoice_date,2025-05-29,2025-05-29,correct,0.996
+bundle-100-scanned.pdf,supplier_name,Silverline Packaging Supplies Ltd,Silverline Packaging Supplies Ltd,correct,0.999
+bundle-100-scanned.pdf,customer_name,Hunt Group,Hunt Group,correct,0.997
+bundle-100-scanned.pdf,subtotal,63177.82,63177.82,correct,0.999
+bundle-100-scanned.pdf,tax,9476.67,9476.67,correct,1.0
+bundle-100-scanned.pdf,total,72654.49,72654.49,correct,1.0
+bundle-100-scanned.pdf,currency,EUR,EUR,correct,0.99
+bundle-100-scanned.pdf,invoice_number,INV-16796,INV-16796,correct,1.0
+bundle-100-scanned.pdf,invoice_date,2026-07-21,2026-07-21,correct,0.992
+bundle-100-scanned.pdf,supplier_name,Delta Steel,Delta Steel,correct,0.998
+bundle-100-scanned.pdf,customer_name,Fisher Inc.,Fisher Inc,correct,1.0
+bundle-100-scanned.pdf,subtotal,987.85,987.85,correct,1.0
+bundle-100-scanned.pdf,tax,81.50,81.50,correct,1.0
+bundle-100-scanned.pdf,total,1069.35,1069.35,correct,1.0
+bundle-100-scanned.pdf,currency,AUD,AUD,correct,0.99
+bundle-100-scanned.pdf,invoice_number,5838,5838,correct,0.999
+bundle-100-scanned.pdf,invoice_date,2024-05-19,2024-05-19,correct,0.954
+bundle-100-scanned.pdf,supplier_name,Oakfield Paper Trading Co.,aaJrPo,wrong,0.923
+bundle-100-scanned.pdf,customer_name,Carlson and Braun Group,Carlson and Braun Group,correct,1.0
+bundle-100-scanned.pdf,subtotal,1340.20,1340.20,correct,1.0
+bundle-100-scanned.pdf,tax,268.04,268.04,correct,1.0
+bundle-100-scanned.pdf,total,1608.24,1608.24,correct,1.0
+bundle-100-scanned.pdf,currency,SGD,SGD,correct,0.99
+bundle-100-scanned.pdf,invoice_number,1431810,1431810,correct,0.999
+bundle-100-scanned.pdf,invoice_date,2023-01-15,2023-01-15,correct,0.978
+bundle-100-scanned.pdf,supplier_name,Halcyon Paper Supplies Ltd,Halcyon Paper Supplies Ltd,correct,1.0
+bundle-100-scanned.pdf,customer_name,Barton and Jackson Trading Co.,Barton and Jackson Trading Co,correct,1.0
+bundle-100-scanned.pdf,subtotal,265.17,265.17,correct,1.0
+bundle-100-scanned.pdf,tax,26.52,26.52,correct,1.0
+bundle-100-scanned.pdf,total,291.69,291.69,correct,0.999
+bundle-100-scanned.pdf,currency,GBP,GBP,correct,0.99

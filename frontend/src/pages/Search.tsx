@@ -48,7 +48,7 @@ export function Search() {
           {found.data.hits.map((h, i) => (
             <li key={i}>
               <a href={h.record ? `#/records/${h.record.id}` : `#/documents/${h.document_id}`}>
-                {h.record ? `${h.record.supplier_name ?? 'Unknown supplier'}, ${h.record.invoice_number ?? 'no number'}` : `${h.filename}, page ${h.page}`}
+                {h.record ? `${h.record.supplier_name ?? 'Supplier not stated'}, ${h.record.invoice_number ?? 'no number'}` : `${h.filename}, page ${h.page}`}
               </a>
               {h.record && <span className="hit-total">{money(h.record.total)} {h.record.currency}</span>}
               <p>{h.record && `${day(h.record.invoice_date)}. `}<Snippet text={h.snippet} /></p>

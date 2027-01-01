@@ -1,0 +1,16 @@
+{
+ "PP-OCR": {
+  "receipts": 60,
+  "printed_amounts": 453,
+  "found": 441,
+  "recall": 0.9735,
+  "seconds_per_page": 1.68
+ },
+ "Tesseract": {
+  "receipts": 60,
+  "printed_amounts": 453,
+  "found": 281,
+  "recall": 0.6203,
+  "seconds_per_page": 1.22
+ }
+}

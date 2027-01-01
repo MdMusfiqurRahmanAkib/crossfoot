@@ -1,0 +1,961 @@
+document,field,expected,extracted,outcome,confidence
+scan-000-normal.pdf,invoice_number,9800567,9800567,correct,0.997
+scan-000-normal.pdf,invoice_date,2024-04-01,2024-04-01,correct,0.786
+scan-000-normal.pdf,supplier_name,Atlas Systems Limited,Atlas Systems Limited,correct,1.0
+scan-000-normal.pdf,customer_name,Maple Office Inc.,Maple Office Inc,correct,0.979
+scan-000-normal.pdf,subtotal,9188.76,9188.76,correct,0.999
+scan-000-normal.pdf,tax,1837.75,1837.75,correct,0.987
+scan-000-normal.pdf,total,11027.86,11027.86,correct,0.914
+scan-000-normal.pdf,currency,GBP,GBP,correct,0.99
+scan-001-poor.pdf,invoice_number,2024-4423,2024-4423,correct,0.975
+scan-001-poor.pdf,invoice_date,2024-02-24,2024-02-24,correct,0.993
+scan-001-poor.pdf,supplier_name,Monsoon Group,Monsoon Group,correct,0.995
+scan-001-poor.pdf,customer_name,Bridgewater Electric & Sons,Bridgewater Electric & Sons,correct,0.999
+scan-001-poor.pdf,subtotal,286648.31,286648.31,correct,1.0
+scan-001-poor.pdf,tax,0.00,0.00,correct,0.999
+scan-001-poor.pdf,total,286648.31,286648.31,correct,0.995
+scan-001-poor.pdf,currency,EUR,EUR,correct,0.99
+scan-002-normal.jpg,invoice_number,SI60670,SI60670,correct,0.994
+scan-002-normal.jpg,invoice_date,2026-05-22,2026-05-22,correct,0.971
+scan-002-normal.jpg,supplier_name,Delta Builders Trading Co.,Delta Builders Trading Co,correct,1.0
+scan-002-normal.jpg,customer_name,Smith Builders,Smith Builders,correct,0.999
+scan-002-normal.jpg,subtotal,12944.98,12944.98,correct,0.989
+scan-002-normal.jpg,tax,1941.75,1941.75,correct,0.862
+scan-002-normal.jpg,total,14886.73,14886.73,correct,0.603
+scan-002-normal.jpg,currency,,,correct,0.0
+scan-003-poor.jpg,invoice_number,5298,5298,correct,0.989
+scan-003-poor.jpg,invoice_date,2026-02-19,2026-02-19,correct,0.972
+scan-003-poor.jpg,supplier_name,Oakfield Electric & Sons,Oakfield Electric & Sons,correct,0.997
+scan-003-poor.jpg,customer_name,Sterling Print Ltd,Sterling Print Ltd,correct,1.0
+scan-003-poor.jpg,subtotal,7.95,7.95,correct,1.0
+scan-003-poor.jpg,tax,0.66,,blank,0.069
+scan-003-poor.jpg,total,8.61,8.61,correct,0.974
+scan-003-poor.jpg,currency,,,correct,0.0
+scan-004-normal.png,invoice_number,SI48903,SI48903,correct,0.999
+scan-004-normal.png,invoice_date,2026-06-30,2026-06-30,correct,0.915
+scan-004-normal.png,supplier_name,Redbrick Electric Ltd,Redbrick Electric Ltd,correct,0.999
+scan-004-normal.png,customer_name,Meridian Print Supplies Ltd,Meridian Print Supplies Ltd,correct,0.998
+scan-004-normal.png,subtotal,3504.32,3504.32,correct,0.999
+scan-004-normal.png,tax,210.26,210.26,correct,0.999
+scan-004-normal.png,total,3740.08,3740.08,correct,0.976
+scan-004-normal.png,currency,MYR,MYR,correct,0.99
+scan-005-poor.png,invoice_number,2025-1938,2025-1938,correct,0.997
+scan-005-poor.png,invoice_date,2025-12-07,2025-12-07,correct,0.979
+scan-005-poor.png,supplier_name,Pioneer,Pioneer,correct,0.96
+scan-005-poor.png,customer_name,Lakeview & Sons,Lakeview & Sons,correct,1.0
+scan-005-poor.png,subtotal,81866.73,81866.73,correct,0.999
+scan-005-poor.png,tax,8286.67,8286.67,correct,0.985
+scan-005-poor.png,total,90053.40,90053.40,correct,0.973
+scan-005-poor.png,currency,EUR,EUR,correct,0.99
+scan-006-normal.tiff,invoice_number,K213597,K213597,correct,0.979
+scan-006-normal.tiff,invoice_date,2023-02-05,2023-02-05,correct,0.986
+scan-006-normal.tiff,supplier_name,Foxglove Foods Inc.,Foxglove Foods Inc,correct,1.0
+scan-006-normal.tiff,customer_name,Karnaphuli Marine,Karnaphuli Marine,correct,0.999
+scan-006-normal.tiff,subtotal,4314.29,4314.29,correct,0.992
+scan-006-normal.tiff,tax,862.86,862.86,correct,0.997
+scan-006-normal.tiff,total,5177.15,5177.15,correct,0.682
+scan-006-normal.tiff,currency,MYR,MYR,correct,0.99
+scan-007-poor.tiff,invoice_number,TX-2306-742,TX-2306-742,correct,0.982
+scan-007-poor.tiff,invoice_date,2023-06-12,2023-06-12,correct,0.978
+scan-007-poor.tiff,supplier_name,Stevenson Inc.,Stevenson Inc,correct,0.999
+scan-007-poor.tiff,customer_name,Lord LLC,Lord LLC,correct,0.998
+scan-007-poor.tiff,subtotal,23.40,23.40,correct,1.0
+scan-007-poor.tiff,tax,1.93,1.93,correct,0.995
+scan-007-poor.tiff,total,25.33,25.33,correct,0.982
+scan-007-poor.tiff,currency,GBP,GBP,correct,0.99
+scan-008-normal.pdf,invoice_number,4178,4178,correct,0.983
+scan-008-normal.pdf,invoice_date,2024-07-10,2024-07-10,correct,0.987
+scan-008-normal.pdf,supplier_name,Riverside Engineering LLC,Riverside Engineering LLC,correct,0.978
+scan-008-normal.pdf,customer_name,Fuller Limited,Fuller Limited,correct,1.0
+scan-008-normal.pdf,subtotal,32238.87,32238.87,correct,0.999
+scan-008-normal.pdf,tax,4835.83,4835.83,correct,1.0
+scan-008-normal.pdf,total,37074.70,37074.70,correct,0.951
+scan-008-normal.pdf,currency,USD,USD,correct,0.99
+scan-009-poor.pdf,invoice_number,2896,2896,correct,0.964
+scan-009-poor.pdf,invoice_date,2025-08-26,2025-08-26,correct,0.916
+scan-009-poor.pdf,supplier_name,Wheeler & Walker Services,Wheeler & Walker Services,correct,1.0
+scan-009-poor.pdf,customer_name,Monsoon Engineering Inc.,Monsoon Engineering Inc,correct,0.992
+scan-009-poor.pdf,subtotal,94797.60,94797.60,correct,1.0
+scan-009-poor.pdf,tax,7820.80,7820.80,correct,0.999
+scan-009-poor.pdf,total,102627.15,102627.15,correct,0.906
+scan-009-poor.pdf,currency,EUR,EUR,correct,0.99
+scan-010-normal.jpg,invoice_number,4178,4178,correct,0.999
+scan-010-normal.jpg,invoice_date,2026-05-19,2026-05-19,correct,0.978
+scan-010-normal.jpg,supplier_name,Foxglove Hardware Inc.,Foxglove Hardware Inc,correct,0.996
+scan-010-normal.jpg,customer_name,Jamuna Hardware Services,Jamuna Hardware Services,correct,1.0
+scan-010-normal.jpg,subtotal,17161.65,17161.65,correct,0.986
+scan-010-normal.jpg,tax,1415.84,1415.84,correct,0.824
+scan-010-normal.jpg,total,18577.49,,blank,0.427
+scan-010-normal.jpg,currency,AUD,AUD,correct,0.99
+scan-011-poor.jpg,invoice_number,9171380,9171380,correct,0.999
+scan-011-poor.jpg,invoice_date,2025-10-25,2025-10-25,correct,0.98
+scan-011-poor.jpg,supplier_name,Granite Foods Supplies Ltd,Granite Foods Supplies Ltd,correct,0.999
+scan-011-poor.jpg,customer_name,Crescent Steel Limited,Crescent Steel Limited,correct,1.0
+scan-011-poor.jpg,subtotal,153354.63,153354.63,correct,0.999
+scan-011-poor.jpg,tax,0.00,0.00,correct,0.998
+scan-011-poor.jpg,total,153354.63,153354.63,correct,0.999
+scan-011-poor.jpg,currency,MYR,MYR,correct,0.99
+scan-012-normal.png,invoice_number,4232,4232,correct,0.955
+scan-012-normal.png,invoice_date,2023-02-23,2023-02-23,correct,0.971
+scan-012-normal.png,supplier_name,Anchor Textiles LLC,Anchor Textiles LLC,correct,0.955
+scan-012-normal.png,customer_name,Harvest Logistics Services,Harvest Logistics Services,correct,0.971
+scan-012-normal.png,subtotal,17234.23,17234.23,correct,1.0
+scan-012-normal.png,tax,1292.57,1292.57,correct,0.996
+scan-012-normal.png,total,18526.80,18526.80,correct,0.965
+scan-012-normal.png,currency,EUR,EUR,correct,0.99
+scan-013-poor.png,invoice_number,A946656,A946656,correct,0.997
+scan-013-poor.png,invoice_date,2025-09-23,2025-09-23,correct,0.929
+scan-013-poor.png,supplier_name,Crescent Marine & Sons,Crescent Marine & Sons,correct,1.0
+scan-013-poor.png,customer_name,Wright,Wright,correct,0.986
+scan-013-poor.png,subtotal,11793.20,11793.20,correct,1.0
+scan-013-poor.png,tax,2358.64,2358.64,correct,1.0
+scan-013-poor.png,total,14151.84,14151.84,correct,0.943
+scan-013-poor.png,currency,EUR,EUR,correct,0.99
+scan-014-normal.tiff,invoice_number,CF-2508-697,CF-2508-697,correct,0.981
+scan-014-normal.tiff,invoice_date,2025-08-08,2025-08-08,correct,0.987
+scan-014-normal.tiff,supplier_name,Tideway Catering,Tideway Catering,correct,0.999
+scan-014-normal.tiff,customer_name,Meridian Steel Group,Meridian Steel Group,correct,1.0
+scan-014-normal.tiff,subtotal,491.78,491.78,correct,0.995
+scan-014-normal.tiff,tax,36.88,36.88,correct,0.999
+scan-014-normal.tiff,total,528.66,,blank,0.252
+scan-014-normal.tiff,currency,,,correct,0.0
+scan-015-poor.tiff,invoice_number,,,correct,0.0
+scan-015-poor.tiff,invoice_date,2024-03-18,2024-03-18,correct,0.97
+scan-015-poor.tiff,supplier_name,Evergreen Services,Evergreen Services,correct,0.999
+scan-015-poor.tiff,customer_name,Marks Services,Marks Services,correct,0.99
+scan-015-poor.tiff,subtotal,132060.55,132060.55,correct,0.992
+scan-015-poor.tiff,tax,19809.08,19809.08,correct,0.999
+scan-015-poor.tiff,total,151869.63,151869.63,correct,0.997
+scan-015-poor.tiff,currency,AUD,AUD,correct,0.99
+scan-016-normal.pdf,invoice_number,5884477,5884477,correct,0.983
+scan-016-normal.pdf,invoice_date,,,correct,0.363
+scan-016-normal.pdf,supplier_name,Crescent Hardware & Sons,Crescent Hardware & Sons,correct,1.0
+scan-016-normal.pdf,customer_name,Summit Paper LLC,Summit Paper LLC,correct,0.722
+scan-016-normal.pdf,subtotal,3062.32,3062.32,correct,0.999
+scan-016-normal.pdf,tax,153.12,153.12,correct,1.0
+scan-016-normal.pdf,total,3215.44,3215.44,correct,0.965
+scan-016-normal.pdf,currency,GBP,GBP,correct,0.99
+scan-017-poor.pdf,invoice_number,SI62396,SI62396,correct,0.999
+scan-017-poor.pdf,invoice_date,2025-11-14,2025-11-14,correct,0.979
+scan-017-poor.pdf,supplier_name,Burrows Inc.,Burrows Inc,correct,0.993
+scan-017-poor.pdf,customer_name,Crescent Catering Limited,Crescent Catering Limited,correct,0.999
+scan-017-poor.pdf,subtotal,83183.41,83183.41,correct,1.0
+scan-017-poor.pdf,tax,6862.63,6862.63,correct,1.0
+scan-017-poor.pdf,total,90046.04,90046.04,correct,0.974
+scan-017-poor.pdf,currency,EUR,EUR,correct,0.99
+scan-018-normal.jpg,invoice_number,HQ-2511-323,HQ-2511-323,correct,0.994
+scan-018-normal.jpg,invoice_date,2025-11-09,2025-11-09,correct,0.976
+scan-018-normal.jpg,supplier_name,Summit Services,Summit Services,correct,1.0
+scan-018-normal.jpg,customer_name,Reilly & Thomas Inc.,Reilly & Thomas Inc,correct,1.0
+scan-018-normal.jpg,subtotal,10302.94,10302.94,correct,0.951
+scan-018-normal.jpg,tax,978.78,978.78,correct,0.974
+scan-018-normal.jpg,total,10766.57,10766.57,correct,0.621
+scan-018-normal.jpg,currency,AUD,AUD,correct,0.99
+scan-019-poor.jpg,invoice_number,2023-0505,2023-0505,correct,0.998
+scan-019-poor.jpg,invoice_date,2023-07-05,2023-07-05,correct,0.986
+scan-019-poor.jpg,supplier_name,Smith Services,Smith Services,correct,0.998
+scan-019-poor.jpg,customer_name,Spencer & Day Services,Spencer & Day Services,correct,1.0
+scan-019-poor.jpg,subtotal,346.28,346.28,correct,1.0
+scan-019-poor.jpg,tax,0.00,0.00,correct,0.996
+scan-019-poor.jpg,total,346.28,346.28,correct,1.0
+scan-019-poor.jpg,currency,EUR,EUR,correct,0.99
+scan-020-normal.png,invoice_number,INV/2024/06/0610,INV/2024/06/0610,correct,0.988
+scan-020-normal.png,invoice_date,2024-06-27,2024-06-27,correct,0.733
+scan-020-normal.png,supplier_name,Delta Trading Co.,Delta Trading Co,correct,0.998
+scan-020-normal.png,customer_name,Pioneer Paper Ltd,Pioneer Paper Ltd,correct,0.988
+scan-020-normal.png,subtotal,3040.77,3040.77,correct,0.999
+scan-020-normal.png,tax,182.45,182.45,correct,0.999
+scan-020-normal.png,total,3248.72,3248.72,correct,0.972
+scan-020-normal.png,currency,GBP,GBP,correct,0.99
+scan-021-poor.png,invoice_number,HQ-2306-390,HQ-2306-390,correct,0.995
+scan-021-poor.png,invoice_date,2023-06-21,2023-06-21,correct,0.986
+scan-021-poor.png,supplier_name,Kingsway Builders,Kingsway Builders,correct,0.995
+scan-021-poor.png,customer_name,,"Chicken breast, chilled, kg",wrong,0.516
+scan-021-poor.png,subtotal,31384.75,31384.75,correct,0.999
+scan-021-poor.png,tax,1883.09,1883.09,correct,0.999
+scan-021-poor.png,total,33327.84,33327.84,correct,0.98
+scan-021-poor.png,currency,EUR,EUR,correct,0.99
+scan-022-normal.tiff,invoice_number,2025-0969,2025-0969,correct,1.0
+scan-022-normal.tiff,invoice_date,2025-06-09,2025-06-09,correct,0.968
+scan-022-normal.tiff,supplier_name,Crosby and Burns Ltd,Crosby and Burns Ltd,correct,1.0
+scan-022-normal.tiff,customer_name,Granite Inc.,Granite Inc,correct,1.0
+scan-022-normal.tiff,subtotal,98.72,98.72,correct,0.998
+scan-022-normal.tiff,tax,4.94,4.94,correct,0.991
+scan-022-normal.tiff,total,103.66,,blank,0.28
+scan-022-normal.tiff,currency,,,correct,0.0
+scan-023-poor.tiff,invoice_number,A585070,A585070,correct,0.99
+scan-023-poor.tiff,invoice_date,2023-09-22,2023-09-22,correct,0.947
+scan-023-poor.tiff,supplier_name,Falcon Design Group,Falcon Design Group,correct,0.999
+scan-023-poor.tiff,customer_name,Halcyon Packaging & Sons,Halcyon Packaging & Sons,correct,1.0
+scan-023-poor.tiff,subtotal,54720.48,54720.48,correct,1.0
+scan-023-poor.tiff,tax,0.00,0.00,correct,0.987
+scan-023-poor.tiff,total,54720.48,54720.48,correct,0.999
+scan-023-poor.tiff,currency,MYR,MYR,correct,0.99
+scan-024-normal.pdf,invoice_number,3070,3070,correct,0.997
+scan-024-normal.pdf,invoice_date,2024-02-07,2024-02-07,correct,0.984
+scan-024-normal.pdf,supplier_name,Castle Steel Services,Castle Steel Services,correct,1.0
+scan-024-normal.pdf,customer_name,Lakeview Foods LLC,Lakeview Foods LLC,correct,0.995
+scan-024-normal.pdf,subtotal,31251.44,31251.44,correct,1.0
+scan-024-normal.pdf,tax,4687.72,4687.72,correct,0.996
+scan-024-normal.pdf,total,35939.16,35939.16,correct,0.973
+scan-024-normal.pdf,currency,AUD,AUD,correct,0.99
+scan-025-poor.pdf,invoice_number,A820644,A820644,correct,0.997
+scan-025-poor.pdf,invoice_date,2025-11-05,2025-11-05,correct,0.978
+scan-025-poor.pdf,supplier_name,Larsen Trading Co.,Larsen Trading Co,correct,1.0
+scan-025-poor.pdf,customer_name,Evergreen Electric Ltd,Evergreen Electric Ltd,correct,1.0
+scan-025-poor.pdf,subtotal,33990.03,33990.03,correct,0.999
+scan-025-poor.pdf,tax,2549.25,2549.25,correct,1.0
+scan-025-poor.pdf,total,36539.28,36539.28,correct,0.946
+scan-025-poor.pdf,currency,EUR,EUR,correct,0.99
+scan-026-normal.jpg,invoice_number,5467574,5467574,correct,0.998
+scan-026-normal.jpg,invoice_date,2026-05-12,2026-05-12,correct,0.973
+scan-026-normal.jpg,supplier_name,Foxglove Print Inc.,Foxglove Print Inc,correct,0.996
+scan-026-normal.jpg,customer_name,Kingsway Hardware Inc.,Kingsway Hardware Inc,correct,1.0
+scan-026-normal.jpg,subtotal,838.99,838.99,correct,0.988
+scan-026-normal.jpg,tax,0.00,0.00,correct,0.996
+scan-026-normal.jpg,total,840.34,,blank,0.308
+scan-026-normal.jpg,currency,MYR,MYR,correct,0.99
+scan-027-poor.jpg,invoice_number,2026-0637,2026-0637,correct,0.998
+scan-027-poor.jpg,invoice_date,2026-04-03,2026-04-03,correct,0.992
+scan-027-poor.jpg,supplier_name,Union Design Services,Union Design Services,correct,0.999
+scan-027-poor.jpg,customer_name,Karnaphuli Builders Trading Co.,Karnaphuli Builders Trading Co,correct,1.0
+scan-027-poor.jpg,subtotal,1178.63,1178.63,correct,0.995
+scan-027-poor.jpg,tax,0.00,0.00,correct,0.958
+scan-027-poor.jpg,total,1178.63,1178.63,correct,0.997
+scan-027-poor.jpg,currency,EUR,EUR,correct,0.99
+scan-028-normal.png,invoice_number,INV-28923,INV-28923,correct,0.997
+scan-028-normal.png,invoice_date,2025-11-16,2025-11-16,correct,0.988
+scan-028-normal.png,supplier_name,Monsoon Textiles Group,Monsoon Textiles Group,correct,0.974
+scan-028-normal.png,customer_name,Bluegate Print & Sons,Bluegate Print & Sons,correct,0.979
+scan-028-normal.png,subtotal,40944.68,40944.68,correct,0.999
+scan-028-normal.png,tax,5834.62,5834.62,correct,0.983
+scan-028-normal.png,total,44757.57,44757.57,correct,0.973
+scan-028-normal.png,currency,EUR,EUR,correct,0.99
+scan-029-poor.png,invoice_number,TX-2307-564,TX-2307-564,correct,0.995
+scan-029-poor.png,invoice_date,2023-07-22,2023-07-22,correct,0.934
+scan-029-poor.png,supplier_name,Kelly and Martin Trading Co.,Kelly and Martin Trading Co,correct,1.0
+scan-029-poor.png,customer_name,Pearce Inc.,Pearce Inc,correct,0.972
+scan-029-poor.png,subtotal,122798.84,122798.84,correct,0.998
+scan-029-poor.png,tax,24559.77,24559.77,correct,0.998
+scan-029-poor.png,total,147358.61,147358.61,correct,0.969
+scan-029-poor.png,currency,EUR,EUR,correct,0.99
+scan-030-normal.tiff,invoice_number,SI58446,SI58446,correct,1.0
+scan-030-normal.tiff,invoice_date,2025-05-06,2025-05-06,correct,0.955
+scan-030-normal.tiff,supplier_name,Oakfield Steel Services,Oakfield Steel Services,correct,0.995
+scan-030-normal.tiff,customer_name,Coral Group,Coral Group,correct,1.0
+scan-030-normal.tiff,subtotal,4418.78,4418.78,correct,0.983
+scan-030-normal.tiff,tax,331.41,331.41,correct,0.751
+scan-030-normal.tiff,total,4750.19,,blank,0.339
+scan-030-normal.tiff,currency,SGD,SGD,correct,0.99
+scan-031-poor.tiff,invoice_number,CF-2501-226,CF-2501-226,correct,0.986
+scan-031-poor.tiff,invoice_date,2025-01-25,2025-01-25,correct,0.989
+scan-031-poor.tiff,supplier_name,Redbrick Steel Ltd,Redbrick Steel Ltd,correct,1.0
+scan-031-poor.tiff,customer_name,Highland Foods Inc.,Highland Foods Inc,correct,1.0
+scan-031-poor.tiff,subtotal,4237.93,4237.93,correct,0.992
+scan-031-poor.tiff,tax,345.24,,blank,0.0
+scan-031-poor.tiff,total,4555.77,4555.77,correct,0.998
+scan-031-poor.tiff,currency,AUD,AUD,correct,0.99
+scan-032-normal.pdf,invoice_number,NB-2603-711,NB-2603-711,correct,0.982
+scan-032-normal.pdf,invoice_date,2026-03-31,2026-03-31,correct,0.874
+scan-032-normal.pdf,supplier_name,Beacon Inc.,Beacon Inc,correct,0.966
+scan-032-normal.pdf,customer_name,Brown & Sons,Brown & Sons,correct,0.98
+scan-032-normal.pdf,subtotal,229651.83,229651.83,correct,0.999
+scan-032-normal.pdf,tax,11482.59,11482.59,correct,0.992
+scan-032-normal.pdf,total,241134.42,241134.42,correct,0.968
+scan-032-normal.pdf,currency,EUR,EUR,correct,0.99
+scan-033-poor.pdf,invoice_number,6542,6542,correct,0.972
+scan-033-poor.pdf,invoice_date,2023-01-08,2023-01-08,correct,0.99
+scan-033-poor.pdf,supplier_name,Highland Office Services,Highland Office Services,correct,0.996
+scan-033-poor.pdf,customer_name,Halcyon Systems Supplies Ltd,Halcyon Systems Supplies Ltd,correct,0.999
+scan-033-poor.pdf,subtotal,4912.58,4912.58,correct,1.0
+scan-033-poor.pdf,tax,405.29,405.29,correct,0.996
+scan-033-poor.pdf,total,5317.87,5317.87,correct,0.973
+scan-033-poor.pdf,currency,EUR,EUR,correct,0.99
+scan-034-normal.jpg,invoice_number,8765300,8765300,correct,0.991
+scan-034-normal.jpg,invoice_date,2025-03-25,2025-03-25,correct,0.965
+scan-034-normal.jpg,supplier_name,Lowe & Stanley Group,Lowe & Stanley Group,correct,1.0
+scan-034-normal.jpg,customer_name,Quarry Ltd,Quarry Ltd,correct,0.998
+scan-034-normal.jpg,subtotal,21.87,21.87,correct,1.0
+scan-034-normal.jpg,tax,1.64,1.64,correct,0.937
+scan-034-normal.jpg,total,83.51,,blank,0.234
+scan-034-normal.jpg,currency,MYR,MYR,correct,0.99
+scan-035-poor.jpg,invoice_number,INV-72134,INV-72134,correct,1.0
+scan-035-poor.jpg,invoice_date,2026-02-13,2026-02-13,correct,0.98
+scan-035-poor.jpg,supplier_name,Roberts & Rhodes Ltd,Roberts & Rhodes Ltd,correct,0.998
+scan-035-poor.jpg,customer_name,James and Perez Inc.,James and Perez Inc,correct,1.0
+scan-035-poor.jpg,subtotal,14621.69,14621.69,correct,0.953
+scan-035-poor.jpg,tax,731.08,731.08,correct,0.951
+scan-035-poor.jpg,total,15361.52,15361.52,correct,0.996
+scan-035-poor.jpg,currency,SGD,SGD,correct,0.99
+scan-036-normal.png,invoice_number,SI29918,SI29918,correct,0.998
+scan-036-normal.png,invoice_date,2024-12-18,2024-12-18,correct,0.933
+scan-036-normal.png,supplier_name,Coral Print,Coral Print,correct,0.88
+scan-036-normal.png,customer_name,Quarry Systems & Sons,Quarry Systems & Sons,correct,1.0
+scan-036-normal.png,subtotal,11823.60,11823.60,correct,1.0
+scan-036-normal.png,tax,2364.72,2364.72,correct,1.0
+scan-036-normal.png,total,14188.32,14188.32,correct,0.951
+scan-036-normal.png,currency,SGD,SGD,correct,0.99
+scan-037-poor.png,invoice_number,,,correct,0.0
+scan-037-poor.png,invoice_date,2025-01-18,2025-01-18,correct,0.972
+scan-037-poor.png,supplier_name,Redbrick Hardware Limited,Redbrick Hardware Limited,correct,0.994
+scan-037-poor.png,customer_name,Karnaphuli Paper,Karnaphuli Paper,correct,0.998
+scan-037-poor.png,subtotal,106320.44,106320.44,correct,0.999
+scan-037-poor.png,tax,5316.02,5316.02,correct,1.0
+scan-037-poor.png,total,111636.46,111636.46,correct,0.974
+scan-037-poor.png,currency,EUR,EUR,correct,0.99
+scan-038-normal.tiff,invoice_number,HQ-2605-861,HQ-2605-861,correct,1.0
+scan-038-normal.tiff,invoice_date,2026-05-09,2026-05-09,correct,0.982
+scan-038-normal.tiff,supplier_name,Kingsway Electric Group,Kingsway Electric Group,correct,0.995
+scan-038-normal.tiff,customer_name,Sterling Builders Trading Co.,Sterling Builders Trading Co,correct,1.0
+scan-038-normal.tiff,subtotal,91208.38,91208.38,correct,0.95
+scan-038-normal.tiff,tax,17329.59,17329.59,correct,0.971
+scan-038-normal.tiff,total,103977.55,103977.55,correct,0.81
+scan-038-normal.tiff,currency,MYR,MYR,correct,0.99
+scan-039-poor.tiff,invoice_number,R728119,R728119,correct,0.999
+scan-039-poor.tiff,invoice_date,2023-10-24,2023-10-24,correct,0.96
+scan-039-poor.tiff,supplier_name,Quarry Engineering LLC,Quarry Engineering LLC,correct,0.996
+scan-039-poor.tiff,customer_name,Lewis and Smith Limited,Lewis and Smith Limited,correct,1.0
+scan-039-poor.tiff,subtotal,140344.58,140344.58,correct,0.987
+scan-039-poor.tiff,tax,11578.43,11578.43,correct,0.996
+scan-039-poor.tiff,total,151923.01,151923.01,correct,0.995
+scan-039-poor.tiff,currency,GBP,GBP,correct,0.99
+scan-040-normal.pdf,invoice_number,INV-8327,INV-8327,correct,0.882
+scan-040-normal.pdf,invoice_date,2023-09-04,2023-09-04,correct,0.955
+scan-040-normal.pdf,supplier_name,Ferguson & Villanueva,Ferguson & Villanueva,correct,0.997
+scan-040-normal.pdf,customer_name,Orchid Engineering Supplies Ltd,Orchid Engineering Supplies Ltd,correct,0.97
+scan-040-normal.pdf,subtotal,4958.29,4958.29,correct,1.0
+scan-040-normal.pdf,tax,297.50,297.50,correct,0.999
+scan-040-normal.pdf,total,5255.79,5255.79,correct,0.936
+scan-040-normal.pdf,currency,USD,USD,correct,0.99
+scan-041-poor.pdf,invoice_number,2025-8080,2025-8080,correct,0.977
+scan-041-poor.pdf,invoice_date,2025-10-16,2025-10-16,correct,0.986
+scan-041-poor.pdf,supplier_name,Lakeview Packaging Services,Lakeview Packaging Services,correct,1.0
+scan-041-poor.pdf,customer_name,Monsoon Design Trading Co.,Monsoon Design Trading Co,correct,0.999
+scan-041-poor.pdf,subtotal,602.46,602.46,correct,1.0
+scan-041-poor.pdf,tax,0.00,0.00,correct,1.0
+scan-041-poor.pdf,total,602.46,602.46,correct,0.981
+scan-041-poor.pdf,currency,EUR,EUR,correct,0.99
+scan-042-normal.jpg,invoice_number,INV-58729,INV-58729,correct,0.999
+scan-042-normal.jpg,invoice_date,,,correct,0.0
+scan-042-normal.jpg,supplier_name,Riverside Office Ltd,Riverside Office Ltd,correct,1.0
+scan-042-normal.jpg,customer_name,Sterling Logistics LLC,Sterling Logistics LLC,correct,1.0
+scan-042-normal.jpg,subtotal,1674.08,1674.08,correct,0.998
+scan-042-normal.jpg,tax,167.41,167.41,correct,0.839
+scan-042-normal.jpg,total,1841.49,1841.49,correct,0.566
+scan-042-normal.jpg,currency,AUD,AUD,correct,0.99
+scan-043-poor.jpg,invoice_number,2023-4956,2023-4956,correct,0.998
+scan-043-poor.jpg,invoice_date,2023-04-14,2023-04-14,correct,0.985
+scan-043-poor.jpg,supplier_name,Pioneer Marine & Sons,Pioneer Marine & Sons,correct,1.0
+scan-043-poor.jpg,customer_name,Eastern Inc.,Eastern Inc,correct,1.0
+scan-043-poor.jpg,subtotal,16662.34,16662.34,correct,0.986
+scan-043-poor.jpg,tax,1666.23,1666.23,correct,0.997
+scan-043-poor.jpg,total,18328.57,18328.57,correct,0.992
+scan-043-poor.jpg,currency,EUR,EUR,correct,0.99
+scan-044-normal.png,invoice_number,6829203,6829203,correct,0.983
+scan-044-normal.png,invoice_date,2026-06-25,2026-06-25,correct,0.966
+scan-044-normal.png,supplier_name,Silverline Packaging & Sons,Silverline Packaging & Sons,correct,1.0
+scan-044-normal.png,customer_name,Meridian Print LLC,Meridian Print LLC,correct,0.986
+scan-044-normal.png,subtotal,23008.66,23008.66,correct,1.0
+scan-044-normal.png,tax,1380.52,1380.52,correct,0.996
+scan-044-normal.png,total,24389.18,24389.18,correct,0.973
+scan-044-normal.png,currency,,,correct,0.0
+scan-045-poor.png,invoice_number,7298593,7298593,correct,0.995
+scan-045-poor.png,invoice_date,2026-04-08,2026-04-08,correct,0.981
+scan-045-poor.png,supplier_name,Crescent Design,Crescent Design,correct,1.0
+scan-045-poor.png,customer_name,Kennedy and King Inc.,Kennedy and King Inc,correct,0.999
+scan-045-poor.png,subtotal,7865.24,7865.24,correct,1.0
+scan-045-poor.png,tax,589.89,589.89,correct,0.995
+scan-045-poor.png,total,8455.13,8455.13,correct,0.972
+scan-045-poor.png,currency,EUR,EUR,correct,0.99
+scan-046-normal.tiff,invoice_number,2024-0340,2024-0340,correct,0.998
+scan-046-normal.tiff,invoice_date,2024-02-20,2024-02-20,correct,0.984
+scan-046-normal.tiff,supplier_name,Smith Services,Smith Services,correct,1.0
+scan-046-normal.tiff,customer_name,Union Hardware Inc.,Union Hardware Inc,correct,1.0
+scan-046-normal.tiff,subtotal,2167.41,2167.41,correct,0.997
+scan-046-normal.tiff,tax,108.37,108.37,correct,0.997
+scan-046-normal.tiff,total,2301.28,2301.28,correct,0.911
+scan-046-normal.tiff,currency,MYR,MYR,correct,0.99
+scan-047-poor.tiff,invoice_number,INV/2024/08/0024,INV/2024/08/0024,correct,1.0
+scan-047-poor.tiff,invoice_date,2024-08-25,2024-08-25,correct,0.982
+scan-047-poor.tiff,supplier_name,George & Sons,George & Sons,correct,0.999
+scan-047-poor.tiff,customer_name,,,correct,0.092
+scan-047-poor.tiff,subtotal,2816.67,2816.67,correct,0.955
+scan-047-poor.tiff,tax,169.00,,blank,0.244
+scan-047-poor.tiff,total,2985.67,2985.67,correct,0.964
+scan-047-poor.tiff,currency,MYR,MYR,correct,0.99
+scan-048-normal.pdf,invoice_number,INV-80457,INV-80457,correct,0.998
+scan-048-normal.pdf,invoice_date,2023-02-15,2023-02-15,correct,0.968
+scan-048-normal.pdf,supplier_name,Ali and Sheppard Limited,Ali and Sheppard Limited,correct,1.0
+scan-048-normal.pdf,customer_name,Swanson and Wade Supplies Ltd,Swanson and Wade Supplies Ltd,correct,0.984
+scan-048-normal.pdf,subtotal,687.59,687.59,correct,0.999
+scan-048-normal.pdf,tax,51.57,51.57,correct,0.99
+scan-048-normal.pdf,total,749.16,749.16,correct,0.95
+scan-048-normal.pdf,currency,,,correct,0.0
+scan-049-poor.pdf,invoice_number,4415,4415,correct,0.974
+scan-049-poor.pdf,invoice_date,2023-12-10,2023-12-10,correct,0.984
+scan-049-poor.pdf,supplier_name,Foxglove Services,Foxglove Services,correct,1.0
+scan-049-poor.pdf,customer_name,Orchid Steel LLC,Orchid Steel LLC,correct,1.0
+scan-049-poor.pdf,subtotal,11472.66,11472.66,correct,0.997
+scan-049-poor.pdf,tax,573.63,573.63,correct,0.984
+scan-049-poor.pdf,total,12106.29,12106.29,correct,0.967
+scan-049-poor.pdf,currency,EUR,EUR,correct,0.99
+scan-050-normal.jpg,invoice_number,INV-32189,INV-32189,correct,0.999
+scan-050-normal.jpg,invoice_date,2026-05-18,2026-05-18,correct,0.954
+scan-050-normal.jpg,supplier_name,Union Electric Limited,Union Electric Limited,correct,0.996
+scan-050-normal.jpg,customer_name,Delta Logistics Inc.,Delta Logistics Inc,correct,1.0
+scan-050-normal.jpg,subtotal,187246.95,187246.95,correct,0.99
+scan-050-normal.jpg,tax,11234.82,11234.82,correct,0.995
+scan-050-normal.jpg,total,198481.77,,blank,0.194
+scan-050-normal.jpg,currency,,,correct,0.0
+scan-051-poor.jpg,invoice_number,INV/2026/01/0828,INV/2026/01/0828,correct,0.975
+scan-051-poor.jpg,invoice_date,2026-01-12,2026-01-12,correct,0.984
+scan-051-poor.jpg,supplier_name,North Harbour Group,North Harbour Group,correct,0.999
+scan-051-poor.jpg,customer_name,Redbrick,Redbrick,correct,1.0
+scan-051-poor.jpg,subtotal,1163.22,1163.22,correct,0.989
+scan-051-poor.jpg,tax,58.16,58.16,correct,0.981
+scan-051-poor.jpg,total,1221.38,1221.38,correct,0.878
+scan-051-poor.jpg,currency,GBP,GBP,correct,0.99
+scan-052-normal.png,invoice_number,1933984,1933984,correct,0.983
+scan-052-normal.png,invoice_date,2025-10-23,2025-10-23,correct,0.984
+scan-052-normal.png,supplier_name,Silverline Office LLC,Silverline Office LLC,correct,1.0
+scan-052-normal.png,customer_name,Summit Logistics Supplies Ltd,Summit Logistics Supplies Ltd,correct,0.98
+scan-052-normal.png,subtotal,939.70,939.70,correct,1.0
+scan-052-normal.png,tax,77.53,77.53,correct,0.993
+scan-052-normal.png,total,1017.23,1017.23,correct,0.923
+scan-052-normal.png,currency,SGD,SGD,correct,0.99
+scan-053-poor.png,invoice_number,T221031,T221031,correct,0.997
+scan-053-poor.png,invoice_date,2025-04-02,2025-04-02,correct,0.979
+scan-053-poor.png,supplier_name,Evergreen Steel Ltd,Evergreen Steel Ltd,correct,1.0
+scan-053-poor.png,customer_name,Rivera and Morse Inc.,Rivera and Morse Inc,correct,1.0
+scan-053-poor.png,subtotal,10076.26,10076.26,correct,0.999
+scan-053-poor.png,tax,614.58,614.58,correct,0.999
+scan-053-poor.png,total,10680.84,10680.84,correct,0.97
+scan-053-poor.png,currency,EUR,EUR,correct,0.99
+scan-054-normal.tiff,invoice_number,SI53647,SI53647,correct,1.0
+scan-054-normal.tiff,invoice_date,2026-06-25,2026-06-25,correct,0.963
+scan-054-normal.tiff,supplier_name,Andrade LLC,Andrade LLC,correct,0.988
+scan-054-normal.tiff,customer_name,Salazar & Ingram Supplies Ltd,Salazar & Ingram Supplies Ltd,correct,1.0
+scan-054-normal.tiff,subtotal,33790.91,33790.91,correct,0.985
+scan-054-normal.tiff,tax,2534.32,2534.32,correct,0.856
+scan-054-normal.tiff,total,36325.23,,blank,0.476
+scan-054-normal.tiff,currency,EUR,EUR,correct,0.99
+scan-055-poor.tiff,invoice_number,2025-4389,2025-4389,correct,0.999
+scan-055-poor.tiff,invoice_date,2025-07-06,2025-07-06,correct,0.988
+scan-055-poor.tiff,supplier_name,Pioneer Systems,Pioneer Systems,correct,0.999
+scan-055-poor.tiff,customer_name,Lawrence and Barry Supplies Ltd,Lawrence and Barry Supplies Ltd,correct,0.986
+scan-055-poor.tiff,subtotal,93520.61,88844.58,wrong,0.552
+scan-055-poor.tiff,tax,0.00,0.00,correct,0.987
+scan-055-poor.tiff,total,88844.58,93520.61,wrong,0.614
+scan-055-poor.tiff,currency,MYR,MYR,correct,0.99
+scan-056-normal.pdf,invoice_number,INV/2026/01/0832,INV/2026/01/0832,correct,0.983
+scan-056-normal.pdf,invoice_date,2026-01-08,2026-01-08,correct,0.98
+scan-056-normal.pdf,supplier_name,Monsoon Design Ltd,Monsoon Design Ltd,correct,1.0
+scan-056-normal.pdf,customer_name,Bridgewater Supplies Ltd,Bridgewater Supplies Ltd,correct,1.0
+scan-056-normal.pdf,subtotal,28436.31,28436.31,correct,1.0
+scan-056-normal.pdf,tax,2843.63,2843.63,correct,0.996
+scan-056-normal.pdf,total,31279.94,31279.94,correct,0.965
+scan-056-normal.pdf,currency,EUR,EUR,correct,0.99
+scan-057-poor.pdf,invoice_number,6597341,6597341,correct,0.992
+scan-057-poor.pdf,invoice_date,2024-05-15,2024-05-15,correct,0.842
+scan-057-poor.pdf,supplier_name,Summit Limited,Summit Limited,correct,1.0
+scan-057-poor.pdf,customer_name,Frank & Bell Trading Co.,Frank & Bell Trading Co,correct,0.998
+scan-057-poor.pdf,subtotal,2391.38,2391.38,correct,0.999
+scan-057-poor.pdf,tax,179.35,179.35,correct,0.992
+scan-057-poor.pdf,total,2570.73,2570.73,correct,0.962
+scan-057-poor.pdf,currency,EUR,EUR,correct,0.99
+scan-058-normal.jpg,invoice_number,4680,4680,correct,0.981
+scan-058-normal.jpg,invoice_date,2023-03-03,2023-03-03,correct,0.978
+scan-058-normal.jpg,supplier_name,Baker LLC,Baker LLC,correct,0.98
+scan-058-normal.jpg,customer_name,North Harbour Paper Ltd,North Harbour Paper Ltd,correct,1.0
+scan-058-normal.jpg,subtotal,9011.88,9011.88,correct,0.975
+scan-058-normal.jpg,tax,901.19,901.19,correct,0.765
+scan-058-normal.jpg,total,9921.82,,blank,0.342
+scan-058-normal.jpg,currency,SGD,SGD,correct,0.99
+scan-059-poor.jpg,invoice_number,INV/2024/03/0309,INV/2024/03/0309,correct,0.996
+scan-059-poor.jpg,invoice_date,2024-03-30,2024-03-30,correct,0.949
+scan-059-poor.jpg,supplier_name,Union Services,Union Services,correct,0.999
+scan-059-poor.jpg,customer_name,Patel & Sons,Patel & Sons,correct,0.923
+scan-059-poor.jpg,subtotal,39581.00,39581.00,correct,0.999
+scan-059-poor.jpg,tax,2968.58,2968.58,correct,0.501
+scan-059-poor.jpg,total,42549.58,42549.58,correct,0.998
+scan-059-poor.jpg,currency,,,correct,0.0
+scan-060-normal.png,invoice_number,NB-2511-465,NB-2511-465,correct,0.982
+scan-060-normal.png,invoice_date,2025-11-23,2025-11-23,correct,0.982
+scan-060-normal.png,supplier_name,Oakfield Print,Oakfield Print,correct,0.955
+scan-060-normal.png,customer_name,Westbrook Inc.,Westbrook Inc,correct,0.999
+scan-060-normal.png,subtotal,81274.86,81274.86,correct,0.999
+scan-060-normal.png,tax,6095.61,6095.61,correct,1.0
+scan-060-normal.png,total,87370.47,87370.47,correct,0.956
+scan-060-normal.png,currency,USD,USD,correct,0.99
+scan-061-poor.png,invoice_number,INV/2025/11/0300,INV/2025/11/0300,correct,0.994
+scan-061-poor.png,invoice_date,2025-11-24,2025-11-24,correct,0.93
+scan-061-poor.png,supplier_name,Quarry Limited,Quarry Limited,correct,0.999
+scan-061-poor.png,customer_name,Tideway Print LLC,Tideway Print LLC,correct,0.999
+scan-061-poor.png,subtotal,37519.61,37519.61,correct,0.999
+scan-061-poor.png,tax,3095.37,3095.37,correct,0.995
+scan-061-poor.png,total,40614.98,40614.98,correct,0.942
+scan-061-poor.png,currency,EUR,EUR,correct,0.99
+scan-062-normal.tiff,invoice_number,R589877,R589877,correct,0.987
+scan-062-normal.tiff,invoice_date,2024-01-29,2024-01-29,correct,0.983
+scan-062-normal.tiff,supplier_name,Highland Print Inc.,Highland Print Inc,correct,1.0
+scan-062-normal.tiff,customer_name,Orchid Electric Ltd,Orchid Electric Ltd,correct,1.0
+scan-062-normal.tiff,subtotal,31243.52,31243.52,correct,0.987
+scan-062-normal.tiff,tax,6248.70,6248.70,correct,0.898
+scan-062-normal.tiff,total,37492.22,,blank,0.481
+scan-062-normal.tiff,currency,AUD,AUD,correct,0.99
+scan-063-poor.tiff,invoice_number,,,correct,0.0
+scan-063-poor.tiff,invoice_date,2025-04-09,2025-04-09,correct,0.979
+scan-063-poor.tiff,supplier_name,Jamuna Limited,Jamuna Limited,correct,0.999
+scan-063-poor.tiff,customer_name,Eastern Print Ltd,Eastern Print Ltd,correct,1.0
+scan-063-poor.tiff,subtotal,278.60,278.60,correct,0.979
+scan-063-poor.tiff,tax,20.90,,blank,0.16
+scan-063-poor.tiff,total,299.50,299.50,correct,0.99
+scan-063-poor.tiff,currency,EUR,EUR,correct,0.99
+scan-064-normal.pdf,invoice_number,S145083,S145083,correct,0.989
+scan-064-normal.pdf,invoice_date,,,correct,0.0
+scan-064-normal.pdf,supplier_name,Moore & Ahmed Trading Co.,Moore & Ahmed Trading Co,correct,0.983
+scan-064-normal.pdf,customer_name,Hunt Supplies Ltd,Hunt Supplies Ltd,correct,0.997
+scan-064-normal.pdf,subtotal,163320.80,163320.80,correct,1.0
+scan-064-normal.pdf,tax,24498.12,24498.12,correct,0.998
+scan-064-normal.pdf,total,187818.92,187818.92,correct,0.974
+scan-064-normal.pdf,currency,,,correct,0.0
+scan-065-poor.pdf,invoice_number,9556456,9556456,correct,0.984
+scan-065-poor.pdf,invoice_date,2025-11-22,2025-11-22,correct,0.922
+scan-065-poor.pdf,supplier_name,Anchor Foods Trading Co.,Anchor Foods Trading Co,correct,1.0
+scan-065-poor.pdf,customer_name,Falcon & Sons,Falcon & Sons,correct,1.0
+scan-065-poor.pdf,subtotal,3523.20,3523.20,correct,1.0
+scan-065-poor.pdf,tax,290.66,290.66,correct,1.0
+scan-065-poor.pdf,total,3813.86,3813.86,correct,0.874
+scan-065-poor.pdf,currency,EUR,EUR,correct,0.99
+scan-066-normal.jpg,invoice_number,SI77920,SI77920,correct,0.998
+scan-066-normal.jpg,invoice_date,2026-06-20,2026-06-20,correct,0.956
+scan-066-normal.jpg,supplier_name,Mclaughlin,Mclaughlin,correct,0.941
+scan-066-normal.jpg,customer_name,Bridgewater Marine Group,Bridgewater Marine Group,correct,0.999
+scan-066-normal.jpg,subtotal,29703.06,29703.06,correct,0.99
+scan-066-normal.jpg,tax,5940.61,5940.61,correct,0.996
+scan-066-normal.jpg,total,35643.67,,blank,0.437
+scan-066-normal.jpg,currency,GBP,GBP,correct,0.99
+scan-067-poor.jpg,invoice_number,INV/2026/05/0354,INV/2026/05/0354,correct,0.999
+scan-067-poor.jpg,invoice_date,2026-05-08,2026-05-08,correct,0.973
+scan-067-poor.jpg,supplier_name,Lakeview Print LLC,Lakeview Print LLC,correct,0.999
+scan-067-poor.jpg,customer_name,Evergreen Builders Limited,Evergreen Builders Limited,correct,1.0
+scan-067-poor.jpg,subtotal,1565.37,1565.37,correct,0.986
+scan-067-poor.jpg,tax,93.92,93.92,correct,0.981
+scan-067-poor.jpg,total,1659.29,1659.29,correct,0.981
+scan-067-poor.jpg,currency,EUR,EUR,correct,0.99
+scan-068-normal.png,invoice_number,SI33192,SI33192,correct,0.999
+scan-068-normal.png,invoice_date,2024-03-05,2024-03-05,correct,0.938
+scan-068-normal.png,supplier_name,Riverside Marine LLC,Riverside Marine LLC,correct,0.968
+scan-068-normal.png,customer_name,Oakfield LLC,Oakfield LLC,correct,0.977
+scan-068-normal.png,subtotal,350.80,350.80,correct,0.999
+scan-068-normal.png,tax,52.62,52.62,correct,1.0
+scan-068-normal.png,total,403.42,403.42,correct,0.896
+scan-068-normal.png,currency,GBP,GBP,correct,0.99
+scan-069-poor.png,invoice_number,INV/2026/04/0728,INV/2026/04/0728,correct,0.979
+scan-069-poor.png,invoice_date,2026-04-26,2026-04-26,correct,0.988
+scan-069-poor.png,supplier_name,Halcyon Group,Halcyon Group,correct,1.0
+scan-069-poor.png,customer_name,,,correct,0.0
+scan-069-poor.png,subtotal,21.90,21.90,correct,1.0
+scan-069-poor.png,tax,1.64,1.64,correct,1.0
+scan-069-poor.png,total,23.54,23.54,correct,0.572
+scan-069-poor.png,currency,EUR,EUR,correct,0.99
+scan-070-normal.tiff,invoice_number,1392577,1392577,correct,0.999
+scan-070-normal.tiff,invoice_date,2025-04-13,2025-04-13,correct,0.969
+scan-070-normal.tiff,supplier_name,Redbrick Builders Limited,Redbrick Builders Limited,correct,1.0
+scan-070-normal.tiff,customer_name,Cook Ltd,Cook Ltd,correct,1.0
+scan-070-normal.tiff,subtotal,31315.50,31315.50,correct,0.99
+scan-070-normal.tiff,tax,1878.93,1878.93,correct,0.783
+scan-070-normal.tiff,total,33194.43,,blank,0.451
+scan-070-normal.tiff,currency,MYR,MYR,correct,0.99
+scan-071-poor.tiff,invoice_number,B470599,B470599,correct,0.994
+scan-071-poor.tiff,invoice_date,2026-05-26,2026-05-26,correct,0.972
+scan-071-poor.tiff,supplier_name,Bartlett Trading Co.,Bartlett Trading Co,correct,0.999
+scan-071-poor.tiff,customer_name,Evans and Jones Inc.,Evans and Jones Inc,correct,0.982
+scan-071-poor.tiff,subtotal,59495.25,59495.25,correct,1.0
+scan-071-poor.tiff,tax,11899.05,11899.05,correct,0.999
+scan-071-poor.tiff,total,71394.30,71394.30,correct,0.996
+scan-071-poor.tiff,currency,EUR,EUR,correct,0.99
+scan-072-normal.pdf,invoice_number,1071,1071,correct,0.991
+scan-072-normal.pdf,invoice_date,2023-01-19,2023-01-19,correct,0.977
+scan-072-normal.pdf,supplier_name,Simpson and Garcia Inc.,Simpson and Garcia Inc,correct,1.0
+scan-072-normal.pdf,customer_name,Lakeview Electric Trading Co.,Lakeview Electric Trading Co,correct,0.987
+scan-072-normal.pdf,subtotal,542.60,542.60,correct,0.999
+scan-072-normal.pdf,tax,25.77,25.77,correct,0.999
+scan-072-normal.pdf,total,541.24,542.60,wrong,0.709
+scan-072-normal.pdf,currency,,,correct,0.0
+scan-073-poor.pdf,invoice_number,TX-2306-322,TX-2306-322,correct,0.999
+scan-073-poor.pdf,invoice_date,2023-06-21,2023-06-21,correct,0.976
+scan-073-poor.pdf,supplier_name,Patel Group,Patel Group,correct,1.0
+scan-073-poor.pdf,customer_name,Maple Engineering Ltd,Maple Engineering Ltd,correct,1.0
+scan-073-poor.pdf,subtotal,16997.87,16997.87,correct,1.0
+scan-073-poor.pdf,tax,1402.32,1402.32,correct,0.995
+scan-073-poor.pdf,total,18400.19,18400.19,correct,0.95
+scan-073-poor.pdf,currency,EUR,EUR,correct,0.99
+scan-074-normal.jpg,invoice_number,2023-0173,2023-0173,correct,0.999
+scan-074-normal.jpg,invoice_date,2023-12-26,2023-12-26,correct,0.976
+scan-074-normal.jpg,supplier_name,Anchor Design Services,Anchor Design Services,correct,1.0
+scan-074-normal.jpg,customer_name,Jamuna Builders Ltd,Jamuna Builders Ltd,correct,1.0
+scan-074-normal.jpg,subtotal,20773.06,20773.06,correct,0.979
+scan-074-normal.jpg,tax,1557.98,1557.98,correct,0.977
+scan-074-normal.jpg,total,22431.04,,blank,0.185
+scan-074-normal.jpg,currency,,,correct,0.0
+scan-075-poor.jpg,invoice_number,2023-6306,2023-6306,correct,1.0
+scan-075-poor.jpg,invoice_date,2023-02-14,2023-02-14,correct,0.98
+scan-075-poor.jpg,supplier_name,Fisher & Zavala Services,Fisher & Zavala Services,correct,0.999
+scan-075-poor.jpg,customer_name,Evergreen Foods LLC,Evergreen Foods LLC,correct,1.0
+scan-075-poor.jpg,subtotal,45035.58,45035.58,correct,0.975
+scan-075-poor.jpg,tax,2702.13,2702.13,correct,0.982
+scan-075-poor.jpg,total,47737.71,47737.71,correct,0.982
+scan-075-poor.jpg,currency,GBP,GBP,correct,0.99
+scan-076-normal.png,invoice_number,7891034,7891034,correct,0.983
+scan-076-normal.png,invoice_date,2024-10-31,2024-10-31,correct,0.891
+scan-076-normal.png,supplier_name,Silverline Office Limited,Silverline Office Limited,correct,1.0
+scan-076-normal.png,customer_name,Lucas & Richards & Sons,Lucas & Richards & Sons,correct,1.0
+scan-076-normal.png,subtotal,5982.66,5982.66,correct,1.0
+scan-076-normal.png,tax,1196.53,1196.53,correct,0.994
+scan-076-normal.png,total,7179.19,7179.19,correct,0.936
+scan-076-normal.png,currency,MYR,MYR,correct,0.99
+scan-077-poor.png,invoice_number,3559,3559,correct,0.995
+scan-077-poor.png,invoice_date,2023-06-16,2023-06-16,correct,0.979
+scan-077-poor.png,supplier_name,Crescent Builders,Crescent Builders,correct,0.992
+scan-077-poor.png,customer_name,Tideway Builders LLC,Tideway Builders LLC,correct,0.999
+scan-077-poor.png,subtotal,3551.64,3551.64,correct,1.0
+scan-077-poor.png,tax,355.16,355.16,correct,0.995
+scan-077-poor.png,total,3906.80,3906.80,correct,0.961
+scan-077-poor.png,currency,EUR,EUR,correct,0.99
+scan-078-normal.tiff,invoice_number,8687,8687,correct,0.999
+scan-078-normal.tiff,invoice_date,2024-11-22,2024-11-22,correct,0.966
+scan-078-normal.tiff,supplier_name,Mills and Cox Inc.,Mills and Cox Inc,correct,1.0
+scan-078-normal.tiff,customer_name,Beacon LLC,Beacon LLC,correct,1.0
+scan-078-normal.tiff,subtotal,3538.68,3538.68,correct,0.996
+scan-078-normal.tiff,tax,707.74,707.74,correct,0.997
+scan-078-normal.tiff,total,4306.42,4306.42,correct,0.934
+scan-078-normal.tiff,currency,AUD,AUD,correct,0.99
+scan-079-poor.tiff,invoice_number,A779858,A779858,correct,0.997
+scan-079-poor.tiff,invoice_date,2025-02-08,2025-02-08,correct,0.972
+scan-079-poor.tiff,supplier_name,Hernandez Supplies Ltd,Hernandez Supplies Ltd,correct,0.999
+scan-079-poor.tiff,customer_name,Sterling Catering Limited,Sterling Catering Limited,correct,0.995
+scan-079-poor.tiff,subtotal,14706.75,14706.75,correct,0.996
+scan-079-poor.tiff,tax,2233.41,,blank,0.239
+scan-079-poor.tiff,total,16912.76,16912.76,correct,0.989
+scan-079-poor.tiff,currency,SGD,SGD,correct,0.99
+scan-080-normal.pdf,invoice_number,T609022,T609022,correct,0.985
+scan-080-normal.pdf,invoice_date,2026-02-07,2026-02-07,correct,0.978
+scan-080-normal.pdf,supplier_name,Halcyon Logistics,Halcyon Logistics,correct,0.998
+scan-080-normal.pdf,customer_name,Hahn and Daniels,Hahn and Daniels,correct,0.997
+scan-080-normal.pdf,subtotal,1700.05,1700.05,correct,0.999
+scan-080-normal.pdf,tax,140.25,140.25,correct,0.995
+scan-080-normal.pdf,total,1840.30,1840.30,correct,0.97
+scan-080-normal.pdf,currency,MYR,MYR,correct,0.99
+scan-081-poor.pdf,invoice_number,CF-2312-865,CF-2312-865,correct,0.998
+scan-081-poor.pdf,invoice_date,2023-12-05,2023-12-05,correct,0.984
+scan-081-poor.pdf,supplier_name,Cooper Limited,Cooper Limited,correct,0.997
+scan-081-poor.pdf,customer_name,Parker & Robertson Services,Parker & Robertson Services,correct,1.0
+scan-081-poor.pdf,subtotal,47631.76,47631.76,correct,1.0
+scan-081-poor.pdf,tax,7144.76,7144.76,correct,0.999
+scan-081-poor.pdf,total,54776.52,54776.52,correct,0.973
+scan-081-poor.pdf,currency,EUR,EUR,correct,0.99
+scan-082-normal.jpg,invoice_number,1656987,1656987,correct,0.975
+scan-082-normal.jpg,invoice_date,2025-04-24,2025-04-24,correct,0.949
+scan-082-normal.jpg,supplier_name,Padma Textiles Limited,Padma Textiles Limited,correct,1.0
+scan-082-normal.jpg,customer_name,Lane and Mitchell Services,Lane and Mitchell Services,correct,1.0
+scan-082-normal.jpg,subtotal,287.60,287.60,correct,0.998
+scan-082-normal.jpg,tax,28.76,28.76,correct,0.997
+scan-082-normal.jpg,total,316.36,,blank,0.429
+scan-082-normal.jpg,currency,GBP,GBP,correct,0.99
+scan-083-poor.jpg,invoice_number,2023-2951,2023-2951,correct,0.999
+scan-083-poor.jpg,invoice_date,2023-12-01,2023-12-01,correct,0.928
+scan-083-poor.jpg,supplier_name,Quarry Hardware Group,Quarry Hardware Group,correct,0.999
+scan-083-poor.jpg,customer_name,Granite Steel Ltd,Granite Steel Ltd,correct,0.984
+scan-083-poor.jpg,subtotal,81431.25,81431.25,correct,0.999
+scan-083-poor.jpg,tax,0.00,0.00,correct,0.999
+scan-083-poor.jpg,total,81431.25,81431.25,correct,1.0
+scan-083-poor.jpg,currency,,,correct,0.0
+scan-084-normal.png,invoice_number,968024,968024,correct,0.896
+scan-084-normal.png,invoice_date,2025-11-25,2025-11-25,correct,0.904
+scan-084-normal.png,supplier_name,Warren Group,Warren Group,correct,0.997
+scan-084-normal.png,customer_name,Bridgewater Catering Inc.,Bridgewater Catering Inc,correct,0.999
+scan-084-normal.png,subtotal,14498.16,14498.16,correct,0.995
+scan-084-normal.png,tax,0.00,0.00,correct,0.999
+scan-084-normal.png,total,13773.25,13773.25,correct,0.713
+scan-084-normal.png,currency,SGD,SGD,correct,0.99
+scan-085-poor.png,invoice_number,,,correct,0.0
+scan-085-poor.png,invoice_date,2025-09-28,2025-09-28,correct,0.988
+scan-085-poor.png,supplier_name,Jamuna & Sons,Jamuna & Sons,correct,1.0
+scan-085-poor.png,customer_name,Neal Supplies Ltd,Neal Supplies Ltd,correct,0.999
+scan-085-poor.png,subtotal,133688.82,133688.82,correct,1.0
+scan-085-poor.png,tax,13368.88,13368.88,correct,1.0
+scan-085-poor.png,total,147057.70,147057.70,correct,0.977
+scan-085-poor.png,currency,EUR,EUR,correct,0.99
+scan-086-normal.tiff,invoice_number,A938919,A938919,correct,0.999
+scan-086-normal.tiff,invoice_date,2024-06-26,2024-06-26,correct,0.978
+scan-086-normal.tiff,supplier_name,Meridian Steel Services,Meridian Steel Services,correct,0.996
+scan-086-normal.tiff,customer_name,Foxglove Catering Inc.,Foxglove Catering Inc,correct,0.999
+scan-086-normal.tiff,subtotal,71.15,71.15,correct,0.983
+scan-086-normal.tiff,tax,14.23,14.23,correct,0.835
+scan-086-normal.tiff,total,85.38,,blank,0.225
+scan-086-normal.tiff,currency,SGD,SGD,correct,0.99
+scan-087-poor.tiff,invoice_number,SI41573,S141573,wrong,0.998
+scan-087-poor.tiff,invoice_date,2025-04-09,2025-04-09,correct,0.979
+scan-087-poor.tiff,supplier_name,Highland Engineering Services,Highland Engineering Services,correct,0.997
+scan-087-poor.tiff,customer_name,Harvest Logistics,,blank,0.187
+scan-087-poor.tiff,subtotal,16594.26,16594.26,correct,0.992
+scan-087-poor.tiff,tax,1369.03,1369.03,correct,0.996
+scan-087-poor.tiff,total,17963.29,17963.29,correct,0.997
+scan-087-poor.tiff,currency,GBP,GBP,correct,0.99
+scan-088-normal.pdf,invoice_number,A706146,A706146,correct,0.997
+scan-088-normal.pdf,invoice_date,2025-05-06,2025-05-06,correct,0.978
+scan-088-normal.pdf,supplier_name,Nichols Inc.,Nichols Inc,correct,1.0
+scan-088-normal.pdf,customer_name,Castle LLC,Castle LLC,correct,0.999
+scan-088-normal.pdf,subtotal,10150.02,10150.02,correct,1.0
+scan-088-normal.pdf,tax,609.00,609.00,correct,0.999
+scan-088-normal.pdf,total,10784.52,10784.52,correct,0.941
+scan-088-normal.pdf,currency,EUR,EUR,correct,0.99
+scan-089-poor.pdf,invoice_number,SI13016,,blank,0.351
+scan-089-poor.pdf,invoice_date,2024-04-05,2024-04-05,correct,0.981
+scan-089-poor.pdf,supplier_name,Coral Design & Sons,Coral Design & Sons,correct,1.0
+scan-089-poor.pdf,customer_name,Carr Limited,Carr Limited,correct,0.999
+scan-089-poor.pdf,subtotal,732.85,732.85,correct,0.999
+scan-089-poor.pdf,tax,0.00,0.00,correct,0.98
+scan-089-poor.pdf,total,732.85,732.85,correct,0.974
+scan-089-poor.pdf,currency,EUR,EUR,correct,0.99
+scan-090-normal.jpg,invoice_number,356330,356330,correct,0.996
+scan-090-normal.jpg,invoice_date,,,correct,0.0
+scan-090-normal.jpg,supplier_name,Perry Supplies Ltd,Perry Supplies Ltd,correct,1.0
+scan-090-normal.jpg,customer_name,Meridian Office,Meridian Office,correct,0.999
+scan-090-normal.jpg,subtotal,1004.00,1004.00,correct,1.0
+scan-090-normal.jpg,tax,0.00,0.00,correct,0.998
+scan-090-normal.jpg,total,1004.00,1004.00,correct,1.0
+scan-090-normal.jpg,currency,GBP,GBP,correct,0.99
+scan-091-poor.jpg,invoice_number,INV-75208,INV-75208,correct,0.999
+scan-091-poor.jpg,invoice_date,2025-03-05,2025-03-05,correct,0.994
+scan-091-poor.jpg,supplier_name,Smith LLC,Smith LLC,correct,0.999
+scan-091-poor.jpg,customer_name,Padma Foods Trading Co.,Padma Foods Trading Co,correct,0.995
+scan-091-poor.jpg,subtotal,3367.92,3367.92,correct,0.998
+scan-091-poor.jpg,tax,505.19,505.19,correct,0.955
+scan-091-poor.jpg,total,3873.11,3873.11,correct,0.983
+scan-091-poor.jpg,currency,EUR,EUR,correct,0.99
+scan-092-normal.png,invoice_number,3027518,3027518,correct,0.999
+scan-092-normal.png,invoice_date,2023-01-31,2023-01-31,correct,0.902
+scan-092-normal.png,supplier_name,Jamuna Marine Group,Jamuna Marine Group,correct,0.978
+scan-092-normal.png,customer_name,Harvest Steel Trading Co.,Harvest Steel Trading Co,correct,0.989
+scan-092-normal.png,subtotal,44342.16,44342.16,correct,0.999
+scan-092-normal.png,tax,4434.22,4434.22,correct,0.996
+scan-092-normal.png,total,48776.38,48776.38,correct,0.937
+scan-092-normal.png,currency,GBP,GBP,correct,0.99
+scan-093-poor.png,invoice_number,TX-2607-649,,blank,0.073
+scan-093-poor.png,invoice_date,2026-07-17,2026-07-17,correct,0.979
+scan-093-poor.png,supplier_name,Bluegate Logistics LLC,Bluegate Logistics LLC,correct,0.991
+scan-093-poor.png,customer_name,Williams,Williams,correct,0.967
+scan-093-poor.png,subtotal,71564.74,71564.74,correct,0.999
+scan-093-poor.png,tax,5367.36,5367.36,correct,0.998
+scan-093-poor.png,total,76944.10,76944.10,correct,0.942
+scan-093-poor.png,currency,EUR,EUR,correct,0.99
+scan-094-normal.tiff,invoice_number,SI63761,Sl63761,wrong,0.522
+scan-094-normal.tiff,invoice_date,2023-10-09,2023-10-09,correct,0.968
+scan-094-normal.tiff,supplier_name,Thompson & Sons,Thompson & Sons,correct,1.0
+scan-094-normal.tiff,customer_name,Beacon Hardware Limited,Beacon Hardware Limited,correct,1.0
+scan-094-normal.tiff,subtotal,233.58,233.58,correct,1.0
+scan-094-normal.tiff,tax,0.00,0.00,correct,1.0
+scan-094-normal.tiff,total,233.58,233.58,correct,0.999
+scan-094-normal.tiff,currency,,,correct,0.0
+scan-095-poor.tiff,invoice_number,S753377,S753377,correct,0.997
+scan-095-poor.tiff,invoice_date,2026-03-12,2026-03-12,correct,0.973
+scan-095-poor.tiff,supplier_name,Atlas Engineering Inc.,Atlas Engineering Inc,correct,1.0
+scan-095-poor.tiff,customer_name,,,correct,0.103
+scan-095-poor.tiff,subtotal,100417.04,100417.04,correct,0.998
+scan-095-poor.tiff,tax,0.00,0.00,correct,0.981
+scan-095-poor.tiff,total,100417.04,100417.04,correct,1.0
+scan-095-poor.tiff,currency,GBP,GBP,correct,0.99
+scan-096-normal.pdf,invoice_number,5724734,5724734,correct,0.984
+scan-096-normal.pdf,invoice_date,2024-10-01,2024-10-01,correct,0.952
+scan-096-normal.pdf,supplier_name,Anderson and Hernandez Trading Co.,Anderson and Hernandez Trading Co,correct,0.967
+scan-096-normal.pdf,customer_name,Webb and Brown Services,Webb and Brown Services,correct,1.0
+scan-096-normal.pdf,subtotal,26401.67,26401.67,correct,0.999
+scan-096-normal.pdf,tax,1980.13,1980.13,correct,0.963
+scan-096-normal.pdf,total,28390.80,28390.80,correct,0.953
+scan-096-normal.pdf,currency,USD,USD,correct,0.99
+scan-097-poor.pdf,invoice_number,1097573,1097573,correct,0.992
+scan-097-poor.pdf,invoice_date,2023-01-17,2023-01-17,correct,0.945
+scan-097-poor.pdf,supplier_name,O'Brien & Gray Services,O'Brien & Gray Services,correct,0.994
+scan-097-poor.pdf,customer_name,Atlas Packaging LLC,Atlas Packaging LLC,correct,0.999
+scan-097-poor.pdf,subtotal,11311.95,11311.95,correct,0.999
+scan-097-poor.pdf,tax,565.60,565.60,correct,0.993
+scan-097-poor.pdf,total,11877.55,11877.55,correct,0.932
+scan-097-poor.pdf,currency,EUR,EUR,correct,0.99
+scan-098-normal.jpg,invoice_number,2024-8110,2024-8110,correct,0.999
+scan-098-normal.jpg,invoice_date,2024-04-15,2024-04-15,correct,0.963
+scan-098-normal.jpg,supplier_name,Karnaphuli Foods Services,Karnaphuli Foods Services,correct,0.994
+scan-098-normal.jpg,customer_name,Ward & Henderson,Ward & Henderson,correct,0.999
+scan-098-normal.jpg,subtotal,89679.95,89679.95,correct,0.988
+scan-098-normal.jpg,tax,7398.60,7398.60,correct,0.913
+scan-098-normal.jpg,total,97078.55,,blank,0.365
+scan-098-normal.jpg,currency,MYR,MYR,correct,0.99
+scan-099-poor.jpg,invoice_number,INV/2025/08/0902,INV/2025/08/0902,correct,0.989
+scan-099-poor.jpg,invoice_date,2025-08-09,2025-08-09,correct,0.55
+scan-099-poor.jpg,supplier_name,Tideway Logistics Group,Tideway Logistics Group,correct,0.999
+scan-099-poor.jpg,customer_name,Atlas Catering Ltd,Atlas Catering Ltd,correct,1.0
+scan-099-poor.jpg,subtotal,163165.22,163165.22,correct,0.661
+scan-099-poor.jpg,tax,7750.35,7750.35,correct,0.985
+scan-099-poor.jpg,total,162782.81,162782.81,correct,0.798
+scan-099-poor.jpg,currency,,,correct,0.0
+scan-100-normal.png,invoice_number,INV-87305,INV-87305,correct,0.993
+scan-100-normal.png,invoice_date,2026-05-08,2026-05-08,correct,0.978
+scan-100-normal.png,supplier_name,Crescent Marine Group,Crescent Marine Group,correct,0.961
+scan-100-normal.png,customer_name,Smith Inc.,Smith Inc,correct,0.951
+scan-100-normal.png,subtotal,159145.46,159145.46,correct,1.0
+scan-100-normal.png,tax,11935.91,11935.91,correct,0.997
+scan-100-normal.png,total,171081.37,171081.37,correct,0.977
+scan-100-normal.png,currency,,,correct,0.0
+scan-101-poor.png,invoice_number,NB-2408-406,NB-2408-406,correct,0.991
+scan-101-poor.png,invoice_date,2024-08-13,2024-08-13,correct,0.976
+scan-101-poor.png,supplier_name,Wheeler,Wheeler,correct,0.998
+scan-101-poor.png,customer_name,Redbrick Design Limited,Redbrick Design Limited,correct,1.0
+scan-101-poor.png,subtotal,12502.96,12502.96,correct,0.999
+scan-101-poor.png,tax,1885.44,1885.44,correct,0.979
+scan-101-poor.png,total,14390.40,14390.40,correct,0.975
+scan-101-poor.png,currency,EUR,EUR,correct,0.99
+scan-102-normal.tiff,invoice_number,2024-2483,2024-2483,correct,0.999
+scan-102-normal.tiff,invoice_date,2024-06-28,2024-06-28,correct,0.97
+scan-102-normal.tiff,supplier_name,Conway Group,Conway Group,correct,1.0
+scan-102-normal.tiff,customer_name,Westbrook Engineering Ltd,Westbrook Engineering Ltd,correct,1.0
+scan-102-normal.tiff,subtotal,94477.89,94477.89,correct,0.973
+scan-102-normal.tiff,tax,18895.58,18895.58,correct,0.85
+scan-102-normal.tiff,total,113373.47,113373.47,correct,0.511
+scan-102-normal.tiff,currency,EUR,EUR,correct,0.99
+scan-103-poor.tiff,invoice_number,S606999,S606999,correct,0.981
+scan-103-poor.tiff,invoice_date,2024-09-14,2024-09-14,correct,0.986
+scan-103-poor.tiff,supplier_name,Ruiz & Baker & Sons,Ruiz & Baker & Sons,correct,1.0
+scan-103-poor.tiff,customer_name,Gibson Limited,Gibson Limited,correct,0.986
+scan-103-poor.tiff,subtotal,566.88,566.88,correct,0.997
+scan-103-poor.tiff,tax,56.69,56.69,correct,0.996
+scan-103-poor.tiff,total,623.57,623.57,correct,0.987
+scan-103-poor.tiff,currency,EUR,EUR,correct,0.99
+scan-104-normal.pdf,invoice_number,INV-75767,INV-75767,correct,0.996
+scan-104-normal.pdf,invoice_date,2024-06-20,2024-06-20,correct,0.95
+scan-104-normal.pdf,supplier_name,Atlas Catering Inc.,Atlas Catering Inc,correct,1.0
+scan-104-normal.pdf,customer_name,Orchid,Orchid,correct,0.991
+scan-104-normal.pdf,subtotal,2294.30,2294.30,correct,0.996
+scan-104-normal.pdf,tax,108.98,108.98,correct,0.971
+scan-104-normal.pdf,total,2288.56,2288.56,correct,0.811
+scan-104-normal.pdf,currency,EUR,EUR,correct,0.99
+scan-105-poor.pdf,invoice_number,2026-5788,2026-5788,correct,0.99
+scan-105-poor.pdf,invoice_date,2026-02-10,2026-02-10,correct,0.991
+scan-105-poor.pdf,supplier_name,Redbrick Marine Trading Co.,Redbrick Marine Trading Co,correct,1.0
+scan-105-poor.pdf,customer_name,Beacon Systems,Beacon Systems,correct,1.0
+scan-105-poor.pdf,subtotal,6333.44,6333.44,correct,1.0
+scan-105-poor.pdf,tax,522.51,522.51,correct,1.0
+scan-105-poor.pdf,total,6855.95,6855.95,correct,0.961
+scan-105-poor.pdf,currency,EUR,EUR,correct,0.99
+scan-106-normal.jpg,invoice_number,6863,6863,correct,0.999
+scan-106-normal.jpg,invoice_date,2025-09-07,2025-09-07,correct,0.985
+scan-106-normal.jpg,supplier_name,Morris Ltd,Morris Ltd,correct,0.99
+scan-106-normal.jpg,customer_name,Ironwood Trading Co.,Ironwood Trading Co,correct,1.0
+scan-106-normal.jpg,subtotal,15013.00,15013.00,correct,0.99
+scan-106-normal.jpg,tax,3002.60,3002.60,correct,0.989
+scan-106-normal.jpg,total,18015.60,,blank,0.391
+scan-106-normal.jpg,currency,USD,USD,correct,0.99
+scan-107-poor.jpg,invoice_number,9967381,9967381,correct,0.991
+scan-107-poor.jpg,invoice_date,2023-12-27,2023-12-27,correct,0.961
+scan-107-poor.jpg,supplier_name,Harvest Foods,Harvest Foods,correct,0.997
+scan-107-poor.jpg,customer_name,Halcyon Paper Ltd,Halcyon Paper Ltd,correct,1.0
+scan-107-poor.jpg,subtotal,109308.02,109308.02,correct,0.994
+scan-107-poor.jpg,tax,6558.48,6558.48,correct,0.996
+scan-107-poor.jpg,total,115866.50,115866.50,correct,0.994
+scan-107-poor.jpg,currency,EUR,EUR,correct,0.99
+scan-108-normal.png,invoice_number,CF-2511-963,CF-2511-963,correct,0.991
+scan-108-normal.png,invoice_date,2025-11-26,2025-11-26,correct,0.872
+scan-108-normal.png,supplier_name,Larkspur Builders Trading Co.,Larkspur Builders Trading Co,correct,0.965
+scan-108-normal.png,customer_name,Highland Packaging,Highland Packaging,correct,0.99
+scan-108-normal.png,subtotal,101583.02,101583.02,correct,0.999
+scan-108-normal.png,tax,5079.15,5079.15,correct,1.0
+scan-108-normal.png,total,106662.17,106662.17,correct,0.954
+scan-108-normal.png,currency,EUR,EUR,correct,0.99
+scan-109-poor.png,invoice_number,INV/2023/01/0095,INV/2023/01/0095,correct,0.941
+scan-109-poor.png,invoice_date,2023-01-19,2023-01-19,correct,0.948
+scan-109-poor.png,supplier_name,Wright LLC,Wright LLC,correct,1.0
+scan-109-poor.png,customer_name,Riverside Paper LLC,Riverside Paper LLC,correct,0.996
+scan-109-poor.png,subtotal,1206.16,1206.16,correct,0.998
+scan-109-poor.png,tax,99.51,99.51,correct,1.0
+scan-109-poor.png,total,1331.17,1331.17,correct,0.969
+scan-109-poor.png,currency,EUR,EUR,correct,0.99
+scan-110-normal.tiff,invoice_number,7277,7277,correct,0.999
+scan-110-normal.tiff,invoice_date,2026-02-23,2026-02-23,correct,0.96
+scan-110-normal.tiff,supplier_name,Orchid Paper Inc.,Orchid Paper Inc,correct,1.0
+scan-110-normal.tiff,customer_name,Monsoon & Sons,Monsoon & Sons,correct,1.0
+scan-110-normal.tiff,subtotal,1232.04,1232.04,correct,0.998
+scan-110-normal.tiff,tax,184.81,184.81,correct,0.997
+scan-110-normal.tiff,total,1416.85,1416.85,correct,0.537
+scan-110-normal.tiff,currency,EUR,EUR,correct,0.99
+scan-111-poor.tiff,invoice_number,,,correct,0.0
+scan-111-poor.tiff,invoice_date,2023-10-20,2023-10-20,correct,0.943
+scan-111-poor.tiff,supplier_name,Hayes & Hendricks LLC,Hayes & Hendricks LLC,correct,0.999
+scan-111-poor.tiff,customer_name,Foxglove & Sons,Foxglove & Sons,correct,0.993
+scan-111-poor.tiff,subtotal,72785.83,72785.83,correct,0.786
+scan-111-poor.tiff,tax,13829.31,13829.31,correct,0.983
+scan-111-poor.tiff,total,82975.85,82975.85,correct,0.999
+scan-111-poor.tiff,currency,MYR,MYR,correct,0.99
+scan-112-normal.pdf,invoice_number,R599586,R599586,correct,0.96
+scan-112-normal.pdf,invoice_date,,2023-06-12,wrong,0.677
+scan-112-normal.pdf,supplier_name,Bluegate Engineering,Bluegate Engineering,correct,0.998
+scan-112-normal.pdf,customer_name,Clark & Sons,Clark & Sons,correct,1.0
+scan-112-normal.pdf,subtotal,3674.36,3674.36,correct,0.998
+scan-112-normal.pdf,tax,220.46,220.46,correct,0.999
+scan-112-normal.pdf,total,3894.82,3894.82,correct,0.979
+scan-112-normal.pdf,currency,GBP,GBP,correct,0.99
+scan-113-poor.pdf,invoice_number,INV/2024/04/0029,INV/2024/04/0029,correct,0.998
+scan-113-poor.pdf,invoice_date,2024-04-17,2024-04-17,correct,0.991
+scan-113-poor.pdf,supplier_name,Reynolds & Meadows & Sons,Reynolds & Meadows & Sons,correct,1.0
+scan-113-poor.pdf,customer_name,Tran & Stewart Supplies Ltd,Tran & Stewart Supplies Ltd,correct,0.999
+scan-113-poor.pdf,subtotal,213.16,213.16,correct,1.0
+scan-113-poor.pdf,tax,31.97,31.97,correct,1.0
+scan-113-poor.pdf,total,245.13,245.13,correct,0.805
+scan-113-poor.pdf,currency,EUR,EUR,correct,0.99
+scan-114-normal.jpg,invoice_number,S575605,S575605,correct,0.998
+scan-114-normal.jpg,invoice_date,2024-09-13,2024-09-13,correct,0.962
+scan-114-normal.jpg,supplier_name,Oakfield Marine Ltd,Oakfield Marine Ltd,correct,0.996
+scan-114-normal.jpg,customer_name,Delta & Sons,Delta & Sons,correct,1.0
+scan-114-normal.jpg,subtotal,178.32,178.32,correct,0.998
+scan-114-normal.jpg,tax,13.37,13.37,correct,0.861
+scan-114-normal.jpg,total,191.69,,blank,0.339
+scan-114-normal.jpg,currency,,,correct,0.0
+scan-115-poor.jpg,invoice_number,INV/2024/03/0941,INV/2024/03/0941,correct,0.997
+scan-115-poor.jpg,invoice_date,2024-03-25,2024-03-25,correct,0.974
+scan-115-poor.jpg,supplier_name,Crescent Packaging Group,Crescent Packaging Group,correct,0.999
+scan-115-poor.jpg,customer_name,Foxglove Builders Supplies Ltd,Foxglove Builders Supplies Ltd,correct,1.0
+scan-115-poor.jpg,subtotal,4609.13,4609.13,correct,0.827
+scan-115-poor.jpg,tax,380.25,380.25,correct,0.99
+scan-115-poor.jpg,total,4989.38,4989.38,correct,0.996
+scan-115-poor.jpg,currency,AUD,AUD,correct,0.99
+scan-116-normal.png,invoice_number,2026-7230,2026-7230,correct,0.992
+scan-116-normal.png,invoice_date,2026-04-03,2026-04-03,correct,0.918
+scan-116-normal.png,supplier_name,Granite Hardware Services,Granite Hardware Services,correct,0.999
+scan-116-normal.png,customer_name,Franklin & Hardy Trading Co.,Franklin & Hardy Trading Co,correct,1.0
+scan-116-normal.png,subtotal,243.90,243.90,correct,0.999
+scan-116-normal.png,tax,48.78,48.78,correct,0.998
+scan-116-normal.png,total,292.68,292.68,correct,0.842
+scan-116-normal.png,currency,SGD,SGD,correct,0.99
+scan-117-poor.png,invoice_number,S971545,S971545,correct,0.516
+scan-117-poor.png,invoice_date,2023-08-30,2023-08-30,correct,0.974
+scan-117-poor.png,supplier_name,Harvest Steel Group,Harvest Steel Group,correct,0.995
+scan-117-poor.png,customer_name,,,correct,0.063
+scan-117-poor.png,subtotal,512.94,512.94,correct,0.999
+scan-117-poor.png,tax,73.09,73.09,correct,0.981
+scan-117-poor.png,total,560.38,560.38,correct,0.976
+scan-117-poor.png,currency,EUR,EUR,correct,0.99
+scan-118-normal.tiff,invoice_number,TX-2505-530,TX-2505-530,correct,0.999
+scan-118-normal.tiff,invoice_date,2025-05-11,2025-05-11,correct,0.975
+scan-118-normal.tiff,supplier_name,Newman & Sons,Newman & Sons,correct,1.0
+scan-118-normal.tiff,customer_name,Rosario Limited,Rosario Limited,correct,1.0
+scan-118-normal.tiff,subtotal,133031.76,133031.76,correct,0.989
+scan-118-normal.tiff,tax,19954.76,19954.76,correct,0.992
+scan-118-normal.tiff,total,152986.52,,blank,0.175
+scan-118-normal.tiff,currency,MYR,MYR,correct,0.99
+scan-119-poor.tiff,invoice_number,SI89084,SI89084,correct,1.0
+scan-119-poor.tiff,invoice_date,2024-11-26,2024-11-26,correct,0.971
+scan-119-poor.tiff,supplier_name,Larkspur LLC,Larkspur LLC,correct,0.999
+scan-119-poor.tiff,customer_name,Jamuna Logistics Trading Co.,Jamuna Logistics Trading Co,correct,0.99
+scan-119-poor.tiff,subtotal,3340.74,3340.74,correct,0.945
+scan-119-poor.tiff,tax,261.83,261.83,correct,0.991
+scan-119-poor.tiff,total,3435.53,3435.53,correct,0.997
+scan-119-poor.tiff,currency,GBP,GBP,correct,0.99

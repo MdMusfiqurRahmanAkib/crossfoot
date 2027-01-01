@@ -1,0 +1,278 @@
+Backend: Python 3.13.18, PostgreSQL 16 with pgvector, run on 2027-01-01
+
+============================= test session starts ==============================
+
+testpaths: tests
+collecting ... collected 207 items
+tests/test_api.py::test_upload_answers_at_once_and_work_happens_later PASSED [  0%]
+tests/test_api.py::test_one_bad_file_does_not_reject_the_batch PASSED    [  0%]
+tests/test_api.py::test_unsupported_and_oversized_files_are_refused_on_arrival PASSED [  1%]
+tests/test_api.py::test_same_bytes_are_processed_once PASSED             [  1%]
+tests/test_api.py::test_path_in_a_filename_is_ignored PASSED             [  2%]
+tests/test_api.py::test_formats_end_to_end[cross.pdf] PASSED             [  2%]
+tests/test_api.py::test_formats_end_to_end[form.xlsx] PASSED             [  3%]
+tests/test_api.py::test_formats_end_to_end[scan.tiff] PASSED             [  3%]
+tests/test_api.py::test_page_picture PASSED                              [  4%]
+tests/test_api.py::test_correction_clears_the_finding_and_is_kept_in_the_history PASSED [  4%]
+tests/test_api.py::test_two_reviewers_cannot_overwrite_each_other PASSED [  5%]
+tests/test_api.py::test_invalid_corrections_are_refused[body0] PASSED    [  5%]
+tests/test_api.py::test_invalid_corrections_are_refused[body1] PASSED    [  6%]
+tests/test_api.py::test_invalid_corrections_are_refused[body2] PASSED    [  6%]
+tests/test_api.py::test_invalid_corrections_are_refused[body3] PASSED    [  7%]
+tests/test_api.py::test_line_corrections_are_checked_again PASSED        [  7%]
+tests/test_api.py::test_approval_needs_errors_to_be_acknowledged PASSED  [  8%]
+tests/test_api.py::test_duplicate_is_flagged_and_released_when_the_number_is_corrected PASSED [  8%]
+tests/test_api.py::test_a_register_naming_an_invoice_is_not_a_duplicate_of_it PASSED [  9%]
+tests/test_api.py::test_reprocess_refuses_to_discard_human_work PASSED   [  9%]
+tests/test_api.py::test_only_failed_pages_are_read_again PASSED          [ 10%]
+tests/test_api.py::test_dead_job_can_be_retried_from_the_api PASSED      [ 10%]
+tests/test_api.py::test_delete_removes_file_and_records PASSED           [ 11%]
+tests/test_api.py::test_keyword_search_finds_part_of_a_number PASSED     [ 11%]
+tests/test_api.py::test_semantic_search_finds_what_the_words_do_not_say[poultry-0] PASSED [ 12%]
+tests/test_api.py::test_semantic_search_finds_what_the_words_do_not_say[solicitor's advice on a rental agreement-1] PASSED [ 12%]
+tests/test_api.py::test_semantic_search_finds_what_the_words_do_not_say[computer screen-2] PASSED [ 13%]
+tests/test_api.py::test_semantic_search_finds_what_the_words_do_not_say[janitorial work-3] PASSED [ 13%]
+tests/test_api.py::test_search_respects_filters PASSED                   [ 14%]
+tests/test_api.py::test_record_filters PASSED                            [ 14%]
+tests/test_api.py::test_export_disarms_formulas PASSED                   [ 14%]
+tests/test_api.py::test_pdf_against_spreadsheet PASSED                   [ 15%]
+tests/test_api.py::test_cross_check_input_is_checked PASSED              [ 15%]
+tests/test_api.py::test_api_key PASSED                                   [ 16%]
+tests/test_api.py::test_unknown_ids_are_404 PASSED                       [ 16%]
+tests/test_api.py::test_large_register_is_processed_quickly PASSED       [ 17%]
+tests/test_extract.py::test_all_fields_of_every_known_template[plain] PASSED [ 17%]
+tests/test_extract.py::test_all_fields_of_every_known_template[ruled] PASSED [ 18%]
+tests/test_extract.py::test_all_fields_of_every_known_template[us_letter] PASSED [ 18%]
+tests/test_extract.py::test_all_fields_of_every_known_template[centred] PASSED [ 19%]
+tests/test_extract.py::test_all_fields_of_every_known_template[typewriter] PASSED [ 19%]
+tests/test_extract.py::test_all_fields_of_every_known_template[german] PASSED [ 20%]
+tests/test_extract.py::test_all_fields_of_every_known_template[french] PASSED [ 20%]
+tests/test_extract.py::test_all_fields_of_every_known_template[south_asia] PASSED [ 21%]
+tests/test_extract.py::test_all_fields_of_every_known_template[banded] PASSED [ 21%]
+tests/test_extract.py::test_all_fields_of_every_known_template[compact] PASSED [ 22%]
+tests/test_extract.py::test_all_fields_of_every_known_template[boxed] PASSED [ 22%]
+tests/test_extract.py::test_all_fields_of_every_known_template[boxed_band] PASSED [ 23%]
+tests/test_extract.py::test_published_values_are_always_printed_on_the_page PASSED [ 23%]
+tests/test_extract.py::test_a_missing_field_stays_empty[missing_number-invoice_number] PASSED [ 24%]
+tests/test_extract.py::test_a_missing_field_stays_empty[missing_date-invoice_date] PASSED [ 24%]
+tests/test_extract.py::test_a_missing_field_stays_empty[missing_customer-customer_name] PASSED [ 25%]
+tests/test_extract.py::test_wrong_arithmetic_is_passed_on_untouched PASSED [ 25%]
+tests/test_extract.py::test_ambiguous_date_is_marked_down_and_keeps_both_readings PASSED [ 26%]
+tests/test_extract.py::test_every_field_says_where_it_came_from PASSED   [ 26%]
+tests/test_extract.py::test_a_bundle_is_cut_at_the_right_pages PASSED    [ 27%]
+tests/test_extract.py::test_lines_continue_over_pages PASSED             [ 27%]
+tests/test_extract.py::test_a_statement_gives_one_record_per_row PASSED  [ 28%]
+tests/test_extract.py::test_a_letter_gives_no_record PASSED              [ 28%]
+tests/test_extract.py::test_heading_roles PASSED                         [ 28%]
+tests/test_extract.py::test_register_headings PASSED                     [ 29%]
+tests/test_extract.py::test_sheet_register_skips_title_blank_and_total_rows PASSED [ 29%]
+tests/test_extract.py::test_sheet_with_one_row_per_line_groups_by_invoice PASSED [ 30%]
+tests/test_extract.py::test_text_where_a_number_belongs_is_not_guessed PASSED [ 30%]
+tests/test_extract.py::test_json_trees_match_scikit_learn PASSED         [ 31%]
+tests/test_extract.py::test_model_covers_every_field PASSED              [ 31%]
+tests/test_extract.py::test_two_lengths_of_one_name_are_not_rivals PASSED [ 32%]
+tests/test_ingest.py::test_type_comes_from_the_bytes_not_the_name PASSED [ 32%]
+tests/test_ingest.py::test_bad_files_are_named_for_what_is_wrong[a.pdf--empty_file] PASSED [ 33%]
+tests/test_ingest.py::test_bad_files_are_named_for_what_is_wrong[a.pdf-data1-corrupt_file] PASSED [ 33%]
+tests/test_ingest.py::test_bad_files_are_named_for_what_is_wrong[a.csv-data2-corrupt_file] PASSED [ 34%]
+tests/test_ingest.py::test_bad_files_are_named_for_what_is_wrong[a.exe-MZ\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00-unsupported_type] PASSED [ 34%]
+tests/test_ingest.py::test_digital_pdf_keeps_words_and_positions PASSED  [ 35%]
+tests/test_ingest.py::test_rotated_page_reads_upright PASSED             [ 35%]
+tests/test_ingest.py::test_password_and_damage_are_told_apart PASSED     [ 36%]
+tests/test_ingest.py::test_one_bad_page_does_not_stop_the_others PASSED  [ 36%]
+tests/test_ingest.py::test_scanned_pdf_goes_through_ocr PASSED           [ 37%]
+tests/test_ingest.py::test_tilted_and_noisy_photo_is_straightened PASSED [ 37%]
+tests/test_ingest.py::test_sideways_scan_is_turned PASSED                [ 38%]
+tests/test_ingest.py::test_every_tiff_page_is_read PASSED                [ 38%]
+tests/test_ingest.py::test_photo_cut_short_is_read_and_reported PASSED   [ 39%]
+tests/test_ingest.py::test_photo_with_nothing_left_is_an_error PASSED    [ 39%]
+tests/test_ingest.py::test_blank_scan_is_not_an_error PASSED             [ 40%]
+tests/test_ingest.py::test_cells_keep_their_exact_content PASSED         [ 40%]
+tests/test_ingest.py::test_all_sheets_are_read_and_hidden_ones_are_marked PASSED [ 41%]
+tests/test_ingest.py::test_formula_without_a_stored_value_is_reported PASSED [ 41%]
+tests/test_ingest.py::test_old_xls_dates PASSED                          [ 42%]
+tests/test_ingest.py::test_csv_dialects[Number;Total\nA1;1.234,50\nA2;99,00\n-row0] PASSED [ 42%]
+tests/test_ingest.py::test_csv_dialects[Number,Total\nA1,"1,234.50"\nA2,99.00\n-row1] PASSED [ 42%]
+tests/test_ingest.py::test_csv_dialects[\xff\xfeN\x00u\x00m\x00b\x00e\x00r\x00\t\x00T\x00o\x00t\x00a\x00l\x00\n\x00A\x001\x00\t\x005\x00\n\x00-row2] PASSED [ 43%]
+tests/test_ingest.py::test_csv_dialects[Name;Total\nM\xfcller;5\n-row3] PASSED [ 43%]
+tests/test_ingest.py::test_csv_dialects[\xef\xbb\xbfName|Total\nX|5\n-row4] PASSED [ 44%]
+tests/test_ingest.py::test_unusable_workbooks[PK\x03\x04 broken-corrupt_file] PASSED [ 44%]
+tests/test_ingest.py::test_unusable_workbooks[data1-no_content] PASSED   [ 45%]
+tests/test_layout.py::test_words_are_ordered_by_position_not_by_arrival PASSED [ 45%]
+tests/test_layout.py::test_a_wide_gap_starts_a_new_cell PASSED           [ 46%]
+tests/test_layout.py::test_dump_and_load_round_trip PASSED               [ 46%]
+tests/test_layout.py::test_keys PASSED                                   [ 47%]
+tests/test_llm.py::test_supported_answers_pass_and_carry_a_position PASSED [ 47%]
+tests/test_llm.py::test_unsupported_answers_are_thrown_away[total-145.00-Total 145.00] PASSED [ 48%]
+tests/test_llm.py::test_unsupported_answers_are_thrown_away[total-125.00-Please pay GBP 120.00] PASSED [ 48%]
+tests/test_llm.py::test_unsupported_answers_are_thrown_away[subtotal-96.00-Subtotal 100.00] PASSED [ 49%]
+tests/test_llm.py::test_unsupported_answers_are_thrown_away[invoice_date-2024-05-23-Dated 23/04/2024] PASSED [ 49%]
+tests/test_llm.py::test_unsupported_answers_are_thrown_away[supplier_name-Oakfield Holdings International-Oakfield Supplies] PASSED [ 50%]
+tests/test_llm.py::test_unsupported_answers_are_thrown_away[currency-USD-Please pay GBP 120.00] PASSED [ 50%]
+tests/test_llm.py::test_unsupported_answers_are_thrown_away[invoice_number-1003-Invoice No 1002] PASSED [ 51%]
+tests/test_llm.py::test_invented_line_items_are_thrown_away PASSED       [ 51%]
+tests/test_llm.py::test_agreement_raises_confidence_and_disagreement_asks_a_person PASSED [ 52%]
+tests/test_llm.py::test_a_value_only_the_model_saw_is_sent_to_review PASSED [ 52%]
+tests/test_llm.py::test_outage_falls_back_to_the_built_in_result PASSED  [ 53%]
+tests/test_llm.py::test_instructions_inside_a_document_change_nothing PASSED [ 53%]
+tests/test_llm.py::test_anthropic_request_shape PASSED                   [ 54%]
+tests/test_llm.py::test_openai_request_shape PASSED                      [ 54%]
+tests/test_llm.py::test_malformed_replies_become_one_kind_of_error[reply0] PASSED [ 55%]
+tests/test_llm.py::test_malformed_replies_become_one_kind_of_error[reply1] PASSED [ 55%]
+tests/test_llm.py::test_malformed_replies_become_one_kind_of_error[reply2] PASSED [ 56%]
+tests/test_llm.py::test_long_documents_keep_their_start_and_end PASSED   [ 56%]
+tests/test_queue.py::test_no_job_is_given_out_twice PASSED               [ 57%]
+tests/test_queue.py::test_first_slice_of_a_new_file_overtakes_a_long_one PASSED [ 57%]
+tests/test_queue.py::test_documents_are_finished_before_new_ones_are_started PASSED [ 57%]
+tests/test_queue.py::test_an_expired_lease_is_claimed_again_and_marked_lost PASSED [ 58%]
+tests/test_queue.py::test_failures_are_retried_then_buried PASSED        [ 58%]
+tests/test_queue.py::test_a_page_that_kills_the_worker_only_costs_that_page PASSED [ 59%]
+tests/test_queue.py::test_interrupted_reading_keeps_finished_pages PASSED [ 59%]
+tests/test_queue.py::test_migrations_can_run_again[2] PASSED             [ 60%]
+tests/test_reconcile.py::test_format_differences_in_the_number_do_not_matter PASSED [ 60%]
+tests/test_reconcile.py::test_differences_are_listed_per_field PASSED    [ 61%]
+tests/test_reconcile.py::test_silence_on_one_side_is_not_a_difference PASSED [ 61%]
+tests/test_reconcile.py::test_the_other_reading_of_an_ambiguous_date_counts_as_agreement PASSED [ 62%]
+tests/test_reconcile.py::test_near_miss_is_proposed_not_assumed PASSED   [ 62%]
+tests/test_reconcile.py::test_unrelated_invoices_are_not_paired_just_because_the_total_is_equal PASSED [ 63%]
+tests/test_reconcile.py::test_missing_number_can_still_be_matched_by_everything_else PASSED [ 63%]
+tests/test_reconcile.py::test_double_entry_shows_up_once PASSED          [ 64%]
+tests/test_reconcile.py::test_same_short_number_from_two_suppliers_pairs_correctly PASSED [ 64%]
+tests/test_reconcile.py::test_company_names PASSED                       [ 65%]
+tests/test_reconcile.py::test_totals_add_up_per_currency PASSED          [ 65%]
+tests/test_reconcile.py::test_five_thousand_rows_stay_quick PASSED       [ 66%]
+tests/test_validate.py::test_a_consistent_invoice_is_clean PASSED        [ 66%]
+tests/test_validate.py::test_missing_essentials_are_errors[invoice_number] PASSED [ 67%]
+tests/test_validate.py::test_missing_essentials_are_errors[invoice_date] PASSED [ 67%]
+tests/test_validate.py::test_missing_essentials_are_errors[supplier_name] PASSED [ 68%]
+tests/test_validate.py::test_missing_essentials_are_errors[total] PASSED [ 68%]
+tests/test_validate.py::test_receipts_need_neither_customer_nor_number PASSED [ 69%]
+tests/test_validate.py::test_total_mismatch_says_what_was_expected PASSED [ 69%]
+tests/test_validate.py::test_printed_adjustments_are_taken_into_account[extras0-115.00] PASSED [ 70%]
+tests/test_validate.py::test_printed_adjustments_are_taken_into_account[extras1-115.00] PASSED [ 70%]
+tests/test_validate.py::test_printed_adjustments_are_taken_into_account[extras2-128.00] PASSED [ 71%]
+tests/test_validate.py::test_printed_adjustments_are_taken_into_account[extras3-119.98] PASSED [ 71%]
+tests/test_validate.py::test_an_adjustment_cannot_explain_an_unrelated_gap PASSED [ 71%]
+tests/test_validate.py::test_rounding_of_a_cent_is_tolerated PASSED      [ 72%]
+tests/test_validate.py::test_lines_against_subtotal_and_line_arithmetic PASSED [ 72%]
+tests/test_validate.py::test_tax_inclusive_prices_are_information_not_an_error PASSED [ 73%]
+tests/test_validate.py::test_implausible_values[values0-future_date] PASSED [ 73%]
+tests/test_validate.py::test_implausible_values[values1-old_date] PASSED [ 74%]
+tests/test_validate.py::test_implausible_values[values2-negative_amount] PASSED [ 74%]
+tests/test_validate.py::test_implausible_values[values3-tax_rate] PASSED [ 75%]
+tests/test_validate.py::test_implausible_values[values4-zero_total] PASSED [ 75%]
+tests/test_validate.py::test_credit_notes_may_be_negative PASSED         [ 76%]
+tests/test_validate.py::test_uncertain_values_are_flagged_until_a_person_confirms PASSED [ 76%]
+tests/test_validate.py::test_a_withheld_guess_is_shown_with_the_finding PASSED [ 77%]
+tests/test_validate.py::test_a_register_is_only_judged_by_its_own_columns PASSED [ 77%]
+tests/test_values.py::test_amount_formats[$ 1,234.50-1234.50] PASSED     [ 78%]
+tests/test_values.py::test_amount_formats[1.234,50 EUR-1234.50] PASSED   [ 78%]
+tests/test_values.py::test_amount_formats[1 234,50-1234.50] PASSED       [ 79%]
+tests/test_values.py::test_amount_formats[1,23,456.00-123456.00] PASSED  [ 79%]
+tests/test_values.py::test_amount_formats[1'234.50-1234.50] PASSED       [ 80%]
+tests/test_values.py::test_amount_formats[RM1,250.80-1250.80] PASSED     [ 80%]
+tests/test_values.py::test_amount_formats[(12.00)--12.00] PASSED         [ 81%]
+tests/test_values.py::test_amount_formats[12.00---12.00] PASSED          [ 81%]
+tests/test_values.py::test_amount_formats[USD-20.00--20.00] PASSED       [ 82%]
+tests/test_values.py::test_amount_formats[66.911.80-66911.80] PASSED     [ 82%]
+tests/test_values.py::test_amount_formats[0,00-0.00] PASSED              [ 83%]
+tests/test_values.py::test_things_that_are_not_one_amount[15%] PASSED    [ 83%]
+tests/test_values.py::test_things_that_are_not_one_amount[12/03/2024] PASSED [ 84%]
+tests/test_values.py::test_things_that_are_not_one_amount[10:45] PASSED  [ 84%]
+tests/test_values.py::test_things_that_are_not_one_amount[INV-2044] PASSED [ 85%]
+tests/test_values.py::test_things_that_are_not_one_amount[two] PASSED    [ 85%]
+tests/test_values.py::test_things_that_are_not_one_amount[3 x 4.00] PASSED [ 85%]
+tests/test_values.py::test_lone_separator_follows_the_rest_of_the_document PASSED [ 86%]
+tests/test_values.py::test_date_formats[25/12/2018 8:13-2018-12-25] PASSED [ 86%]
+tests/test_values.py::test_date_formats[7. Mai 2014-2014-05-07] PASSED   [ 87%]
+tests/test_values.py::test_date_formats[Jan 1, 2016-2016-01-01] PASSED   [ 87%]
+tests/test_values.py::test_date_formats[07DEC17-2017-12-07] PASSED       [ 88%]
+tests/test_values.py::test_date_formats[2023-03-01-2023-03-01] PASSED    [ 88%]
+tests/test_values.py::test_date_formats[31.05.14-2014-05-31] PASSED      [ 89%]
+tests/test_values.py::test_date_formats[1 de marzo de 2024-2024-03-01] PASSED [ 89%]
+tests/test_values.py::test_date_formats[Date :10-03-201823:03:06-2018-03-10] PASSED [ 90%]
+tests/test_values.py::test_impossible_date_is_not_repaired PASSED        [ 90%]
+tests/test_values.py::test_swappable_date_reports_both_readings PASSED   [ 91%]
+tests/test_values.py::test_day_month_order_comes_from_evidence[texts0-None-expected0] PASSED [ 91%]
+tests/test_values.py::test_day_month_order_comes_from_evidence[texts1-None-expected1] PASSED [ 92%]
+tests/test_values.py::test_day_month_order_comes_from_evidence[texts2-GBP-expected2] PASSED [ 92%]
+tests/test_values.py::test_day_month_order_comes_from_evidence[texts3-USD-expected3] PASSED [ 93%]
+tests/test_values.py::test_day_month_order_comes_from_evidence[texts4-None-expected4] PASSED [ 93%]
+tests/test_values.py::test_a_sort_code_is_no_evidence_about_dates PASSED [ 94%]
+tests/test_values.py::test_date_followed_by_a_comma PASSED               [ 94%]
+tests/test_values.py::test_us_paper_overrules_the_currency_but_settles_nothing PASSED [ 95%]
+tests/test_values.py::test_bare_dollar_is_not_a_currency PASSED          [ 95%]
+tests/test_values.py::test_longer_label_hides_the_shorter_one_inside_it[Sub Total-subtotal] PASSED [ 96%]
+tests/test_values.py::test_longer_label_hides_the_shorter_one_inside_it[Total Amount (excl. GST)-subtotal] PASSED [ 96%]
+tests/test_values.py::test_longer_label_hides_the_shorter_one_inside_it[Grand Total-total] PASSED [ 97%]
+tests/test_values.py::test_longer_label_hides_the_shorter_one_inside_it[Due Date-due_date] PASSED [ 97%]
+tests/test_values.py::test_longer_label_hides_the_shorter_one_inside_it[Invoice Date-date] PASSED [ 98%]
+tests/test_values.py::test_longer_label_hides_the_shorter_one_inside_it[GST Reg No-tax_id] PASSED [ 98%]
+tests/test_values.py::test_longer_label_hides_the_shorter_one_inside_it[Rechnungsnr.-number] PASSED [ 99%]
+tests/test_values.py::test_longer_label_hides_the_shorter_one_inside_it[InvoiceNo-number] PASSED [ 99%]
+tests/test_values.py::test_longer_label_hides_the_shorter_one_inside_it[Num\xe9ro de facture-number] PASSED [100%]
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.13.18-final-0 _______________
+Name                              Stmts   Miss  Cover
+-----------------------------------------------------
+crossfoot/__init__.py                 1      0   100%
+crossfoot/api/__init__.py             0      0   100%
+crossfoot/api/app.py                351     41    88%
+crossfoot/api/schemas.py            219      1    99%
+crossfoot/config.py                  34      0   100%
+crossfoot/db.py                      31      1    97%
+crossfoot/embed.py                   32      0   100%
+crossfoot/errors.py                   5      0   100%
+crossfoot/extract/__init__.py         0      0   100%
+crossfoot/extract/candidates.py     286      9    97%
+crossfoot/extract/labels.py          59      0   100%
+crossfoot/extract/llm.py            148      6    96%
+crossfoot/extract/ranker.py         119      4    97%
+crossfoot/extract/records.py        285     23    92%
+crossfoot/extract/segment.py         45      2    96%
+crossfoot/extract/tables.py         258      7    97%
+crossfoot/extract/values.py         128      4    97%
+crossfoot/ingest/__init__.py          0      0   100%
+crossfoot/ingest/images.py           55     11    80%
+crossfoot/ingest/ocr.py             118     15    87%
+crossfoot/ingest/pdf.py             115      8    93%
+crossfoot/ingest/sheets.py          190     23    88%
+crossfoot/ingest/sniff.py            35      4    89%
+crossfoot/keys.py                    18      0   100%
+crossfoot/layout.py                 110      1    99%
+crossfoot/pipeline.py               173      8    95%
+crossfoot/queue.py                   26      0   100%
+crossfoot/reconcile.py              137      2    99%
+crossfoot/search.py                 112      3    97%
+crossfoot/store.py                  122      2    98%
+crossfoot/validate.py               107      1    99%
+crossfoot/worker.py                 118     48    59%
+-----------------------------------------------------
+TOTAL                              3437    224    93%
+======================== 207 passed in 66.35s (0:01:06) ========================
+
+
+Frontend: node v22.24.0
+
+ ✓ src/pages/Record.test.tsx > a corrected total is sent with the version that was open, and the finding goes away 239ms
+ ✓ src/pages/Record.test.tsx > a record with open errors cannot be approved by accident 16ms
+ ✓ src/pages/Record.test.tsx > a clash with another reviewer keeps the edit on screen and offers a reload 99ms
+ ✓ src/pages/Record.test.tsx > an ambiguous date offers both readings 64ms
+ ✓ src/pages/Record.test.tsx > marks follow the findings 0ms
+ ✓ src/pages/Record.test.tsx > a printed amount RM 1,234.50 becomes 1234.50 0ms
+ ✓ src/pages/Record.test.tsx > a printed amount 1.234,50 EUR becomes 1234.50 0ms
+ ✓ src/pages/Record.test.tsx > a printed amount 12,000 becomes 12000 0ms
+ ✓ src/pages/Record.test.tsx > a printed amount -5.00 becomes -5.00 0ms
+ ✓ src/format.test.ts > money 1234567.5 reads 1,234,567.50 2ms
+ ✓ src/format.test.ts > money -20 reads -20.00 0ms
+ ✓ src/format.test.ts > money 0.1250 reads 0.125 0ms
+ ✓ src/format.test.ts > money 99999999999999.99 reads 99,999,999,999,999.99 0ms
+ ✓ src/format.test.ts > money null reads  0ms
+ ✓ src/format.test.ts > money abc reads abc 0ms
+ ✓ src/format.test.ts > dates are written out so the month cannot be mistaken 14ms
+ ✓ src/format.test.ts > quantities lose their trailing zeros 1ms
+ ✓ src/format.test.ts > progress counts pages 1ms
+ Test Files  2 passed (2)
+      Tests  18 passed (18)
+   Start at  13:49:42
+   Duration  1.75s (environment 58%, tests 28%, import 10%, transform 2%)

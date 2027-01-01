@@ -1,0 +1,555 @@
+document,field,expected,extracted,outcome,confidence
+005.jpg,invoice_date,2019-01-09,2019-01-09,correct,0.993
+005.jpg,supplier_name,ABC HO TRADING,tan chay yee ABC HO TRADING,wrong,0.923
+005.jpg,total,31.00,31.00,correct,0.978
+008.jpg,invoice_date,2018-02-12,2018-02-12,correct,0.993
+008.jpg,supplier_name,PERNIAGAAN ZHENG HUI,PERNIAGAAN ZHENG HUI,correct,0.934
+008.jpg,total,112.45,112.46,wrong,0.927
+030.jpg,invoice_date,2018-03-05,2018-03-05,correct,0.994
+030.jpg,supplier_name,UNIHAKKA INTERNATIONAL SDN BHD,UNIHAKKA INTERNATIONAL SDN BHD,correct,0.984
+030.jpg,total,8.20,8.20,correct,0.886
+032.jpg,invoice_date,2018-03-03,2018-03-03,correct,0.994
+032.jpg,supplier_name,UNIHAKKA INTERNATIONAL SDN BHD,UNIHAKKA INTERNATIONAL-SDN BHD,correct,0.955
+032.jpg,total,8.20,8.20,correct,0.951
+033.jpg,invoice_date,2018-03-10,2018-03-10,correct,0.994
+033.jpg,supplier_name,UNIHAKKA INTERNATIONAL SDN BHD,UNIHAKKA INTERNATIONAL SDN BHD,correct,0.983
+034.jpg,invoice_date,2018-03-09,2018-03-09,correct,0.993
+034.jpg,supplier_name,PERNIAGAAN ZHENG HUI,PERNIAGAAN ZHENG HUI,correct,0.841
+034.jpg,total,332.30,332.30,correct,0.982
+035.jpg,invoice_date,2018-03-12,2018-03-12,correct,0.994
+035.jpg,supplier_name,UNIHAKKA INTERNATIONAL SDN BHD,UNIHAKKA INTERNATIONAL SDN BHD,correct,0.976
+035.jpg,total,8.20,8.20,correct,0.826
+036.jpg,invoice_date,2018-03-14,2018-03-14,correct,0.994
+036.jpg,supplier_name,UNIHAKKA INTERNATIONAL SDN BHD,UNIHAKKA INTERNATIONAL SDN BHD,correct,0.985
+036.jpg,total,8.20,8.20,correct,0.957
+039.jpg,invoice_date,2018-03-30,2018-03-30,correct,0.993
+039.jpg,supplier_name,OWNER BY CASTLE BLUE S/B,Owner by Castle Blue S/B,correct,0.64
+039.jpg,total,189.75,189.75,correct,0.543
+040.jpg,invoice_date,2018-03-12,2018-03-12,correct,0.993
+040.jpg,supplier_name,THREE STOOGES,THREE STOOGES BISTRO & CAFE,wrong,0.91
+040.jpg,total,343.95,343.95,correct,0.805
+041.jpg,invoice_date,2018-03-03,2018-03-03,correct,0.993
+041.jpg,supplier_name,THREE STOOGES,THREE STOOGES BISTRO & CAFE,wrong,0.82
+041.jpg,total,174.90,174.90,correct,0.886
+044.jpg,invoice_date,2018-03-18,2018-03-18,correct,0.994
+044.jpg,supplier_name,UNIHAKKA INTERNATIONAL SDN BHD,UNIHAKKA INTERNATIONAL SDN BHD,correct,0.983
+044.jpg,total,8.60,8.60,correct,0.985
+045.jpg,invoice_date,2018-03-27,2018-03-27,correct,0.994
+045.jpg,supplier_name,UNIHAKKA INTERNATIONAL SDN BHD,UNIHAKKA INTERNATIONAL SDN BHD,correct,0.983
+045.jpg,total,6.90,6.90,correct,0.979
+046.jpg,invoice_date,2018-03-18,2018-03-18,correct,0.993
+046.jpg,supplier_name,PASAR MINI JIN SENG,PASAR MINI JIN SENG,correct,0.884
+046.jpg,total,28.60,28.60,correct,0.99
+049.jpg,invoice_date,2018-03-15,2018-03-15,correct,0.994
+049.jpg,supplier_name,PERNIAGAAN ZHENG HUI,PERNIAGAAN ZHENG HUI,correct,0.963
+049.jpg,total,8.00,8.00,correct,0.953
+050.jpg,invoice_date,2018-03-23,2018-03-23,correct,0.972
+050.jpg,supplier_name,TIMELESS KITCHENETTE SDN BHD,Timeless Kitchenette Sdn Bhd,correct,0.683
+050.jpg,total,593.10,593.10,correct,0.998
+051.jpg,invoice_date,2018-03-22,2018-03-22,correct,0.994
+051.jpg,supplier_name,UNIHAKKA INTERNATIONAL SDN BHD,UNIHAKKA INTERNATIONAL SDN BHD,correct,0.975
+051.jpg,total,7.60,7.60,correct,0.992
+052.jpg,invoice_date,2018-03-23,2018-03-23,correct,0.975
+052.jpg,supplier_name,PAGOH REST AND SERVICE AREA,,blank,0.379
+052.jpg,total,10.00,10.00,correct,0.987
+053.jpg,invoice_date,2018-03-24,2018-03-24,correct,0.994
+053.jpg,supplier_name,UNIHAKKA INTERNATIONAL SDN BHD,UNIHAKKA INTERNATIONAL SDN BHD,correct,0.978
+053.jpg,total,9.20,9.20,correct,0.963
+055.jpg,invoice_date,2018-03-19,2018-03-19,correct,0.994
+055.jpg,supplier_name,UNIHAKKA INTERNATIONAL SDN BHD,UNIHAKKA INTERNATIONAL SDN BHD,correct,0.975
+055.jpg,total,8.20,8.20,correct,0.917
+056.jpg,invoice_date,2018-03-21,2018-03-21,correct,0.994
+056.jpg,supplier_name,UNIHAKKA INTERNATIONAL SDN BHD,UNIHAKKA INTERNATIONAL SDN BHD,correct,0.976
+056.jpg,total,8.70,8.70,correct,0.921
+057.jpg,invoice_date,2018-03-29,2018-03-29,correct,0.994
+057.jpg,supplier_name,UNIHAKKA INTERNATIONAL SDN BHD,UNIHAKKA INTERNATIONAL SDN BHD,correct,0.98
+057.jpg,total,7.10,7.10,correct,0.996
+058.jpg,invoice_date,2018-03-30,2018-03-30,correct,0.896
+058.jpg,supplier_name,UNIHAKKA INTERNATIONAL SDN BHD,UNIHAKKA INTERNATIONAL SDN BHD,correct,0.999
+058.jpg,total,8.20,8.20,correct,0.939
+067.jpg,invoice_date,2018-01-06,2018-01-06,correct,0.994
+067.jpg,supplier_name,LIAN CHI PU TIAN VEGETARIAN RESTAURANT SDN BHD,,blank,0.337
+067.jpg,total,53.55,53.55,correct,0.926
+072.jpg,invoice_date,2018-03-01,2018-03-01,correct,0.994
+072.jpg,supplier_name,POPULAR BOOK CO. (M) SDN BHD,POPULAR BOOK CO. (M) SDN BHD,correct,0.915
+072.jpg,total,49.40,49.40,correct,0.647
+078.jpg,invoice_date,2017-02-02,2017-02-02,correct,0.993
+078.jpg,supplier_name,THAI DELICIOUS RESTAURANT,THAI DELICIOUS RESTAURANT,correct,0.971
+078.jpg,total,92.80,92.80,correct,0.86
+080.jpg,invoice_date,2017-09-21,2017-09-21,correct,0.994
+080.jpg,supplier_name,HON HWA HARDWARE TRADING,HON HWA HARDWARE TRADING,correct,0.893
+080.jpg,total,10.40,10.40,correct,0.995
+082.jpg,invoice_date,2017-02-08,2017-02-08,correct,0.993
+082.jpg,supplier_name,HON HWA HARDWARE TRADING,HON HWA HARDWARE TRADING,correct,0.889
+082.jpg,total,277.00,277.00,correct,0.924
+092.jpg,invoice_date,2018-03-23,2018-03-23,correct,0.993
+092.jpg,supplier_name,ADVANCO COMPANY,"Wangsa Link, Wangsa Maju",wrong,0.635
+092.jpg,total,83.00,83.00,correct,0.814
+095.jpg,invoice_date,2018-01-07,2018-01-07,correct,0.994
+095.jpg,supplier_name,POPULAR BOOK CO. (M) SDN BHD,POPULAR BOOK CO. AHE NOS (W),wrong,0.817
+095.jpg,total,31.45,31.45,correct,0.744
+096.jpg,invoice_date,2018-03-29,2018-03-29,correct,0.993
+096.jpg,supplier_name,POPULAR BOOK CO. (M) SDN BHD,POPULAR BOOK CO. (M) SDN BHD,correct,0.9
+096.jpg,total,9.65,9.65,correct,0.902
+097.jpg,invoice_date,2018-01-12,2018-01-12,correct,0.993
+097.jpg,supplier_name,POPULAR BOOK CO. (M) SDN BHD,POPULAR BOOK CO. (M) SDN BHD,correct,0.917
+097.jpg,total,21.00,21.00,correct,0.715
+104.jpg,invoice_date,2017-12-30,2017-12-30,correct,0.993
+104.jpg,supplier_name,T.A.S LEISURE SDN BHD,T.A.S Leisure Sdn Bhd,correct,0.807
+104.jpg,total,102.40,102.40,correct,0.978
+112.jpg,invoice_date,2018-01-14,,blank,0.163
+112.jpg,supplier_name,SUN VICTORY SDN BHD,Dutamas SUN VICTORY SDN BHD,wrong,0.832
+112.jpg,total,4.00,4.00,correct,0.994
+133.jpg,invoice_date,2017-09-27,2017-09-27,correct,0.994
+133.jpg,supplier_name,ASO ELECTRICAL TRADING SDN BHD,ASO ELECTRICAL TRADING SDN BHD,correct,0.839
+133.jpg,total,248.05,248.05,correct,0.976
+135.jpg,invoice_date,2017-12-04,2017-12-04,correct,0.55
+135.jpg,supplier_name,ASO ELECTRICAL TRADING SDN BHD,ASO ELECTRICAL TRADING SDN BHD,correct,0.908
+135.jpg,total,99.00,,blank,0.469
+146.jpg,invoice_date,2018-03-24,2018-03-24,correct,0.994
+146.jpg,supplier_name,PAPPARICH BMC,PappaRich BMC,correct,0.834
+146.jpg,total,72.93,73.00,wrong,0.706
+153.jpg,invoice_date,2018-02-06,2018-02-06,correct,0.994
+153.jpg,supplier_name,POPULAR BOOK CO. (M) SDN BHD,CO. (M) SDN BHD,wrong,0.763
+153.jpg,total,14.65,14.65,correct,0.925
+154.jpg,invoice_date,2018-03-22,2018-03-22,correct,0.993
+154.jpg,supplier_name,KHE ELECTRICAL TRADING,KHE ELECTRICAL TRADING,correct,0.799
+154.jpg,total,101.75,101.75,correct,0.85
+159.jpg,invoice_date,2018-01-05,2018-01-05,correct,0.994
+159.jpg,supplier_name,FUN N CHEER (MALURI),FUN N CHEER (MALURI),correct,0.883
+159.jpg,total,29.80,,blank,0.409
+170.jpg,invoice_date,2018-03-25,2018-03-25,correct,0.993
+170.jpg,supplier_name,ZEN AND COFFEE 28 S/B,Zen and coffee 28 S/B,correct,0.836
+170.jpg,total,105.00,105.00,correct,0.998
+171.jpg,invoice_date,2018-03-04,2018-03-04,correct,0.994
+171.jpg,supplier_name,GUARDIAN HEALTH AND BEAUTY SDN BHD,,blank,0.341
+171.jpg,total,12.00,12.00,correct,0.932
+175.jpg,invoice_date,2018-02-11,2018-02-11,correct,0.993
+175.jpg,supplier_name,POPULAR BOOK CO. (M) SDN BHD,POPULAR BOOK CO. (M) SDN BHD,correct,0.918
+175.jpg,total,11.80,11.80,correct,0.967
+189.jpg,invoice_date,2018-03-02,2018-03-02,correct,0.55
+189.jpg,supplier_name,YONG CEN ENTERPRISE,YONG CEN ENTERPRISE,correct,0.898
+189.jpg,total,63.35,63.35,correct,0.96
+191.jpg,invoice_date,2018-03-10,2018-03-10,correct,0.994
+191.jpg,supplier_name,ENW HARDWARE CENTRE (M) SDN BHD,ENW Hardware Centre (M) Sdn. Bhd,correct,0.967
+191.jpg,total,34.00,34.00,correct,0.968
+193.jpg,invoice_date,2018-03-01,2018-03-01,correct,0.993
+193.jpg,supplier_name,POPULAR BOOK CO. (M) SDN BHD,CO. (M) SDN BHD,wrong,0.86
+193.jpg,total,4.00,4.00,correct,0.888
+196.jpg,invoice_date,2018-03-11,2018-03-11,correct,0.994
+196.jpg,supplier_name,POPULAR BOOK CO. (M) SDN BHD,CO. (M) SDN BHD,wrong,0.851
+196.jpg,total,5.75,5.75,correct,0.951
+210.jpg,invoice_date,2018-01-29,2018-01-29,correct,0.993
+210.jpg,supplier_name,KAISON FURNISHING SDN BHD,KAISON FURNISHING SDN BHD,correct,0.949
+210.jpg,total,7838.80,7838.80,correct,0.992
+212.jpg,invoice_date,2018-01-17,2018-01-17,correct,0.993
+212.jpg,supplier_name,ADVANCO COMPANY,"Wangsa Link, Wangsa Maju",wrong,0.731
+212.jpg,total,29.00,29.00,correct,0.998
+213.jpg,invoice_date,2018-02-28,2018-02-28,correct,0.994
+213.jpg,supplier_name,ADVANCO COMPANY,"Wangsa Link, Wangsa Maju",wrong,0.739
+213.jpg,total,10.45,11.60,wrong,0.606
+216.jpg,invoice_date,2018-01-17,2018-01-17,correct,0.994
+216.jpg,supplier_name,ADVANCO COMPANY,"Wangsa Link, Wangsa Maju",wrong,0.663
+216.jpg,total,7.00,7.00,correct,0.996
+218.jpg,invoice_date,2018-01-15,2018-01-15,correct,0.993
+218.jpg,supplier_name,TRENDYMAX (M) SDN. BHD.,TRENDYMAX (M) SDN. BHD,correct,0.708
+218.jpg,total,329.10,329.10,correct,0.991
+221.jpg,invoice_date,2018-01-24,2018-01-24,correct,0.994
+221.jpg,supplier_name,POPULAR BOOK CO. (M) SDN BHD,POPULAR BOOK CO. (M) SDN BHD,correct,0.916
+221.jpg,total,30.10,30.10,correct,0.974
+222.jpg,invoice_date,2018-02-27,2018-02-27,correct,0.995
+222.jpg,supplier_name,POPULAR BOOK CO. (M) SDN BHD,POPULAR BOOK CO. (M) SDN BHD,correct,0.915
+222.jpg,total,41.00,41.00,correct,0.955
+223.jpg,invoice_date,2018-03-05,2018-03-05,correct,0.995
+223.jpg,supplier_name,POPULAR BOOK CO. (M) SDN BHD,POPULAR BOOK CO. (M) SDN BHD,correct,0.927
+223.jpg,total,9.90,11.00,wrong,0.672
+224.jpg,invoice_date,2018-03-19,2018-03-19,correct,0.994
+224.jpg,supplier_name,BOON SENG PAPER SDN BHD,BOON SENG PAPER SDN BHD,correct,0.929
+224.jpg,total,31.80,31.80,correct,0.981
+233.jpg,invoice_date,2017-02-09,2017-02-09,correct,0.994
+233.jpg,supplier_name,Y SOON FATT S/B,SOON FATT S/B,correct,0.94
+233.jpg,total,362.50,362.50,correct,0.943
+238.jpg,invoice_date,2017-03-31,2017-03-31,correct,0.993
+238.jpg,supplier_name,OLIVE9 PHARMACY SDN BHD,LIVE9 FHARHACY SDN BHD,wrong,0.935
+238.jpg,total,12.15,,blank,0.413
+239.jpg,invoice_date,2017-04-06,,blank,0.0
+239.jpg,supplier_name,SEGI CASH & CARRY SDN. BHD.,Goods,wrong,0.653
+239.jpg,total,50.45,50.45,correct,0.878
+242.jpg,invoice_date,2017-01-05,2017-01-05,correct,0.994
+242.jpg,supplier_name,SEGI CASH & CARRY SDN.BHD,,blank,0.495
+242.jpg,total,12.60,12.60,correct,0.755
+243.jpg,invoice_date,2017-01-04,2017-01-04,correct,0.994
+243.jpg,supplier_name,SEGI CASH & CARRY SDN.BHD,For'feedback or complaint,wrong,0.615
+243.jpg,total,20.05,20.05,correct,0.97
+247.jpg,invoice_date,2017-02-06,2017-02-06,correct,0.994
+247.jpg,supplier_name,YONG SOON FATT S/B,YONG SOON FATT S/B,correct,0.983
+247.jpg,total,758.70,758.70,correct,0.688
+255.jpg,invoice_date,2017-04-25,2017-04-25,correct,0.993
+255.jpg,supplier_name,YONG CEN ENTERPRISE,YONG CEN ENTERPRISE POSTED,wrong,0.786
+255.jpg,total,94.00,94.00,correct,0.996
+257.jpg,invoice_date,2017-04-30,2017-04-30,correct,0.993
+257.jpg,supplier_name,AMANO MALAYSIA SDN BHD,AMANO MALAYSIA SON BHD,correct,0.937
+257.jpg,total,3.00,3.00,correct,0.953
+258.jpg,invoice_date,2017-04-30,2017-04-30,correct,0.993
+258.jpg,supplier_name,AMANO MALAYSIA SDN BHD,AMANO MALAYSIA SDN BHD,correct,0.969
+258.jpg,total,1.00,1.00,correct,0.994
+263.jpg,invoice_date,2017-05-17,2017-05-17,correct,0.994
+263.jpg,supplier_name,HERO DISTRIBUTION SDN BHD,HERO DISTRIBUTION SDN BHD,correct,0.942
+263.jpg,total,41.50,41.50,correct,0.848
+264.jpg,invoice_date,2017-05-25,,blank,0.0
+264.jpg,supplier_name,SEGI CASH & CARRY SDN. BHD.,MFM,wrong,0.612
+264.jpg,total,118.35,118.35,correct,0.97
+265.jpg,invoice_date,2017-05-15,2017-05-15,correct,0.994
+265.jpg,supplier_name,BROADVIEW MARKETING SDN BHD,Broadview Marketing Sdn Bhd,correct,0.953
+265.jpg,total,4.70,4.70,correct,0.969
+269.jpg,invoice_date,2017-10-21,2017-10-21,correct,0.994
+269.jpg,supplier_name,IN-SPARKLE TRADING SDN BHD,IN-SPARKLE TRADING SDN BHD,correct,0.988
+269.jpg,total,250.00,250.00,correct,0.974
+272.jpg,invoice_date,2017-06-03,2017-06-03,correct,0.55
+272.jpg,supplier_name,BROADVIEW MARKETING SDN BHD,Broadview Marketing Sdn Bhd,correct,0.96
+272.jpg,total,18.00,18.00,correct,0.998
+281.jpg,invoice_date,2018-04-07,2018-04-07,correct,0.994
+281.jpg,supplier_name,DI HUAN YA RESTAURANT,DI HUAN YA RESTAURANT,correct,0.975
+281.jpg,total,35.00,35.00,correct,0.843
+283.jpg,invoice_date,2018-04-02,2018-04-02,correct,0.994
+283.jpg,supplier_name,UNIHAKKA INTERNATIONAL SDN BHD,UNIHAKKA INTERNATIONAL SDN BHD,correct,0.96
+283.jpg,total,8.20,8.20,correct,0.984
+284.jpg,invoice_date,2018-04-03,2018-04-03,correct,0.994
+284.jpg,supplier_name,UNIHAKKA INTERNATIONAL SDN BHD,UNIHAKKA INTERNATIONAL SDN BHD,correct,0.963
+284.jpg,total,7.10,7.10,correct,0.993
+285.jpg,invoice_date,2018-04-09,2018-04-09,correct,0.994
+285.jpg,supplier_name,UNIHAKKA INTERNATIONAL SDN BHD,UNIHAKKA INTERNATIONAL SDN BHD,correct,0.952
+285.jpg,total,8.20,8.20,correct,0.981
+286.jpg,invoice_date,2018-04-10,2018-04-10,correct,0.994
+286.jpg,supplier_name,UNIHAKKA INTERNATIONAL SDN BHD,UNIHAKKA INTERNATIONAL SDN BHD,correct,0.975
+286.jpg,total,7.60,7.60,correct,0.992
+287.jpg,invoice_date,2018-04-11,2018-04-11,correct,0.994
+287.jpg,supplier_name,UNIHAKKA INTERNATIONAL SDN BHD,UNIHAKKA INTERNATIONAL SDN BHD,correct,0.984
+287.jpg,total,8.20,8.20,correct,0.974
+288.jpg,invoice_date,2018-04-06,2018-04-06,correct,0.993
+288.jpg,supplier_name,HASHA PETROKIOSK,HASHA PETROKIOSK,correct,0.94
+288.jpg,total,50.00,50.00,correct,0.982
+291.jpg,invoice_date,2018-04-18,2018-04-18,correct,0.994
+291.jpg,supplier_name,UNIHAKKA INTERNATIONAL SDN BHD,UNIHAKKA INTERNATIONAL SDN BHD,correct,0.976
+291.jpg,total,7.00,7.00,correct,0.993
+292.jpg,invoice_date,2018-04-16,2018-04-16,correct,0.994
+292.jpg,supplier_name,UNIHAKKA INTERNATIONAL SDN BHD,UNIHAKKA INTERNATIONAL SDN BHD,correct,0.982
+292.jpg,total,8.20,8.20,correct,0.876
+294.jpg,invoice_date,2018-04-15,2018-04-15,correct,0.993
+294.jpg,supplier_name,PASAR MINI JIN SENG,PASAR MINI JIN SENG,correct,0.899
+294.jpg,total,44.90,44.90,correct,0.583
+295.jpg,invoice_date,2018-04-19,2018-04-19,correct,0.994
+295.jpg,supplier_name,UNIHAKKA INTERNATIONAL SDN BHD,UNIHAKKA INTERNATIONAL SDN BHD,correct,0.983
+295.jpg,total,9.90,9.90,correct,0.638
+298.jpg,invoice_date,2018-04-08,2018-04-08,correct,0.55
+298.jpg,supplier_name,THE COFFEE BEAN & TEA LEAF (M) SDN. BHD.,TEA LEAF (M) SDN. BHD,wrong,0.795
+298.jpg,total,12.00,12.00,correct,0.945
+312.jpg,invoice_date,2018-05-19,2018-05-19,correct,0.994
+312.jpg,supplier_name,GUARDIAN HEALTH AND BEAUTY SDN BHD,Guardian Health And Beauty Sdn Bhd,correct,0.658
+312.jpg,total,38.37,38.37,correct,0.887
+328.jpg,invoice_date,2017-07-21,2017-07-21,correct,0.993
+328.jpg,supplier_name,GARDENIA BAKERIES (KI ) SDN BHD,GARDENIA BAKERIES (KL) SDN BHD,correct,0.971
+328.jpg,total,33.05,33.05,correct,0.803
+329.jpg,invoice_date,2017-08-30,2017-08-30,correct,0.993
+329.jpg,supplier_name,GARDENIA BAKERIES (KL) SDN BHD,GARDENIA BAKERIES (EL) SDN BHD,correct,0.969
+329.jpg,total,53.14,,blank,0.397
+330.jpg,invoice_date,2017-07-30,2017-07-30,correct,0.993
+330.jpg,supplier_name,GARDENIA BAKERIES (KL) SDN BHD,GARDENIA BAKERIES (KL) SDN BHD,correct,0.968
+330.jpg,total,20.21,20.21,correct,0.69
+331.jpg,invoice_date,2017-07-27,2017-07-27,correct,0.993
+331.jpg,supplier_name,GARDENIA BAKERIES (KL) SDN BHD,GARDENIA BAKERIES (KLISDN BHD,correct,0.97
+331.jpg,total,94.19,194.19,wrong,0.882
+332.jpg,invoice_date,2017-07-25,2017-07-25,correct,0.993
+332.jpg,supplier_name,GARDENIA BAKERIES (KL) SDN BHD,GARDENIA BAKERIES (KL) SDN BHD,correct,0.971
+332.jpg,total,24.83,24.83,correct,0.779
+333.jpg,invoice_date,2017-07-24,2017-07-24,correct,0.993
+333.jpg,supplier_name,GARDENIA BAKERIES (KL) SDN BHD,GARDENIA BAKERIES (KL) SDN BHD,correct,0.971
+333.jpg,total,27.10,27.10,correct,0.906
+334.jpg,invoice_date,2017-08-25,2017-08-25,correct,0.993
+334.jpg,supplier_name,GARDENIA BAKERIES (KL) SDN BHD,GARDENIA BAKERIES (KL) SDN BHD,correct,0.97
+334.jpg,total,36.36,,blank,0.478
+335.jpg,invoice_date,2017-08-28,2017-08-28,correct,0.994
+335.jpg,supplier_name,GARDENIA BAKERIES (KL) SDN BHD,GARDENIA BAKERIES (KL) SDN BHD,correct,0.969
+335.jpg,total,41.44,41.44,correct,0.834
+336.jpg,invoice_date,2017-08-24,2017-08-24,correct,0.993
+336.jpg,supplier_name,GARDENIA BAKERIES (KL) SDN BHD,GARDENIA BAKERIES (KL) SDN BHD,correct,0.968
+336.jpg,total,39.78,,blank,0.467
+337.jpg,invoice_date,2017-08-21,2017-08-21,correct,0.993
+337.jpg,supplier_name,GARDENIA BAKERIES (KL) SDN BHD,GARDENIA BAKERIES (KL) SDN BHD,correct,0.817
+337.jpg,total,73.55,73.55,correct,0.915
+338.jpg,invoice_date,2017-08-19,2017-08-19,correct,0.993
+338.jpg,supplier_name,GARDENIA BAKERIES (KL) SDN BHD,GARDENIA BAKERIES (KL) SDN BHD,correct,0.97
+338.jpg,total,50.60,,blank,0.442
+339.jpg,invoice_date,2017-08-17,2017-08-17,correct,0.993
+339.jpg,supplier_name,GARDENIA BAKERIES (KL) SDN BHD,GARDENIA BAKERLES (KL) SDN BHD,correct,0.969
+339.jpg,total,7.97,9.36,wrong,0.815
+340.jpg,invoice_date,2017-08-06,2017-08-06,correct,0.993
+340.jpg,supplier_name,GARDENIA BAKERIES (KL) SDN BHD,GARDENIA BAKERIES (KL) SDN BHD,correct,0.979
+340.jpg,total,68.41,,blank,0.466
+342.jpg,invoice_date,2017-08-05,2017-08-05,correct,0.993
+342.jpg,supplier_name,GARDENIA BAKERIES (KL) SDN BHD,GARDENIA BAKERIES (KL) SDN BHD,correct,0.971
+342.jpg,total,19.31,,blank,0.461
+343.jpg,invoice_date,2017-08-03,2017-08-03,correct,0.993
+343.jpg,supplier_name,GARDENIA BAKERIES (KL) SDN BHD,GARDENIA BAKERIES (KL) SDN BHD,correct,0.97
+343.jpg,total,51.88,32.05,wrong,0.767
+344.jpg,invoice_date,2017-09-05,2017-09-05,correct,0.993
+344.jpg,supplier_name,GARDENIA BAKERIES (KL) SDN BHD,GARDENIA BAKERIES (KL) SDN BHD,correct,0.97
+344.jpg,total,54.15,54.15,correct,0.835
+345.jpg,invoice_date,2017-09-03,2017-09-03,correct,0.55
+345.jpg,supplier_name,GARDENIA BAKERIES (KL) SDN BHD,GARDENIA BAKERIES (KL) SDN BHD,correct,0.97
+345.jpg,total,29.59,29.59,correct,0.997
+346.jpg,invoice_date,2017-09-30,2017-09-30,correct,0.993
+346.jpg,supplier_name,GARDENIA BAKERIES (KL) SDN BHD,GARDENIA BAKERIES (KL) SDN BHD,correct,0.969
+346.jpg,total,26.80,26.80,correct,0.75
+347.jpg,invoice_date,2017-09-29,2017-09-29,correct,0.993
+347.jpg,supplier_name,GARDENIA BAKERIES (KL) SDN BHD,GARDENIA BAKERIES (KL) SDN BHD,correct,0.969
+347.jpg,total,-1.73,,blank,0.392
+348.jpg,invoice_date,2017-09-28,2017-09-28,correct,0.993
+348.jpg,supplier_name,GARDENIA BAKERIES (KL) SDN BHD,GARDENIA BAKERIES (KL) SDN BHD,correct,0.966
+348.jpg,total,48.04,,blank,0.424
+349.jpg,invoice_date,2017-09-25,2017-09-25,correct,0.993
+349.jpg,supplier_name,GARDENIA BAKERIES (KL) SDN BHD,GARDENIA BAKERIES (KL) SDN BHD,correct,0.977
+349.jpg,total,36.55,36.55,correct,0.571
+352.jpg,invoice_date,2017-09-19,2017-09-19,correct,0.993
+352.jpg,supplier_name,GARDENIA BAKERIES (KL) SDN BHD,GARDENIA BAKERIES (KL) SDN BHD,correct,0.973
+352.jpg,total,22.58,30.01,wrong,0.513
+353.jpg,invoice_date,2017-09-18,2017-09-18,correct,0.993
+353.jpg,supplier_name,GARDENIA BAKERIES (KL) SDN BHD,GARDENIA BAKERIES (KL) SDN BHD,correct,0.971
+353.jpg,total,5.90,15.52,wrong,0.611
+354.jpg,invoice_date,2017-09-17,2017-09-17,correct,0.993
+354.jpg,supplier_name,GARDENIA BAKERIES (KL) SDN BHD,GARDENIA BAKERIES (KL) SDN BHD,correct,0.788
+354.jpg,total,40.18,40.18,correct,0.557
+355.jpg,invoice_date,2017-09-16,2017-09-16,correct,0.993
+355.jpg,supplier_name,GARDENIA BAKERIES (KL) SDN BHD,GARDENIA BAKERIES (KL) SDN BHD,correct,0.971
+355.jpg,total,3.21,11.10,wrong,0.991
+356.jpg,invoice_date,2017-09-11,2017-09-11,correct,0.993
+356.jpg,supplier_name,GARDENIA BAKERIES (KL) SDN BHD,GARDENIA BAKERIES (KL) SDN BHD,correct,0.952
+356.jpg,total,65.50,65.50,correct,0.961
+357.jpg,invoice_date,2017-09-08,2017-09-08,correct,0.993
+357.jpg,supplier_name,GARDENIA BAKERIES (KL) SDN BHD,GARDENIA BAKERIES (KL) SDN BHD,correct,0.968
+357.jpg,total,23.20,,blank,0.467
+358.jpg,invoice_date,2017-10-30,2017-10-30,correct,0.993
+358.jpg,supplier_name,GARDENIA BAKERIES (KL) SDN BHD,GARDENIA BAKERIES (KL) SDN BHD,correct,0.97
+358.jpg,total,62.60,62.60,correct,0.843
+359.jpg,invoice_date,2017-10-20,2017-10-20,correct,0.993
+359.jpg,supplier_name,GARDENIA BAKERIES (KL) SDN BHD,GARDENIA BAKERIES (KL) SDN BHD,correct,0.97
+359.jpg,total,14.79,14.79,correct,0.746
+360.jpg,invoice_date,2017-10-24,2017-10-24,correct,0.993
+360.jpg,supplier_name,GARDENIA BAKERIES (KL) SDN BHD,GARDENIA BAKERIES (KL) SDN BHD,correct,0.97
+360.jpg,total,41.87,,blank,0.469
+361.jpg,invoice_date,2017-10-18,2017-10-18,correct,0.993
+361.jpg,supplier_name,GARDENIA BAKERIES (KL) SDN BHD,GARDENIA BAKERIES (KL) SDN BHD,correct,0.945
+361.jpg,total,31.05,,blank,0.47
+362.jpg,invoice_date,2017-10-23,2017-10-23,correct,0.993
+362.jpg,supplier_name,GARDENIA BAKERIES (KL) SDN BHD,GARDENIA BAKERIES (KL) SDN BHD,correct,0.971
+362.jpg,total,39.87,39.87,correct,0.831
+363.jpg,invoice_date,2017-10-29,2017-10-29,correct,0.993
+363.jpg,supplier_name,GARDENIA BAKERIES (KL) SDN BHD,GARDENIA BAKERIES (KL) SDN BHD,correct,0.968
+363.jpg,total,58.86,,blank,0.473
+364.jpg,invoice_date,2017-10-25,2017-10-25,correct,0.895
+364.jpg,supplier_name,GARDENIA BAKERIES (KL) SDN BHD,GARDENIA BAKERIES (KL) SDN BHD,correct,0.975
+364.jpg,total,35.01,,blank,0.431
+365.jpg,invoice_date,2017-10-22,2017-10-22,correct,0.993
+365.jpg,supplier_name,GARDENIA BAKERIES (KL) SDN BHD,GARDENIA BAKERIES (KL) SDN BHD,correct,0.97
+365.jpg,total,34.21,34.21,correct,0.857
+366.jpg,invoice_date,2017-10-19,2017-10-19,correct,0.993
+366.jpg,supplier_name,GARDENIA BAKERIES (KL) SDN BHD,GARDENIA BAKERIES (KL) SDN BHD,correct,0.981
+366.jpg,total,68.63,,blank,0.45
+367.jpg,invoice_date,2017-10-17,2017-10-17,correct,0.993
+367.jpg,supplier_name,GARDENIA BAKERIES (KL) SDN BHD,GARDENFA BAKERIES (KL) SDN BHD,correct,0.97
+367.jpg,total,110.46,110.46,correct,0.89
+368.jpg,invoice_date,2017-10-15,2017-10-15,correct,0.993
+368.jpg,supplier_name,GARDENIA BAKERIES (KL) SDN BHD,GARDENIA BAKERIES (KL) SDN BHD,correct,0.97
+368.jpg,total,23.56,26.61,wrong,0.81
+369.jpg,invoice_date,2017-10-14,2017-10-14,correct,0.993
+369.jpg,supplier_name,GARDENIA BAKERIES (KL) SDN BHD,GARDENIA BAKERIES (KL) SDN BHD,correct,0.969
+369.jpg,total,33.80,,blank,0.44
+370.jpg,invoice_date,2017-10-12,2017-10-12,correct,0.993
+370.jpg,supplier_name,GARDENIA BAKERIES (KL) SDN BHD,GARDENIA BAKERIES (KL) SDN BHD,correct,0.971
+370.jpg,total,59.54,59.54,correct,0.777
+371.jpg,invoice_date,2017-10-10,2017-10-10,correct,0.993
+371.jpg,supplier_name,GARDENIA BAKERIES (KL) SDN BHD,GARDENIA BAKERIES (KL) SDN BHD,correct,0.969
+371.jpg,total,27.20,29.33,wrong,0.523
+372.jpg,invoice_date,2017-10-09,2017-10-09,correct,0.993
+372.jpg,supplier_name,GARDENIA BAKERIES (KL) SDN BHD,GARDENIA BAKERIES (KL) SDN BHD,correct,0.969
+372.jpg,total,60.24,60.24,correct,0.862
+373.jpg,invoice_date,2017-10-08,2017-10-08,correct,0.993
+373.jpg,supplier_name,GARDENIA BAKERIES (KL) SDN BHD,GARDENIA BAKERIES (KL) SDN BHD,correct,0.976
+373.jpg,total,46.06,46.82,wrong,0.785
+374.jpg,invoice_date,2017-10-05,2017-10-05,correct,0.993
+374.jpg,supplier_name,GARDENIA BAKERIES (KL) SDN BHD,GARDENIA BAKERIES (KL) SDN BHD,correct,0.97
+374.jpg,total,51.42,51.42,correct,0.834
+375.jpg,invoice_date,2017-10-01,2017-10-01,correct,0.993
+375.jpg,supplier_name,GARDENIA BAKERIES (KL) SDN BHD,GARDENIA BAKERIES (KL) SDN BHD,correct,0.969
+375.jpg,total,31.32,35.14,wrong,0.814
+376.jpg,invoice_date,2017-10-26,2017-10-26,correct,0.993
+376.jpg,supplier_name,GARDENIA BAKERIES (KL) SDN BHD,GARDENIA BAKERIES (KL) SDN BHD,correct,0.965
+376.jpg,total,54.19,54.19,correct,0.502
+386.jpg,invoice_date,2016-02-11,2016-02-11,correct,0.994
+386.jpg,supplier_name,GUARDIAN HEALTH AND BEAUTY SDN BHD,,blank,0.337
+386.jpg,total,2.56,,blank,0.382
+388.jpg,invoice_date,2016-02-13,2016-02-13,correct,0.994
+388.jpg,supplier_name,CHEF LEE SDN BHD,OLD ASIA OWN BY: CHEF LEE SDN BHD,wrong,0.809
+388.jpg,total,96.20,,blank,0.477
+402.jpg,invoice_date,2016-05-01,2016-05-01,correct,0.995
+402.jpg,supplier_name,NADEJE PLATINUM SDN BHD,NADEJE PLATINUM SDN BHD,correct,0.984
+402.jpg,total,51.30,51.30,correct,0.996
+407.jpg,invoice_date,2016-05-01,2016-05-01,correct,0.993
+407.jpg,supplier_name,BEST DENKI MALAYSIA,Best Denki Malaysia,correct,0.963
+407.jpg,total,89.00,89.00,correct,0.727
+409.jpg,invoice_date,2018-05-14,2018-05-14,correct,0.994
+409.jpg,supplier_name,UROKO JAPANESE CUISINE SDN BHD,UROKO JAPANESE CUISINE SDN BHD,correct,0.981
+409.jpg,total,87.10,87.08,wrong,0.835
+411.jpg,invoice_date,2018-05-24,2018-05-24,correct,0.993
+411.jpg,supplier_name,EIGHT OUNCE COFFEE CO.,EIGHT OUNCE COFFEE Cf EIGHT OUNCE COFFEE CO. THE GARDENS MALL,wrong,0.829
+411.jpg,total,39.90,39.90,correct,0.991
+416.jpg,invoice_date,2017-07-07,2017-07-07,correct,0.994
+416.jpg,supplier_name,GUARDIAN HEALTH AND BEAUTY SDN BHD,Guardian Health And Beauty Sdn Bhd,correct,0.773
+416.jpg,total,13.78,13.78,correct,0.973
+420.jpg,invoice_date,2018-05-18,2018-05-18,correct,0.994
+420.jpg,supplier_name,GUARDIAN HEALTH AND BEAUTY SDN BHD,,blank,0.324
+420.jpg,total,2.28,2.28,correct,0.829
+421.jpg,invoice_date,2018-05-24,2018-05-24,correct,0.994
+421.jpg,supplier_name,GUARDIAN HEALTH AND BEAUTY SDN BHD,,blank,0.289
+421.jpg,total,4.50,4.80,wrong,0.972
+424.jpg,invoice_date,2018-05-15,2018-05-15,correct,0.994
+424.jpg,supplier_name,UNIHAKKA INTERNATIONAL SDN BHD,UNIHAKKA INTERNATIONAL SDN BHD,correct,0.984
+424.jpg,total,8.20,8.20,correct,0.828
+425.jpg,invoice_date,2018-05-30,2018-05-30,correct,0.994
+425.jpg,supplier_name,UNIHAKKA INTERNATIONAL SDN BHD,UNIHAKKA INTERNATIONAL SDN BHD,correct,0.983
+425.jpg,total,8.70,8.70,correct,0.934
+428.jpg,invoice_date,2018-05-16,2018-05-16,correct,0.994
+428.jpg,supplier_name,UNIHAKKA INTERNATIONAL SDN BHD,UNIHAKKA INTERNATIONAL SDN BHD,correct,0.985
+428.jpg,total,8.20,8.20,correct,0.955
+429.jpg,invoice_date,2018-05-14,2018-05-14,correct,0.994
+429.jpg,supplier_name,UNIHAKKA INTERNATIONAL SDN BHD,UNIHAKKA INTERNATIONAL SDN BHD,correct,0.983
+429.jpg,total,8.90,8.90,correct,0.953
+430.jpg,invoice_date,2018-05-07,2018-05-07,correct,0.994
+430.jpg,supplier_name,UNIHAKKA INTERNATIONAL SDN BHD,UNIHAKKA INTERNATIONAL SDN BHD,correct,0.983
+430.jpg,total,8.70,8.70,correct,0.946
+431.jpg,invoice_date,2018-05-10,2018-05-10,correct,0.994
+431.jpg,supplier_name,UNIHAKKA INTERNATIONAL SDN BHD,UNIHAKKA INTERNATIONAL SDN BHD,correct,0.986
+431.jpg,total,10.30,10.30,correct,0.836
+432.jpg,invoice_date,2018-05-09,2018-05-09,correct,0.994
+432.jpg,supplier_name,UNIHAKKA INTERNATIONAL SDN BHD,UNIHAKKA INTERNATIONAL SDN BHD,correct,0.985
+432.jpg,total,6.60,6.60,correct,0.984
+436.jpg,invoice_date,2018-05-22,2018-05-22,correct,0.994
+436.jpg,supplier_name,UNIHAKKA INTERNATIONAL SDN BHD,UNIHAKKA INTERNATIONAL SDN BHD,correct,0.98
+436.jpg,total,11.40,11.40,correct,0.81
+438.jpg,invoice_date,2018-05-24,2018-05-24,correct,0.994
+438.jpg,supplier_name,UNIHAKKA INTERNATIONAL SDN BHD,UNIHAKKA INTERNATIONAL SDN BHD,correct,0.983
+438.jpg,total,8.40,8.40,correct,0.986
+439.jpg,invoice_date,2018-05-27,2018-05-27,correct,0.994
+439.jpg,supplier_name,UNIHAKKA INTERNATIONAL SDN BHD,UNIHAKKA INTERNATIONAL SDN BHD,correct,0.982
+439.jpg,total,10.70,10.70,correct,0.985
+454.jpg,invoice_date,2018-04-13,2018-04-13,correct,0.994
+454.jpg,supplier_name,ENW HARDWARE CENTRE (M) SDN. BHD.,ENW Hardware Centre (M) Sdn. Bhd,correct,0.96
+454.jpg,total,27.00,27.00,correct,0.688
+455.jpg,invoice_date,2018-04-14,2018-04-14,correct,0.994
+455.jpg,supplier_name,ENW HARDWARE CENTRE (M) SDN. BHD.,ENW Hardware Centre (M) Sdn. Bhd,correct,0.969
+455.jpg,total,156.00,156.00,correct,0.99
+456.jpg,invoice_date,2018-04-09,2018-04-09,correct,0.994
+456.jpg,supplier_name,ENW HARDWARE CENTRE (M) SDN. BHD.,ENW Hardwar e Centre (M) Sdn. Bhd,correct,0.953
+456.jpg,total,51.00,51.00,correct,0.951
+459.jpg,invoice_date,2018-05-13,2018-05-13,correct,0.994
+459.jpg,supplier_name,UNIHAKKA INTERNATIONAL SDN BHD,UNIHAKKA INTERNATIONAL SDN BHD,correct,0.982
+459.jpg,total,8.70,8.70,correct,0.992
+461.jpg,invoice_date,2018-05-05,2018-05-05,correct,0.994
+461.jpg,supplier_name,UNIHAKKA INTERNATIONAL SDN BHD,UNIHAKKA INTERNATIONAL SDN BHD,correct,0.974
+461.jpg,total,11.20,11.20,correct,0.986
+463.jpg,invoice_date,2018-05-05,2018-05-05,correct,0.993
+463.jpg,supplier_name,OLD TOWN KOPITIAM SDN BHD,,blank,0.328
+463.jpg,total,28.50,28.50,correct,0.77
+519.jpg,invoice_date,2018-06-30,2018-06-30,correct,0.994
+519.jpg,supplier_name,ESJAY FUEL ENTERPRISE,BHPetrol Permas Jaya 2,wrong,0.772
+519.jpg,total,50.00,50.00,correct,0.995
+520.jpg,invoice_date,2018-06-04,2018-06-04,correct,0.994
+520.jpg,supplier_name,UNIHAKKA INTERNATIONAL SDN BHD,UNIHAKKA INTERNATIONAL SDN BHD,correct,0.983
+520.jpg,total,7.70,7.70,correct,0.736
+521.jpg,invoice_date,2018-06-04,2018-06-04,correct,0.993
+521.jpg,supplier_name,MOONLIGHT CAKE HOUSE SDN BHD,MOONLIGHT CAKE HOUSE SDN BHD,correct,0.929
+521.jpg,total,21.85,21.83,wrong,0.537
+522.jpg,invoice_date,2018-06-09,2018-06-09,correct,0.994
+522.jpg,supplier_name,UNIHAKKA INTERNATIONAL SDN BHD,,blank,0.481
+522.jpg,total,7.70,7.70,correct,0.717
+523.jpg,invoice_date,2018-06-10,2018-06-10,correct,0.994
+523.jpg,supplier_name,UNIHAKKA INTERNATIONAL SDN BHD,UNIHAKKA INTERNATIONAL SDN BHD,correct,0.975
+523.jpg,total,8.50,8.50,correct,0.964
+524.jpg,invoice_date,2018-06-09,2018-06-09,correct,0.993
+524.jpg,supplier_name,MOONLIGHT CAKE HOUSE SDN BHD,MOONLIGHT CAKE HOUSE SDN DHD BOZTZ5-U,wrong,0.733
+524.jpg,total,15.40,15.39,wrong,0.629
+526.jpg,invoice_date,2018-06-12,2018-06-12,correct,0.994
+526.jpg,supplier_name,UNIHAKKA INTERNATIONAL SDN BHD,UNIHAKKA INTERNATIONAL SDN BHD,correct,0.973
+526.jpg,total,7.70,7.70,correct,0.688
+527.jpg,invoice_date,2018-06-11,2018-06-11,correct,0.994
+527.jpg,supplier_name,UNIHAKKA INTERNATIONAL SDN BHD,UNIHAKKA INTERNATIONAL SDN BHD,correct,0.985
+527.jpg,total,6.00,6.00,correct,0.975
+532.jpg,invoice_date,2018-06-01,,blank,0.0
+532.jpg,supplier_name,KEDAI RUNCIT ZBH,KEDAI RUNCIT ZBH,correct,0.983
+532.jpg,total,43.40,,blank,0.296
+534.jpg,invoice_date,2018-06-13,2018-06-13,correct,0.993
+534.jpg,supplier_name,GRANDMA HOMES RESTAURANT,GRANDMA HOMES RESTAURANT,correct,0.837
+534.jpg,total,473.30,473.30,correct,0.519
+535.jpg,invoice_date,2018-06-16,2018-06-16,correct,0.994
+535.jpg,supplier_name,UNIHAKKA INTERNATIONAL SDN BHD,UNIHAKKA INTERNATIONAL SDN BHD,correct,0.986
+535.jpg,total,7.70,7.70,correct,0.769
+536.jpg,invoice_date,2018-06-18,2018-06-18,correct,0.994
+536.jpg,supplier_name,UNIHAKKA INTERNATIONAL SDN BHD,UNIHAKKA INTERNATIONAL SDN BHD,correct,0.983
+536.jpg,total,8.20,,blank,0.361
+537.jpg,invoice_date,2018-06-20,2018-06-20,correct,0.993
+537.jpg,supplier_name,UNIHAKKA INTERNATIONAL SDN BHD,UNIHAKKA INTERNATIONAL SDN BHD,correct,0.984
+537.jpg,total,8.20,,blank,0.39
+538.jpg,invoice_date,2018-06-20,2018-06-20,correct,0.993
+538.jpg,supplier_name,MOONLIGHT CAKE HOUSE SDN BHD,MOONLIGHT CAKE HOUSE SDN BHD,correct,0.953
+538.jpg,total,14.20,14.20,correct,0.66
+540.jpg,invoice_date,2018-06-22,2018-06-22,correct,0.994
+540.jpg,supplier_name,UNIHAKKA INTERNATIONAL SDN BHD,UNIHAKKA INTERNATIONAL SDN BHD,correct,0.983
+540.jpg,total,8.50,,blank,0.439
+561.jpg,invoice_date,2018-06-15,,blank,0.0
+561.jpg,supplier_name,PAPPARICH BMC,PappaRich BMC,correct,0.715
+561.jpg,total,17.22,20.00,wrong,0.746
+562.jpg,invoice_date,2018-06-11,2018-06-11,correct,0.993
+562.jpg,supplier_name,10 GRAM GOURMET SBN BHD,10 GRAM Gourmet Sbn Bhd,correct,0.961
+562.jpg,total,15.00,15.00,correct,1.0
+595.jpg,invoice_date,2018-04-28,2018-04-28,correct,0.993
+595.jpg,supplier_name,ONE ONE THREE SEAFOOD RESTAURANT SDN BHD,ONE ONE THREE SEAFOOD RESTAURANT SDN DHD,correct,0.816
+595.jpg,total,65.70,65.70,correct,0.815
+596.jpg,invoice_date,2018-06-05,2018-06-05,correct,0.993
+596.jpg,supplier_name,ONE ONE THREE SEAFOOD RESTAURANT SDN BHD,ONE ONE THREE SEAFOOD RESTAURANT SDN BHD,correct,0.867
+596.jpg,total,52.00,52.00,correct,0.998
+597.jpg,invoice_date,2018-05-22,2018-05-22,correct,0.993
+597.jpg,supplier_name,ONE ONE THREE SEAFOOD RESTAURANT SDN BHD,ONE ONE THREE SEAFOOD RESTAURANT SDN BHD,correct,0.814
+597.jpg,total,71.00,71.00,correct,0.904
+598.jpg,invoice_date,2018-05-28,2018-05-28,correct,0.993
+598.jpg,supplier_name,ONE ONE THREE SEAFOOD RESTAURANT SDN BHD,ONE ONE THREE SEAFOOD RESTAURANT SDN BHD,correct,0.805
+598.jpg,total,112.35,112.35,correct,0.935
+599.jpg,invoice_date,2018-05-19,2018-05-19,correct,0.993
+599.jpg,supplier_name,ONE ONE THREE SEAFOOD RESTAURANT SDN BHD,ONE ONE THREE SEAFOOD RESTAURANT SDN BHD,correct,0.823
+599.jpg,total,42.40,42.40,correct,0.97
+611.jpg,invoice_date,2018-06-27,,blank,0.0
+611.jpg,supplier_name,AMTECH ELECTRICAL SUPPLIES,AMTECH ELECTRICAL SUPPLIES,correct,0.927
+611.jpg,total,136.00,136.00,correct,0.983
+613.jpg,invoice_date,2018-04-03,2018-04-03,correct,0.993
+613.jpg,supplier_name,POPULAR BOOK CO. (M) SDN BHD,CO. (M) S DN BHD,wrong,0.684
+613.jpg,total,7.30,7.30,correct,0.996
+617.jpg,invoice_date,2018-06-14,2018-06-14,correct,0.993
+617.jpg,supplier_name,ONE ONE THREE SEAFOOD RESTAURANT SDN BHD,ONE THREE SEAFOOD RESTAURANT SDN BHD,correct,0.844
+617.jpg,total,59.00,59.00,correct,0.992
+618.jpg,invoice_date,2018-06-13,2018-06-13,correct,0.993
+618.jpg,supplier_name,ONE ONE THREE SEAFOOD RESTAURANT SDN BHD,ONE ONE THREE SEAFOOD RESTAURANT SDN BHD,correct,0.829
+618.jpg,total,35.00,35.00,correct,0.998
+619.jpg,invoice_date,2018-05-30,2018-05-30,correct,0.993
+619.jpg,supplier_name,ONE ONE THREE SEAFOOD RESTAURANT SDN BHD,ONE ONE THREE SEAFOOD RESTAURANT SDN BHD,correct,0.798
+619.jpg,total,87.45,87.45,correct,0.996
+620.jpg,invoice_date,2018-06-17,2018-06-17,correct,0.993
+620.jpg,supplier_name,ONE ONE THREE SEAFOOD RESTAURANT SDN BHD,ONE ONE THREE SEAFOOD RESTAURANT SDN BHD,correct,0.814
+620.jpg,total,58.00,58.00,correct,0.992
+621.jpg,invoice_date,2018-06-15,2018-06-15,correct,0.993
+621.jpg,supplier_name,ONE ONE THREE SEAFOOD RESTAURANT SDN BHD,ONE ONE THREE SEAFOOD RESTAURANT SDN BHD,correct,0.829
+621.jpg,total,148.50,148.50,correct,0.998
+622.jpg,invoice_date,2018-06-20,2018-06-20,correct,0.993
+622.jpg,supplier_name,ONE ONE THREE SEAFOOD RESTAURANT SDN BHD,ONE ONE THREE SEAFOOD RESTAURANT SDN BHD,correct,0.851
+622.jpg,total,38.00,38.00,correct,0.999
+623.jpg,invoice_date,2018-06-23,2018-06-23,correct,0.993
+623.jpg,supplier_name,ONE ONE THREE SEAFOOD RESTAURANT SDN BHD,ONE ONE THREE SEAFOOD RESTAURANT SDN BHD,correct,0.816
+623.jpg,total,179.50,179.50,correct,0.998

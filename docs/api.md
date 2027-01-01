@@ -44,7 +44,7 @@ curl "localhost:8080/api/records?status=needs_review"
 
 # correct a total
 curl -X PATCH localhost:8080/api/records/RECORD_ID -H "Content-Type: application/json" -H "X-Reviewer: Nadia" \
-  -d '{"version": 1, "fields": {"total": "4644.38"}, "note": "misprint, confirmed by supplier"}'
+  -d '{"version": 1, "fields": {"total": "11964.99"}, "note": "misprint, confirmed by supplier"}'
 
 # PDF against Excel
 curl -X POST localhost:8080/api/reconciliations -H "Content-Type: application/json" \
@@ -53,8 +53,77 @@ curl -X POST localhost:8080/api/reconciliations -H "Content-Type: application/js
 
 ## A record
 
-Amounts are strings so that no client rounds them. Every field has its evidence.
+Amounts are strings so that no client rounds them. Every field has its evidence. This one had its total corrected by a person; the example is shortened to two evidence entries and one line.
 
 ```json
-RECORD_EXAMPLE
+{
+  "id": "9e3f1028-f440-4439-abb7-a5d633febda4",
+  "document_id": "3ce742a8-b4c6-4688-8868-36d396871a93",
+  "filename": "granite-wrong-total.pdf",
+  "position": 1,
+  "kind": "invoice",
+  "page_from": 1,
+  "page_to": 1,
+  "invoice_number": "2458218",
+  "invoice_date": "2026-02-27",
+  "supplier_name": "Granite Builders Group",
+  "customer_name": "Monsoon Design LLC",
+  "subtotal": "11395.23",
+  "tax": "569.76",
+  "total": "11964.99",
+  "currency": "MYR",
+  "status": "ready",
+  "version": 2,
+  "errors": 0,
+  "warnings": 0,
+  "top_issue": null,
+  "evidence": {
+    "invoice_number": {
+      "confidence": 1.0,
+      "raw": "2458218",
+      "page": 1,
+      "box": [151.0, 107.6, 182.5, 117.7],
+      "cell": null,
+      "source": "ranker",
+      "note": null,
+      "guess": null
+    },
+    "total": {
+      "confidence": 1.0,
+      "raw": "11,966.34",
+      "page": 1,
+      "box": [513.3, 322.5, 549.3, 332.7],
+      "cell": null,
+      "source": "person",
+      "note": null,
+      "guess": null
+    }
+  },
+  "extras": {},
+  "notes": [],
+  "line_items": [
+    {
+      "position": 1,
+      "description": "Annual backup licence, 10 seats",
+      "quantity": "1.00",
+      "unit_price": "1625.11",
+      "amount": "1625.11",
+      "page": 1,
+      "box": [46.0, 224.6, 549.3, 234.7]
+    }
+  ],
+  "issues": [],
+  "corrections": [
+    {
+      "field": "total",
+      "old_value": "11966.34",
+      "new_value": "11964.99",
+      "reviewer": "Akib",
+      "note": null,
+      "at": "2027-01-01T13:53:56.400838+06:00"
+    }
+  ],
+  "approved_by": null,
+  "approved_at": null
+}
 ```

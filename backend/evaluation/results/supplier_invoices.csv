@@ -1,89 +1,89 @@
 document,field,expected,extracted,outcome,confidence
-AmazonWebServices.pdf,invoice_number,42183017,42183017,correct,0.642
-AmazonWebServices.pdf,invoice_date,2014-08-03,2014-08-03,correct,0.954
-AmazonWebServices.pdf,supplier_name,Amazon Web Services,Amazon Web Services,correct,0.99
-AmazonWebServices.pdf,customer_name,iViveLabs Limited,iViveLabs Limited,correct,0.939
-AmazonWebServices.pdf,subtotal,4.11,4.11,correct,0.995
+AmazonWebServices.pdf,invoice_number,42183017,42183017,correct,0.935
+AmazonWebServices.pdf,invoice_date,2014-08-03,2014-08-03,correct,0.995
+AmazonWebServices.pdf,supplier_name,Amazon Web Services,Amazon Web Services,correct,0.999
+AmazonWebServices.pdf,customer_name,iViveLabs Limited,iViveLabs Limited,correct,0.981
+AmazonWebServices.pdf,subtotal,4.11,4.11,correct,0.929
 AmazonWebServices.pdf,tax,0.00,0.00,correct,1.0
 AmazonWebServices.pdf,total,4.11,4.11,correct,0.994
 AmazonWebServices.pdf,currency,USD,,blank,0.0
-AzureInterior.pdf,invoice_number,INV/2023/03/0008,INV/2023/03/0008,correct,0.997
-AzureInterior.pdf,invoice_date,2023-03-20,2023-03-20,correct,0.937
-AzureInterior.pdf,supplier_name,Azure Interior,,blank,0.396
-AzureInterior.pdf,customer_name,"YourCompany, Mitchell Admin","YourCompany, Mitchell Admin",correct,0.776
-AzureInterior.pdf,subtotal,262.90,262.90,correct,1.0
-AzureInterior.pdf,tax,16.94,16.94,correct,0.994
-AzureInterior.pdf,total,279.84,279.84,correct,0.988
+AzureInterior.pdf,invoice_number,INV/2023/03/0008,INV/2023/03/0008,correct,0.998
+AzureInterior.pdf,invoice_date,2023-03-20,2023-03-20,correct,0.985
+AzureInterior.pdf,supplier_name,Azure Interior,Global Wholesaler,wrong,0.854
+AzureInterior.pdf,customer_name,"YourCompany, Mitchell Admin","YourCompany, Mitchell Admin",correct,0.658
+AzureInterior.pdf,subtotal,262.90,262.90,correct,0.996
+AzureInterior.pdf,tax,16.94,16.94,correct,0.966
+AzureInterior.pdf,total,279.84,279.84,correct,0.967
 AzureInterior.pdf,currency,USD,,blank,0.0
-FlipkartInvoice.pdf,invoice_number,BLR_WFLD20151000982590,BLR_WFLD20151000982590,correct,0.997
-FlipkartInvoice.pdf,invoice_date,2015-10-20,2015-10-15,wrong,0.617
-FlipkartInvoice.pdf,supplier_name,WS Retail Services Pvt. Ltd.,WS Retail Services Pvt. Ltd,correct,0.987
+FlipkartInvoice.pdf,invoice_number,BLR_WFLD20151000982590,BLR_WFLD20151000982590,correct,0.999
+FlipkartInvoice.pdf,invoice_date,2015-10-20,2015-10-15,wrong,0.889
+FlipkartInvoice.pdf,supplier_name,WS Retail Services Pvt. Ltd.,WS Retail Services Pvt. Ltd,correct,0.977
 FlipkartInvoice.pdf,customer_name,Anushrut Singh,Anushrut Singh,correct,0.999
-FlipkartInvoice.pdf,subtotal,278.61,278.61,correct,0.703
-FlipkartInvoice.pdf,tax,40.39,40.39,correct,0.981
-FlipkartInvoice.pdf,total,319.00,319.00,correct,0.977
+FlipkartInvoice.pdf,subtotal,278.61,319.00,wrong,0.994
+FlipkartInvoice.pdf,tax,40.39,40.39,correct,0.94
+FlipkartInvoice.pdf,total,319.00,319.00,correct,0.986
 FlipkartInvoice.pdf,currency,INR,,blank,0.0
-NetpresseInvoice.pdf,invoice_number,2022089083,2022089083,correct,0.985
-NetpresseInvoice.pdf,invoice_date,2022-11-28,2022-11-28,correct,0.914
-NetpresseInvoice.pdf,supplier_name,NETPRESSE,,blank,0.308
-NetpresseInvoice.pdf,customer_name,ALEXINUX,,blank,0.308
-NetpresseInvoice.pdf,subtotal,46.68,46.68,correct,1.0
-NetpresseInvoice.pdf,tax,9.34,9.34,correct,0.993
-NetpresseInvoice.pdf,total,56.02,56.02,correct,0.811
+NetpresseInvoice.pdf,invoice_number,2022089083,2022089083,correct,0.981
+NetpresseInvoice.pdf,invoice_date,2022-11-28,2022-11-28,correct,0.987
+NetpresseInvoice.pdf,supplier_name,NETPRESSE,ALEXINUX,wrong,0.674
+NetpresseInvoice.pdf,customer_name,ALEXINUX,,blank,0.086
+NetpresseInvoice.pdf,subtotal,46.68,46.68,correct,0.993
+NetpresseInvoice.pdf,tax,9.34,9.34,correct,0.99
+NetpresseInvoice.pdf,total,56.02,56.02,correct,0.564
 NetpresseInvoice.pdf,currency,EUR,EUR,correct,0.99
-QualityHosting.pdf,invoice_number,30064443,30064443,correct,0.965
-QualityHosting.pdf,invoice_date,2014-05-07,2014-05-07,correct,0.974
-QualityHosting.pdf,supplier_name,QualityHosting AG,,blank,0.317
-QualityHosting.pdf,customer_name,iViveLabs Ltd.,,blank,0.351
-QualityHosting.pdf,subtotal,,5.39,wrong,0.945
-QualityHosting.pdf,tax,,,correct,0.213
-QualityHosting.pdf,total,34.73,34.73,correct,0.889
+QualityHosting.pdf,invoice_number,30064443,30064443,correct,0.764
+QualityHosting.pdf,invoice_date,2014-05-07,2014-05-07,correct,0.993
+QualityHosting.pdf,supplier_name,QualityHosting AG,QualityHosting AG - Uferweg 40-42 - D-63571 Gelnhausen,wrong,0.566
+QualityHosting.pdf,customer_name,iViveLabs Ltd.,QualityHosting AG,wrong,0.744
+QualityHosting.pdf,subtotal,,5.39,wrong,0.862
+QualityHosting.pdf,tax,,,correct,0.088
+QualityHosting.pdf,total,34.73,34.73,correct,0.916
 QualityHosting.pdf,currency,EUR,EUR,correct,0.99
 SammyMaystoneLinesTest.pdf,invoice_number,invoice_number_1,,blank,0.0
-SammyMaystoneLinesTest.pdf,invoice_date,2022-01-01,2022-01-01,correct,0.977
-SammyMaystoneLinesTest.pdf,supplier_name,Sammy Maystone,Sammy Maystone,correct,0.993
-SammyMaystoneLinesTest.pdf,customer_name,Taylor Riddel,Taylor's Store,wrong,0.928
+SammyMaystoneLinesTest.pdf,invoice_date,2022-01-01,2022-01-01,correct,0.998
+SammyMaystoneLinesTest.pdf,supplier_name,Sammy Maystone,Sammy Maystone,correct,0.998
+SammyMaystoneLinesTest.pdf,customer_name,Taylor Riddel,Taylor's Store,wrong,0.863
 SammyMaystoneLinesTest.pdf,subtotal,127.50,127.50,correct,1.0
-SammyMaystoneLinesTest.pdf,tax,0.00,0.00,correct,1.0
+SammyMaystoneLinesTest.pdf,tax,0.00,0.00,correct,0.999
 SammyMaystoneLinesTest.pdf,total,127.50,127.50,correct,1.0
 SammyMaystoneLinesTest.pdf,currency,USD,,blank,0.0
-coolblue1.pdf,invoice_number,993548900,993548900,correct,0.994
-coolblue1.pdf,invoice_date,2014-04-19,2014-04-19,correct,0.525
-coolblue1.pdf,supplier_name,Coolblue B.V.,Coolblue B.V,correct,0.69
-coolblue1.pdf,customer_name,Pino Bluebird,,blank,0.114
-coolblue1.pdf,subtotal,593.36,,blank,0.0
-coolblue1.pdf,tax,124.61,124.61,correct,0.997
+coolblue1.pdf,invoice_number,993548900,993548900,correct,0.999
+coolblue1.pdf,invoice_date,2014-04-19,2014-04-19,correct,0.607
+coolblue1.pdf,supplier_name,Coolblue B.V.,Coolblue B.V,correct,0.996
+coolblue1.pdf,customer_name,Pino Bluebird,,blank,0.174
+coolblue1.pdf,subtotal,593.36,717.97,wrong,1.0
+coolblue1.pdf,tax,124.61,124.61,correct,0.742
 coolblue1.pdf,total,717.97,717.97,correct,1.0
 coolblue1.pdf,currency,EUR,EUR,correct,0.99
-coolblue2.pdf,invoice_number,992288600,992288600,correct,0.994
-coolblue2.pdf,invoice_date,2014-03-29,2014-03-29,correct,0.943
-coolblue2.pdf,supplier_name,Coolblue B.V.,Coolblue B.V,correct,0.69
-coolblue2.pdf,customer_name,Pino Bluebird,,blank,0.086
-coolblue2.pdf,subtotal,4053.67,,blank,0.0
-coolblue2.pdf,tax,851.27,851.27,correct,0.998
+coolblue2.pdf,invoice_number,992288600,992288600,correct,0.999
+coolblue2.pdf,invoice_date,2014-03-29,2014-03-29,correct,0.976
+coolblue2.pdf,supplier_name,Coolblue B.V.,Coolblue B.V,correct,0.996
+coolblue2.pdf,customer_name,Pino Bluebird,,blank,0.149
+coolblue2.pdf,subtotal,4053.67,4904.94,wrong,1.0
+coolblue2.pdf,tax,851.27,851.27,correct,0.773
 coolblue2.pdf,total,4904.94,4904.94,correct,1.0
 coolblue2.pdf,currency,EUR,EUR,correct,0.99
-free_fiber.pdf,invoice_number,562044387,562044387,correct,0.974
-free_fiber.pdf,invoice_date,2015-07-02,2015-07-02,correct,0.664
-free_fiber.pdf,supplier_name,Free,Free Service Abonné,wrong,0.92
-free_fiber.pdf,customer_name,de Lattre Alexis,,blank,0.435
-free_fiber.pdf,subtotal,24.99,24.99,correct,0.904
-free_fiber.pdf,tax,5.00,5.00,correct,0.999
-free_fiber.pdf,total,29.99,29.99,correct,0.993
+free_fiber.pdf,invoice_number,562044387,562044387,correct,0.909
+free_fiber.pdf,invoice_date,2015-07-02,2015-07-02,correct,0.849
+free_fiber.pdf,supplier_name,Free,Free Service Abonné,wrong,0.998
+free_fiber.pdf,customer_name,de Lattre Alexis,alexis@via.ecp.fr,wrong,0.885
+free_fiber.pdf,subtotal,24.99,24.99,correct,0.832
+free_fiber.pdf,tax,5.00,5.00,correct,0.996
+free_fiber.pdf,total,29.99,29.99,correct,0.995
 free_fiber.pdf,currency,EUR,EUR,correct,0.99
 oyo.pdf,invoice_number,IBZY2087,,blank,0.0
-oyo.pdf,invoice_date,2017-12-31,2017-12-31,correct,0.94
-oyo.pdf,supplier_name,OYO,,blank,0.0
+oyo.pdf,invoice_date,2017-12-31,2017-12-31,correct,0.537
+oyo.pdf,supplier_name,OYO,Sanjay Hotel Details,wrong,0.692
 oyo.pdf,customer_name,Sanjay,Hotel Details,wrong,0.994
-oyo.pdf,subtotal,,,correct,0.101
+oyo.pdf,subtotal,,,correct,0.241
 oyo.pdf,tax,,,correct,0.0
-oyo.pdf,total,1939.00,444.00,wrong,0.65
+oyo.pdf,total,1939.00,,blank,0.471
 oyo.pdf,currency,INR,INR,correct,0.99
-saeco.pdf,invoice_number,VF1005193039,VF1005193039,correct,0.977
-saeco.pdf,invoice_date,2022-09-08,2022-09-08,correct,0.888
+saeco.pdf,invoice_number,VF1005193039,VF1005193039,correct,0.93
+saeco.pdf,invoice_date,2022-09-08,2022-09-08,correct,0.989
 saeco.pdf,supplier_name,e-Luscious Nederland B.V.,,blank,0.0
-saeco.pdf,customer_name,Strategic Corp,Strategic Corp,correct,0.998
-saeco.pdf,subtotal,41.31,41.31,correct,0.967
-saeco.pdf,tax,8.68,8.68,correct,0.871
-saeco.pdf,total,49.99,49.99,correct,0.989
+saeco.pdf,customer_name,Strategic Corp,Strategic Corp,correct,0.999
+saeco.pdf,subtotal,41.31,49.99,wrong,0.988
+saeco.pdf,tax,8.68,0.00,wrong,0.885
+saeco.pdf,total,49.99,49.99,correct,0.993
 saeco.pdf,currency,EUR,EUR,correct,0.99

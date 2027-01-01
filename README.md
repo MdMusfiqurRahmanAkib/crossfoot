@@ -8,7 +8,7 @@ To *crossfoot* is an accounting term: add a table down and across, and see wheth
 
 - **It does not make up values.** Fields are chosen from what is printed on the page. What is missing or unclear stays empty and is shown to a person, with a suggestion if there is one.
 - **Every figure can be traced.** Click a field and the page shows where it was read.
-- **One file can hold many invoices.** A PDF of LONG_PAGES pages with LONG_INVOICES invoices is split and read in LONG_SECONDS seconds on two cores.
+- **One file can hold many invoices.** A PDF of 1,000 pages with 789 invoices is split and read in 86 seconds on two cores.
 - **PDF against PDF, PDF against Excel.** Two sets of documents are compared row by row: different amounts, mistyped numbers, missing entries.
 - **Runs on your own machine.** OCR, extraction and search need no external service. A language model can be connected for difficult pages.
 
@@ -28,7 +28,7 @@ Settings are optional. Copy `.env.example` to `.env` to change the number of wor
 
 ### Without Docker
 
-Python 3.11 or newer, Node 22, and PostgreSQL 16 with the [pgvector](https://github.com/pgvector/pgvector#installation) extension. The easiest way to get the database alone is `docker compose up db`.
+Python 3.12 or newer, Node 22, and PostgreSQL 16 with the [pgvector](https://github.com/pgvector/pgvector#installation) extension. The easiest way to get the database alone is `docker compose up db`.
 
 ```bash
 cd backend
@@ -49,15 +49,23 @@ Open <http://localhost:8000>. The default database address is `postgresql://cros
 1. Upload everything in `samples/`, including `problem-files/`. The five broken files fail with five different explanations, the rest go through.
 2. Open **Review**. One invoice has a wrong total, one is a duplicate, one has no number.
 3. Open **Cross-check**. Put `march-invoices.pdf` on the left and `march-register.xlsx` on the right. Five differences were planted.
-4. **Search** for "steel for a building site". No document contains that phrase.
+4. **Search** for "computer screens". No document contains that phrase.
 
-The [walkthrough video](docs/walkthrough.mp4) shows the same round in about three minutes.
+The [walkthrough video](docs/walkthrough.mp4) shows the same round in just under three minutes.
 
 ## Results
 
-Measured on documents the system had not seen, with the language model off. The [evaluation report](docs/evaluation.md) has the method, every table, and what does not work well.
+Measured with the language model off, on documents that took no part in training. The eleven supplier invoices were looked at during development, the rest were not. The [evaluation report](docs/evaluation.md) has the method, every table, and what does not work well.
 
-RESULTS_TABLE
+| Documents | Count | Fields right | Right when a value was given |
+|---|---|---|---|
+| Real receipts, shops never seen | 185 | 85.4% | 91.8% |
+| Generated invoices, layouts never seen | 240 | 97.6% | 99.7% |
+| The same kind, scanned and damaged | 120 | 96.5% | 99.2% |
+| Real supplier invoices, four languages | 11 | 69.3% | 79.2% |
+| Rows in spreadsheets | 7,007 | 100.0% | 100.0% |
+
+On the real receipts the date was right on 96.8%, the supplier on 82.7% and the total on 76.6%. Every readable document was processed to the end, 20 of 20 damaged files ended with the right explanation, and the cross-check found all 59 planted differences. Scans take about 3 seconds a page on two cores.
 
 ![Outcome per field](docs/evaluation.png)
 
@@ -82,7 +90,7 @@ cd backend && pytest            # needs PostgreSQL with pgvector, see XF_TEST_DA
 cd frontend && npm test
 ```
 
-BACKEND_TESTS backend tests cover file detection, PDF, OCR, spreadsheets, extraction, the language model step, validation, cross-checking, the queue and the API, including workers that die halfway. FRONTEND_TESTS frontend tests cover the review screen. The last results are in [`docs/test-results.txt`](docs/test-results.txt).
+207 backend tests cover file detection, PDF, OCR, spreadsheets, extraction, the language model step, validation, cross-checking, the queue and the API, including workers that die halfway. 18 frontend tests cover the review screen. The last results are in [`docs/test-results.txt`](docs/test-results.txt).
 
 ## Layout
 

@@ -15,7 +15,7 @@ Invented companies, invented figures. Rebuild with `python -m evaluation.samples
 | three-invoices.tiff | One TIFF, three invoices | Three records |
 | meridian-invoice-form.xlsx | Workbook used as an invoice form | One record with line items |
 | march-invoices.pdf | 12 invoices in one PDF | 12 records |
-| march-register.xlsx | The register for that PDF | Cross-check finds: 3871399 total off by 90.00, A685689 date off by three days, 2023-0374 number mistyped, INV/2026/04/0785 missing from the register, INV-90210 only in the register |
+| march-register.xlsx | The register for that PDF | Cross-check finds: T158297 total off by 90.00, TX-2511-557 date off by three days, INV/2024/04/0373 number mistyped, 7535 missing from the register, INV-90210 only in the register |
 | kingsway-statement.pdf | Supplier statement, 18 invoices in a table | 18 records |
 | ledger-export.csv | Semicolons, decimal commas, Windows-1252 | Cross-check finds: KP-4128 off by 10.00, KP-4177 missing |
 | problem-files/ | Cut short, empty, misnamed, damaged, password protected | Each fails with its own explanation |

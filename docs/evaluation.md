@@ -6,11 +6,11 @@ The language model step was **off**. These figures are for the built-in extracto
 
 ## In short
 
-- On 184 real receipts from shops the system had never seen, the total was right on 75.0%, the date on 96.8% and the supplier on 77.3%. Wrong totals were published on 10 of them, the other misses were left blank.
-- On 240 generated invoices with unfamiliar layouts, 98.8% of all fields were right, and 95.3% after printing and scanning 120 of the same kind.
-- A digital PDF of 1,000 pages with 781 invoices took 85 seconds, and 781 of the invoices were cut at exactly the right pages.
+- On 184 real receipts from shops the system had never seen, the total was right on 76.6%, the date on 96.8% and the supplier on 82.7%. Wrong totals were published on 19 of them, the other misses were left blank.
+- On 240 generated invoices with unfamiliar layouts, 97.6% of all fields were right, and 96.5% after printing and scanning 120 of the same kind.
+- A digital PDF of 1,000 pages with 789 invoices took 86 seconds, and 789 of the invoices were cut at exactly the right pages.
 - 594 of 594 readable documents were processed to the end (100.0%), a failure rate of 0.0%. 20 of 20 damaged files were handled as intended.
-- Cross-checking PDF against Excel found 61 of 61 planted differences, with 1 false alarm in 181 matching invoices.
+- Cross-checking PDF against Excel found 59 of 59 planted differences, with 1 false alarm in 189 matching invoices.
 
 ![Outcome per field](evaluation.png)
 
@@ -27,13 +27,15 @@ The SROIE set (ICDAR 2019) has 626 scanned receipts from Malaysia labelled with 
 | Field | Documents | Correct | Left blank | Wrong | Accuracy | Precision |
 |---|---|---|---|---|---|---|
 | Invoice date | 185 | 179 | 6 | 0 | 96.8% | 100.0% |
-| Supplier | 185 | 143 | 30 | 12 | 77.3% | 92.3% |
-| Total | 184 | 138 | 36 | 10 | 75.0% | 93.2% |
-| All fields | 554 | 460 | 72 | 22 | 83.0% | 95.4% |
+| Supplier | 185 | 153 | 9 | 23 | 82.7% | 86.9% |
+| Total | 184 | 141 | 24 | 19 | 76.6% | 88.1% |
+| All fields | 554 | 473 | 39 | 42 | 85.4% | 91.8% |
 
-Of the 94 misses, 72 are blanks. Typical causes are OCR losing the decimal point of a total, and shop names that exist only as a logo or are printed over two lines.
+The totals are uneven. 25 of the 43 missed totals come from one supplier, Gardenia Bakeries (Kl) Sdn Bhd, whose delivery slips have a layout nothing in the training set resembles and who makes up 24.5% of the test. Without it the figure would be 87.1%. That is what meeting an unfamiliar format looks like in practice.
 
-Released without review: 14 of 185 (7.6%), of which 2 had a wrong value.
+Of all 81 misses, 39 are blanks. Looking at the same kind of misses among the training receipts, the usual causes are OCR losing the decimal point of a total, a figure before tax or before rounding chosen in place of the final one, and a label that uses the registered company where the receipt leads with the brand.
+
+Released without review: 17 of 185 (9.2%), of which 4 had a wrong value. That is too many to let receipts from unknown shops through unseen. For them the system saves typing, not checking.
 
 ## Generated invoices, unfamiliar layouts
 
@@ -42,16 +44,16 @@ Public sets do not label tax, customer and line items together, so these are dra
 | Field | Documents | Correct | Left blank | Wrong | Accuracy | Precision |
 |---|---|---|---|---|---|---|
 | Invoice number | 240 | 240 | 0 | 0 | 100.0% | 100.0% |
-| Invoice date | 240 | 236 | 4 | 0 | 98.3% | 100.0% |
-| Supplier | 240 | 239 | 1 | 0 | 99.6% | 100.0% |
-| Customer | 240 | 237 | 2 | 1 | 98.8% | 99.6% |
+| Invoice date | 240 | 233 | 3 | 4 | 97.1% | 98.3% |
+| Supplier | 240 | 240 | 0 | 0 | 100.0% | 100.0% |
+| Customer | 240 | 234 | 6 | 0 | 97.5% | 100.0% |
 | Subtotal | 240 | 240 | 0 | 0 | 100.0% | 100.0% |
-| Tax | 240 | 235 | 5 | 0 | 97.9% | 100.0% |
-| Total | 240 | 230 | 10 | 0 | 95.8% | 100.0% |
-| Currency | 240 | 239 | 0 | 1 | 99.6% | 99.6% |
-| All fields | 1920 | 1896 | 22 | 2 | 98.8% | 99.9% |
+| Tax | 240 | 239 | 1 | 0 | 99.6% | 100.0% |
+| Total | 240 | 208 | 31 | 1 | 86.7% | 99.5% |
+| Currency | 240 | 240 | 0 | 0 | 100.0% | 100.0% |
+| All fields | 1920 | 1874 | 41 | 5 | 97.6% | 99.7% |
 
-Line items: 1240 of 1240 lines matched in full, which means description, quantity, price and amount. Released without review: 109 of 240 (45.4%), of which 0 had a wrong value.
+Line items: 1192 of 1192 lines matched in full, which means description, quantity, price and amount. Released without review: 106 of 240 (44.2%), of which 0 had a wrong value.
 
 These are drawn by the same hand that wrote the extractor. They are good for measuring fields and faults that no public set covers, and they are easier than real life. The receipts are the better guide to accuracy in the field.
 
@@ -61,17 +63,17 @@ These are drawn by the same hand that wrote the extractor. They are good for mea
 
 | Field | Documents | Correct | Left blank | Wrong | Accuracy | Precision |
 |---|---|---|---|---|---|---|
-| Invoice number | 120 | 109 | 9 | 2 | 90.8% | 98.2% |
-| Invoice date | 120 | 115 | 4 | 1 | 95.8% | 99.1% |
-| Supplier | 120 | 118 | 2 | 0 | 98.3% | 100.0% |
-| Customer | 120 | 114 | 4 | 2 | 95.0% | 98.3% |
-| Subtotal | 120 | 119 | 1 | 0 | 99.2% | 100.0% |
-| Tax | 120 | 114 | 6 | 0 | 95.0% | 100.0% |
-| Total | 120 | 106 | 13 | 1 | 88.3% | 99.1% |
+| Invoice number | 120 | 116 | 2 | 2 | 96.7% | 98.3% |
+| Invoice date | 120 | 119 | 0 | 1 | 99.2% | 99.2% |
+| Supplier | 120 | 120 | 0 | 0 | 100.0% | 100.0% |
+| Customer | 120 | 118 | 1 | 1 | 98.3% | 99.2% |
+| Subtotal | 120 | 119 | 0 | 1 | 99.2% | 99.2% |
+| Tax | 120 | 115 | 5 | 0 | 95.8% | 100.0% |
+| Total | 120 | 99 | 19 | 2 | 82.5% | 98.0% |
 | Currency | 120 | 120 | 0 | 0 | 100.0% | 100.0% |
-| All fields | 960 | 915 | 39 | 6 | 95.3% | 99.4% |
+| All fields | 960 | 926 | 27 | 7 | 96.5% | 99.2% |
 
-Light damage 95.2%, heavy damage 95.4% over all fields. Line items matched in full: 700 of 710. Released without review: 41 of 120 (34.2%), of which 1 had a wrong value.
+Light damage 95.4%, heavy damage 97.5% over all fields. Line items matched in full: 541 of 545. Released without review: 57 of 120 (47.5%), of which 0 had a wrong value.
 
 ## Real supplier invoices
 
@@ -80,42 +82,42 @@ Eleven PDFs from the test files of the invoice2data project, labelled by hand. T
 | Field | Documents | Correct | Left blank | Wrong | Accuracy | Precision |
 |---|---|---|---|---|---|---|
 | Invoice number | 11 | 9 | 2 | 0 | 81.8% | 100.0% |
-| Invoice date | 11 | 9 | 1 | 1 | 81.8% | 90.0% |
-| Supplier | 11 | 5 | 4 | 2 | 45.5% | 71.4% |
-| Customer | 11 | 3 | 4 | 4 | 27.3% | 42.9% |
+| Invoice date | 11 | 10 | 0 | 1 | 90.9% | 90.9% |
+| Supplier | 11 | 5 | 1 | 5 | 45.5% | 50.0% |
+| Customer | 11 | 4 | 3 | 4 | 36.4% | 50.0% |
 | Subtotal | 11 | 6 | 0 | 5 | 54.5% | 54.5% |
 | Tax | 11 | 10 | 0 | 1 | 90.9% | 90.9% |
 | Total | 11 | 10 | 1 | 0 | 90.9% | 100.0% |
 | Currency | 11 | 7 | 4 | 0 | 63.6% | 100.0% |
-| All fields | 88 | 59 | 16 | 13 | 67.0% | 81.9% |
+| All fields | 88 | 61 | 11 | 16 | 69.3% | 79.2% |
 
-This is the hardest set and it shows the limits. Supplier names that are only in a logo, a customer given without any label, and a bare dollar sign account for most blanks. None of the eleven was released without review.
+This is the hardest set and it shows the limits. Supplier names that are only in a logo, a customer given without any label, and a bare dollar sign account for most misses. None of the eleven was released without review.
 
 ## Spreadsheets
 
-36 files: registers as XLSX, XLS and CSV with four separators and encodings, workbooks used as invoice forms, and one list of 5,000 rows. 6,937 of 6,937 rows were found, and 100.0% of 48,571 cells were right. All of it took 38 seconds.
+36 files: registers as XLSX, XLS and CSV with three separators and encodings, workbooks used as invoice forms, and one list of 5,000 rows. 7,007 of 7,007 rows were found, and 49,061 of 49,061 cells were right. All of it took 43 seconds.
 
 ## Long files
 
 | File | Pages | Invoices | Time | Pages per second | Split exactly | Fields right |
 |---|---|---|---|---|---|---|
-| Digital | 1,000 | 781 | 85 s | 11.77 | 100.0% | 99.9% |
-| Scanned | 100 | 76 | 311 s | 0.32 | 98.7% | 98.9% |
+| Digital | 1,000 | 789 | 86 s | 11.63 | 100.0% | 99.9% |
+| Scanned | 100 | 81 | 303 s | 0.33 | 100.0% | 99.1% |
 
-Both were made from the training templates. They test splitting and speed rather than extraction. At the measured rate, 1,000 scanned pages would take about 52 minutes on this machine with two cores.
+Both were made from the training templates. They test splitting and speed rather than extraction. At the measured rate, 1,000 scanned pages would take about 51 minutes on this machine with two cores.
 
 ## Validation
 
 | Planted fault | Documents | Reported by the matching rule |
 |---|---|---|
-| Total changed | 15 | 10 |
-| Tax changed | 15 | 11 |
+| Total changed | 15 | 9 |
+| Tax changed | 15 | 13 |
 | One line amount changed | 15 | 15 |
 | Invoice number removed | 15 | 15 |
-| Date removed | 15 | 14 |
+| Date removed | 15 | 12 |
 | Customer removed | 15 | 14 |
 
-Of these 90 documents, 89 were sent to review. Where the matching rule did not fire, one of the figures had been left blank, which is itself a finding. On 270 documents without a fault there were 0 false arithmetic alarms.
+Of these 90 documents, 89 were sent to review. Where the matching rule did not fire, the record was held for another reason in all cases but 1: a figure had been left blank, or, with the date removed, a different date on the page had been taken with low confidence. On 270 documents without a fault there were 2 false arithmetic alarms.
 
 ## Cross-checking
 
@@ -123,10 +125,10 @@ Of these 90 documents, 89 were sent to review. Where the matching rule did not f
 
 | Difference | Planted | Found |
 |---|---|---|
-| Total changed | 16 | 16 |
-| Date changed | 17 | 17 |
-| Number mistyped | 19 | 19 |
-| Missing from the register | 9 | 9 |
+| Total changed | 17 | 17 |
+| Date changed | 14 | 14 |
+| Number mistyped | 13 | 13 |
+| Missing from the register | 15 | 15 |
 
 ## Search
 
@@ -138,9 +140,9 @@ Of these 90 documents, 89 were sent to review. Where the matching rule did not f
 | Paraphrased, by meaning | 20 | 16 | 16 |
 | Paraphrased, both | 20 | 16 | 16 |
 | Invoice number | 60 | 60 | 60 |
-| Supplier name | 60 | 60 | 60 |
+| Supplier name | 60 | 58 | 60 |
 
-Average response 16 ms. Not found by meaning: "bean counting help every three months", "janitorial work", "wall paint for outdoors", "trucking goods between cities".
+Average response 17 ms. Not found by meaning: "bean counting help every three months", "janitorial work", "wall paint for outdoors", "trucking goods between cities".
 
 ## Confidence
 
@@ -148,11 +150,13 @@ On the real receipts, how often was a published value right, given what the syst
 
 | Claimed | Values | Average claim | Actually right |
 |---|---|---|---|
-| 0.5 to 0.6 | 18 | 55.5% | 83.3% |
-| 0.6 to 0.7 | 19 | 64.9% | 73.7% |
-| 0.7 to 0.8 | 29 | 76.0% | 79.3% |
-| 0.8 to 0.9 | 31 | 85.5% | 96.8% |
-| 0.9 to 1.0 | 385 | 97.9% | 98.2% |
+| 0.5 to 0.6 | 14 | 54.3% | 78.6% |
+| 0.6 to 0.7 | 20 | 65.3% | 50.0% |
+| 0.7 to 0.8 | 29 | 75.5% | 62.1% |
+| 0.8 to 0.9 | 65 | 84.4% | 81.5% |
+| 0.9 to 1.0 | 387 | 97.9% | 98.4% |
+
+Above 0.90 the claim holds. Between 0.60 and 0.80 it is too optimistic for shops it has never seen. Everything below 0.80 goes to a person for that reason.
 
 ## Time
 
@@ -160,10 +164,10 @@ On the real receipts, how often was a published value right, given what the syst
 
 | Set | Documents | Pages | Total | Per document | Reading a page, median | 95th percentile |
 |---|---|---|---|---|---|---|
-| Real receipts | 185 | 185 | 381.5 s | 2.06 s | 3.68 s | 5.304 s |
-| Digital invoices | 240 | 240 | 29.2 s | 0.12 s | 0.004 s | 0.008 s |
-| Scanned invoices | 120 | 120 | 316.2 s | 2.64 s | 4.932 s | 6.319 s |
-| Spreadsheets | 36 | 74 | 37.6 s | 1.04 s | 0.057 s | 0.882 s |
+| Real receipts | 185 | 185 | 395.2 s | 2.14 s | 3.735 s | 5.558 s |
+| Digital invoices | 240 | 240 | 28.6 s | 0.12 s | 0.004 s | 0.008 s |
+| Scanned invoices | 120 | 120 | 305.8 s | 2.55 s | 4.822 s | 5.874 s |
+| Spreadsheets | 36 | 73 | 43.1 s | 1.2 s | 0.082 s | 0.909 s |
 
 OCR is almost the whole cost of a scan. It runs on the processor and scales with cores.
 
@@ -177,15 +181,26 @@ OCR is almost the whole cost of a scan. It runs on the processor and scales with
 
 | Engine | Amounts recovered | Seconds per page |
 |---|---|---|
-| PP-OCR | 97.4% | 1.66 |
-| Tesseract 5 | 62.0% | 1.19 |
+| PP-OCR | 97.4% | 1.68 |
+| Tesseract 5 | 62.0% | 1.22 |
 
 ## What to keep in mind
 
 - The language model step has never been measured, for want of an API key. It should help most on the real supplier invoices.
-- The evaluation was run three times. The first two runs exposed faults in date handling, in the treatment of truncated images and in the scoring script. Those were fixed, and the generated sets were drawn again with new seeds for the final run shown here. The receipts were only ever used in the final run.
 - SROIE does not label invoice numbers, tax or lines, so those are unproven on real receipts. Line items on till receipts are the weakest part, from looking at them.
 - All real documents are in Latin script.
+
+## Earlier runs
+
+Two partial runs came first. They exposed faults in date handling, in the treatment of truncated images and in the scoring script, and were stopped before the receipts. Three complete runs followed:
+
+| Run | Receipts: total | Receipts: supplier | Receipts: date | Generated invoices | System |
+|---|---|---|---|---|---|
+| First | 75.0% | 77.3% | 96.8% | 98.8% | one model for all documents |
+| Second | 76.6% | 83.2% | 96.8% | 96.4% | receipts weighted up, wrapped names joined, confidence curves per document type |
+| Third, this page | 76.6% | 82.7% | 96.8% | 97.6% | separate models for receipts and invoices |
+
+The changes after the first run were worked out on out-of-fold errors of the *training* receipts, and the change after the second on the generated invoices, where totals had dropped. Nothing was adjusted by looking at test receipts. Still, they have now been used three times, and the next honest measurement needs new ones. Generated sets were drawn with new seeds each time.
 
 ## Running it again
 
