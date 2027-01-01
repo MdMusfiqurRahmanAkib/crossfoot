@@ -222,8 +222,8 @@ def test_json_trees_match_scikit_learn():
 
 def test_model_covers_every_field():
     fields = {*FIELDS} - {"currency"}
-    assert set(ranker().models) == fields == set(ranker().calibration["invoice"])
-    assert {"supplier_name", "invoice_date", "total"} <= set(ranker().calibration["receipt"])
+    assert set(ranker().models["invoice"]) == fields == set(ranker().calibration["invoice"])
+    assert set(ranker().models["receipt"]) == {"supplier_name", "invoice_date", "total"} == set(ranker().calibration["receipt"])
 
 
 def test_two_lengths_of_one_name_are_not_rivals():

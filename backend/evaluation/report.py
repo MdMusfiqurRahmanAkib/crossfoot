@@ -16,6 +16,9 @@ HERE = Path(__file__).parent
 DOCS = HERE.parents[1] / "docs"
 R = json.loads((HERE / "results/results.json").read_text())
 
+# accuracy on the test receipts in the first complete run, kept for comparison
+FIRST = {"total": 0.75, "supplier_name": 0.773, "invoice_date": 0.968}
+
 NAMES = {
     "invoice_number": "Invoice number", "invoice_date": "Invoice date", "supplier_name": "Supplier", "customer_name": "Customer",
     "subtotal": "Subtotal", "tax": "Tax", "total": "Total", "currency": "Currency", "all fields": "All fields",
@@ -148,7 +151,7 @@ The SROIE set (ICDAR 2019) has 626 scanned receipts from Malaysia labelled with 
 
 {fields("receipts")}
 
-Of the {len(misses)} misses, {absent} are blanks. Typical causes are OCR losing the decimal point of a total, and shop names that exist only as a logo or are printed over two lines.
+Of the {len(misses)} misses, {absent} are blanks. Looking at the same kind of misses among the training receipts, the usual causes are OCR losing the decimal point of a total, a figure before tax or before rounding chosen in place of the final one, and a label that uses the registered company where the receipt leads with the brand.
 
 Released without review: {through(rec)[0]}, of which {through(rec)[1]} had a wrong value.
 
@@ -257,7 +260,7 @@ OCR is almost the whole cost of a scan. It runs on the processor and scales with
 ## What to keep in mind
 
 - The language model step has never been measured, for want of an API key. It should help most on the real supplier invoices.
-- The evaluation was run three times. The first two runs exposed faults in date handling, in the treatment of truncated images and in the scoring script. Those were fixed, and the generated sets were drawn again with new seeds for the final run shown here. The receipts were only ever used in the final run.
+- The system changed between evaluation runs. Two early runs, stopped before the receipts, exposed faults in date handling, in the treatment of truncated images and in the scoring script. The first complete run scored {pct(FIRST["total"])} on receipt totals, {pct(FIRST["supplier_name"])} on suppliers and {pct(FIRST["invoice_date"])} on dates. The extractor was then improved using out-of-fold errors of the *training* receipts only, and everything was measured once more. That makes this the second use of the test receipts. Generated sets were drawn with new seeds each time.
 - SROIE does not label invoice numbers, tax or lines, so those are unproven on real receipts. Line items on till receipts are the weakest part, from looking at them.
 - All real documents are in Latin script.
 

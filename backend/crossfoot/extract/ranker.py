@@ -57,23 +57,25 @@ class Trees:
 class Ranker:
     def __init__(self, spec: dict):
         self.version = spec["version"]
-        self.models = {f: Trees(m) for f, m in spec["fields"].items()}
+        self.models = {kind: {f: Trees(m) for f, m in fields.items()} for kind, fields in spec["fields"].items()}
         self.calibration = spec["calibration"]
 
-    def score(self, field: str, cands: list[Candidate]) -> np.ndarray:
+    def score(self, field: str, cands: list[Candidate], kind: str = "invoice") -> np.ndarray:
+        """Till receipts have models of their own for the fields we have real labels for. With one
+        model for both, whatever helped receipts hurt invoices."""
         if not cands:
             return np.zeros(0)
-        return self.models[field].predict(np.asarray([c.features for c in cands], dtype=float))
+        model = self.models.get(kind, {}).get(field) or self.models["invoice"][field]
+        return model.predict(np.asarray([c.features for c in cands], dtype=float))
 
     def confidence(self, field: str, first: float, second: float, kind: str = "invoice") -> float:
-        """Receipts have their own curves. Their layouts vary more, so equal scores mean less."""
         table = self.calibration.get("receipt" if kind == "receipt" else "invoice", {})
         a, b, c = table.get(field) or self.calibration.get("invoice", {}).get(field) or (1.0, 0.0, 0.0)
         z = a * _logit(first) + b * (_logit(first) - _logit(second)) + c
         return 1 / (1 + math.exp(-z))
 
     def pick(self, field: str, cands: list[Candidate], kind: str = "invoice") -> Choice | None:
-        ranked = _by_value(cands, self.score(field, cands))
+        ranked = _by_value(cands, self.score(field, cands, kind))
         return self._choice(field, ranked, 0, kind) if ranked else None
 
     def pick_amounts(self, ctx: Context) -> dict[str, Choice]:
@@ -87,7 +89,7 @@ class Ranker:
         if any(c.value > 0 for c in cands) and "credit" not in ctx.folded[:400]:
             # a card payment printed as -99.80 is not the total
             cands = [c for c in cands if c.value >= 0]
-        ranked = {f: _by_value(cands, self.score(f, cands))[:4] for f in AMOUNT_FIELDS}
+        ranked = {f: _by_value(cands, self.score(f, cands, ctx.kind))[:4] for f in AMOUNT_FIELDS}
         if not any(ranked.values()):
             return {}
         options = {f: [(i, c, s) for i, (c, s) in enumerate(r) if s >= 0.05 or i == 0] for f, r in ranked.items()}

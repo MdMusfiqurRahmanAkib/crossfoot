@@ -73,9 +73,9 @@ def collect(docs):
     return [(Context(pages), gold, fold) for pages, gold, fold in docs if pages[0].words]
 
 
-def weight_of(gold: dict) -> float:
-    """Real documents are outnumbered seven to one. Receipts carry three labels, invoices seven."""
-    return 4.0 if len(gold) < len(FIELDS) else 1.0
+def is_receipt(gold: dict) -> bool:
+    """SROIE labels three fields, the generated invoices seven."""
+    return len(gold) < len(FIELDS)
 
 
 def value_of(c):
@@ -107,12 +107,12 @@ def constraints(field: str, width: int) -> list[int]:
     return out
 
 
-def fit(docs, field):
+def fit(docs, field, receipt_weight=1.0):
     X, y, w = [], [], []
     for ctx, gold, _ in docs:
         if field not in gold:
             continue
-        weight = weight_of(gold)
+        weight = receipt_weight if is_receipt(gold) else 1.0
         for c in getattr(ctx, POOL[FIELD_TYPE[field]]):
             X.append(c.features)
             y.append(gold[field] is not None and same(field, value_of(c), gold[field]))
@@ -126,7 +126,7 @@ def fit(docs, field):
 
 def outcomes(docs, field, model: dict):
     """For each document: the margin of the winning value, and whether it was right."""
-    probe = Ranker({"version": "", "fields": {field: model}, "calibration": {}})
+    probe = Ranker({"version": "", "fields": {"invoice": {field: model}}, "calibration": {}})
     for ctx, gold, _ in docs:
         if field not in gold:
             continue
@@ -136,7 +136,7 @@ def outcomes(docs, field, model: dict):
             other = rival(ranked)
             first, second = ranked[0][1], other[1] if other else 0.001
             right = gold[field] is not None and same(field, value_of(ranked[0][0]), gold[field])
-            yield [_logit(first), _logit(first) - _logit(second)], right, "receipt" if len(gold) < len(FIELDS) else "invoice"
+            yield [_logit(first), _logit(first) - _logit(second)], right, is_receipt(gold)
 
 
 def export(model) -> dict:
@@ -169,21 +169,25 @@ def main():
     docs = collect(synthetic(a.docs, 11)) + collect(receipts(shops, a.sroie, a.cache))
     print(f"{len(docs)} training documents, {len(shops)} of them real receipts, read in {time.time() - started:.0f} s")
 
-    spec = {"version": time.strftime("%Y-%m-%d"), "fields": {}, "calibration": {"invoice": {}, "receipt": {}}}
-    for field in FIELDS:
-        seen = {"invoice": [], "receipt": []}
-        for k in range(FOLDS):
-            model, _, _ = fit([d for d in docs if d[2] != k], field)
-            for margin, right, kind in outcomes([d for d in docs if d[2] == k], field, model):
-                seen[kind].append((margin, right))
-        for kind, pairs in seen.items():
-            if pairs:
-                pairs = [*pairs, ([0.0, 0.0], True), ([0.0, 0.0], False)]  # keeps a perfect fold finite
-                lr = LogisticRegression(C=1.0).fit([m for m, _ in pairs], [r for _, r in pairs])
-                spec["calibration"][kind][field] = [round(float(v), 5) for v in (*lr.coef_[0], lr.intercept_[0])]
-        top = ", ".join(f"{kind}s {np.mean([r for _, r in pairs]):.3f}" for kind, pairs in seen.items() if pairs)
-        spec["fields"][field], n, positive = fit(docs, field)
-        print(f"{field:15s} {n:7d} candidates, {positive:5d} positive, out-of-fold top-1: {top}", flush=True)
+    spec = {"version": time.strftime("%Y-%m-%d"), "fields": {}, "calibration": {}}
+    # real receipts are outnumbered seven to one, so the receipt model counts them four times
+    for kind, weight in (("invoice", 1.0), ("receipt", 4.0)):
+        spec["fields"][kind], spec["calibration"][kind] = {}, {}
+        for field in FIELDS:
+            if kind == "receipt" and not any(is_receipt(g) and field in g for _, g, _ in docs):
+                continue  # no real labels for it, the invoice model does this one
+            seen = []
+            for k in range(FOLDS):
+                model, _, _ = fit([d for d in docs if d[2] != k], field, weight)
+                for margin, right, receipt in outcomes([d for d in docs if d[2] == k], field, model):
+                    if receipt == (kind == "receipt"):
+                        seen.append((margin, right))
+            share = np.mean([r for _, r in seen])
+            seen += [([0.0, 0.0], True), ([0.0, 0.0], False)]  # keeps a perfect fold finite
+            lr = LogisticRegression(C=1.0).fit([m for m, _ in seen], [r for _, r in seen])
+            spec["calibration"][kind][field] = [round(float(v), 5) for v in (*lr.coef_[0], lr.intercept_[0])]
+            spec["fields"][kind][field], n, positive = fit(docs, field, weight)
+            print(f"{kind:8s} {field:15s} {n:7d} candidates, {positive:5d} positive, out-of-fold top-1 {share:.3f}", flush=True)
 
     a.out.parent.mkdir(exist_ok=True)
     with gzip.GzipFile(a.out, "wb", mtime=0) as f:
