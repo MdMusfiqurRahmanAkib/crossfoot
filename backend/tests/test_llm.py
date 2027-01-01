@@ -37,11 +37,19 @@ def switched_on(monkeypatch):
 
 def test_supported_answers_pass_and_carry_a_position():
     found, _, rejected = llm.ground(
-        answer(total=("120.00", "Please pay GBP 120.00"), invoice_date=("2024-04-23", "Dated 23/04/2024"), customer_name=("Taylor Limited", "Prepared for Taylor Limited")),
+        answer(
+            total=("120.00", "Please pay GBP 120.00"),
+            invoice_date=("2024-04-23", "Dated 23/04/2024"),
+            customer_name=("Taylor Limited", "Prepared for Taylor Limited"),
+        ),
         [typed(PAGE)],
     )
     assert rejected == []
-    assert (found["total"].value, found["invoice_date"].value, found["customer_name"].value) == (D("120.00"), date(2024, 4, 23), "Taylor Limited")
+    assert (found["total"].value, found["invoice_date"].value, found["customer_name"].value) == (
+        D("120.00"),
+        date(2024, 4, 23),
+        "Taylor Limited",
+    )
     assert found["total"].page == 1 and found["total"].box[3] > found["total"].box[1]
 
 
@@ -64,7 +72,10 @@ def test_unsupported_answers_are_thrown_away(field, value, quote):
 
 def test_invented_line_items_are_thrown_away():
     a = answer()
-    a["line_items"] = [{"description": "Paper, 5 boxes", "amount": "100.00", "line": "p1.4"}, {"description": "Gold bars", "amount": "9000.00", "line": "p1.9"}]
+    a["line_items"] = [
+        {"description": "Paper, 5 boxes", "amount": "100.00", "line": "p1.4"},
+        {"description": "Gold bars", "amount": "9000.00", "line": "p1.9"},
+    ]
     _, items, rejected = llm.ground(a, [typed(PAGE)])
     assert [i["amount"] for i in items] == [D("100.00")] and len(rejected) == 1
 

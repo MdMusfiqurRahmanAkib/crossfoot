@@ -32,7 +32,9 @@ FIELD_TYPE = {
     "total": "amount",
 }
 
-ID = re.compile(r"(?<![A-Za-z0-9])(?:(?!NO\b|NR\b|NUM\b|DATE\b|BILL\b|INV\b|PAGE\b|TEL\b|FAX\b)[A-Z]{1,5}\s(?=\d{3}))?[A-Za-z0-9]+(?:[-/._][A-Za-z0-9]+)*(?![A-Za-z0-9])")
+ID = re.compile(
+    r"(?<![A-Za-z0-9])(?:(?!NO\b|NR\b|NUM\b|DATE\b|BILL\b|INV\b|PAGE\b|TEL\b|FAX\b)[A-Z]{1,5}\s(?=\d{3}))?[A-Za-z0-9]+(?:[-/._][A-Za-z0-9]+)*(?![A-Za-z0-9])"
+)
 SUFFIX = re.compile(
     r"\b(ltd|limited|llc|inc|corp|corporation|gmbh|ag|kg|sdn|bhd|plc|llp|pvt|pte|bv|b\.v|n\.?v|s\.?a\.?r?\.?l?|srl|spa|oy|ab|"
     r"co|company|enterprise|enterprises|trading|restaurant|store|stores|mart|services|group|holdings|industries|solutions|"
@@ -72,7 +74,7 @@ class Context:
         texts = [ln.text for p in pages for ln in p.lines]
         self.mark = decimal_mark(texts)
         self.currency, self.currency_raw, self.currency_conf = find_currency(texts)
-        self.day_first, self.day_first_basis = day_first_evidence(texts, self.currency)
+        self.day_first, self.day_first_basis = day_first_evidence(texts, self.currency, _us_letter(pages[0]))
         heights = [ln.height for p in pages for ln in p.lines]
         self.text_height = median(heights) if heights else 1.0
         self.line_count = max(1, sum(len(p.lines) for p in pages))
@@ -359,6 +361,11 @@ class Context:
                     if hit & set(kinds):
                         return [float(k_ in hit) for k_ in kinds], up
         return [0.0, 0.0, 0.0], 9
+
+
+def _us_letter(page: Page) -> bool:
+    """Digital pages carry their true size in points. Scans do not, their margins get trimmed."""
+    return page.source == "text" and {round(page.width), round(page.height)} == {612, 792}
 
 
 def _overlap(a: str, b: str) -> float:

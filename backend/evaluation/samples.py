@@ -52,7 +52,9 @@ def register_xlsx(path: Path, rows: list[dict], title: str | None = None, sheets
         part = rows[n * share : (n + 1) * share]
         for r in part:
             day = date.fromisoformat(r["invoice_date"]) if r["invoice_date"] else None
-            ws.append([r["invoice_number"], day, r["supplier_name"], float(r["subtotal"]), float(r["tax"]), float(r["total"]), r["currency"]])
+            ws.append(
+                [r["invoice_number"], day, r["supplier_name"], float(r["subtotal"]), float(r["tax"]), float(r["total"]), r["currency"]]
+            )
         ws.append([])
         ws.append(["Total", None, None, None, None, float(sum(Decimal(r["total"]) for r in part))])
         ws.column_dimensions["C"].width = 32
@@ -79,7 +81,12 @@ def invoice_xlsx(path: Path, inv: synth.Invoice) -> None:
         ws[f"{c}{r}"] = h
     for it in inv.items:
         r += 1
-        ws[f"A{r}"], ws[f"B{r}"], ws[f"C{r}"], ws[f"D{r}"] = it["description"], float(it["quantity"]), float(it["unit_price"]), float(it["amount"])
+        ws[f"A{r}"], ws[f"B{r}"], ws[f"C{r}"], ws[f"D{r}"] = (
+            it["description"],
+            float(it["quantity"]),
+            float(it["unit_price"]),
+            float(it["amount"]),
+        )
     for k, v in (("Subtotal", inv.subtotal), ("VAT", inv.tax), ("Total", inv.total)):
         r += 1 + (k == "Subtotal")
         ws[f"C{r}"], ws[f"D{r}"] = k, float(v)
@@ -91,7 +98,13 @@ def statement_pdf(rows: list[dict], supplier: str) -> bytes:
     buf = io.BytesIO()
     c = canvas.Canvas(buf, pagesize=A4)
     W, H = A4
-    cols = [("Invoice No", 46, "l"), ("Invoice Date", 170, "l"), ("Net Amount", 330, "r"), ("VAT", 420, "r"), ("Invoice Total", W - 46, "r")]
+    cols = [
+        ("Invoice No", 46, "l"),
+        ("Invoice Date", 170, "l"),
+        ("Net Amount", 330, "r"),
+        ("VAT", 420, "r"),
+        ("Invoice Total", W - 46, "r"),
+    ]
 
     def head():
         c.setFont("Times-Bold", 15)
@@ -111,7 +124,13 @@ def statement_pdf(rows: list[dict], supplier: str) -> bytes:
             c.showPage()
             y = head()
         day = date.fromisoformat(r["invoice_date"]).strftime("%d %b %Y")
-        cells = (r["invoice_number"], day, money(Decimal(r["subtotal"]), "en"), money(Decimal(r["tax"]), "en"), money(Decimal(r["total"]), "en"))
+        cells = (
+            r["invoice_number"],
+            day,
+            money(Decimal(r["subtotal"]), "en"),
+            money(Decimal(r["tax"]), "en"),
+            money(Decimal(r["total"]), "en"),
+        )
         for (_, x, a), v in zip(cols, cells):
             (c.drawString if a == "l" else c.drawRightString)(x, y, v)
         y -= 15
@@ -183,7 +202,14 @@ def build(out: Path) -> None:
     booked[5]["invoice_date"] = (date.fromisoformat(booked[5]["invoice_date"]) + timedelta(days=3)).isoformat()
     booked[7]["invoice_number"] = booked[7]["invoice_number"][:-1] + ("7" if booked[7]["invoice_number"][-1] != "7" else "1")
     missing = booked.pop(9)
-    extra = {**booked[0], "invoice_number": "INV-90210", "total": "412.00", "subtotal": "412.00", "tax": "0.00", "supplier_name": "Foxglove Catering"}
+    extra = {
+        **booked[0],
+        "invoice_number": "INV-90210",
+        "total": "412.00",
+        "subtotal": "412.00",
+        "tax": "0.00",
+        "supplier_name": "Foxglove Catering",
+    }
     register_xlsx(out / "march-register.xlsx", [*booked, extra], "Purchase register, March")
 
     # Supplier statement against a CSV from the ledger
@@ -192,7 +218,15 @@ def build(out: Path) -> None:
         net = Decimal(rng.randrange(4000, 250000)) / 100
         vat = (net / 5).quantize(Decimal("0.01"))
         day = date(2026, 2, 1) + timedelta(days=i * 3)
-        rows.append({"invoice_number": f"KP-{4100 + i * 7}", "invoice_date": day.isoformat(), "subtotal": str(net), "tax": str(vat), "total": str(net + vat)})
+        rows.append(
+            {
+                "invoice_number": f"KP-{4100 + i * 7}",
+                "invoice_date": day.isoformat(),
+                "subtotal": str(net),
+                "tax": str(vat),
+                "total": str(net + vat),
+            }
+        )
     (out / "kingsway-statement.pdf").write_bytes(statement_pdf(rows, "Kingsway Print Limited"))
     ledger = ["Invoice No;Invoice Date;Supplier;Net Amount;VAT;Total;Currency"]
     for i, r in enumerate(rows):
@@ -200,7 +234,9 @@ def build(out: Path) -> None:
             continue
         total = Decimal(r["total"]) - (Decimal("10.00") if i == 4 else 0)
         y, m, d_ = r["invoice_date"].split("-")
-        ledger.append(f"{r['invoice_number']};{d_}.{m}.{y};Kingsway Print Ltd;{money(Decimal(r['subtotal']), 'de')};{money(Decimal(r['tax']), 'de')};{money(total, 'de')};GBP")
+        ledger.append(
+            f"{r['invoice_number']};{d_}.{m}.{y};Kingsway Print Ltd;{money(Decimal(r['subtotal']), 'de')};{money(Decimal(r['tax']), 'de')};{money(total, 'de')};GBP"
+        )
     (out / "ledger-export.csv").write_text("\n".join(ledger) + "\n", encoding="cp1252")
 
     bad = out / "problem-files"

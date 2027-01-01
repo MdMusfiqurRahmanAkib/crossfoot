@@ -1,0 +1,661 @@
+{
+ "supplier_invoices": {
+  "fields": {
+   "invoice_number": {
+    "n": 11,
+    "correct": 9,
+    "blank": 2,
+    "wrong": 0,
+    "accuracy": 0.8182,
+    "precision": 1.0
+   },
+   "invoice_date": {
+    "n": 11,
+    "correct": 10,
+    "blank": 0,
+    "wrong": 1,
+    "accuracy": 0.9091,
+    "precision": 0.9091
+   },
+   "supplier_name": {
+    "n": 11,
+    "correct": 5,
+    "blank": 5,
+    "wrong": 1,
+    "accuracy": 0.4545,
+    "precision": 0.8333
+   },
+   "customer_name": {
+    "n": 11,
+    "correct": 4,
+    "blank": 5,
+    "wrong": 2,
+    "accuracy": 0.3636,
+    "precision": 0.6667
+   },
+   "subtotal": {
+    "n": 11,
+    "correct": 8,
+    "blank": 2,
+    "wrong": 1,
+    "accuracy": 0.7273,
+    "precision": 0.8889
+   },
+   "tax": {
+    "n": 11,
+    "correct": 11,
+    "blank": 0,
+    "wrong": 0,
+    "accuracy": 1.0,
+    "precision": 1.0
+   },
+   "total": {
+    "n": 11,
+    "correct": 10,
+    "blank": 0,
+    "wrong": 1,
+    "accuracy": 0.9091,
+    "precision": 0.9091
+   },
+   "currency": {
+    "n": 11,
+    "correct": 7,
+    "blank": 4,
+    "wrong": 0,
+    "accuracy": 0.6364,
+    "precision": 1.0
+   },
+   "all fields": {
+    "n": 88,
+    "correct": 64,
+    "blank": 18,
+    "wrong": 6,
+    "accuracy": 0.7273,
+    "precision": 0.9143
+   }
+  },
+  "calibration": [
+   {
+    "bin": "0.5 to 0.6",
+    "n": 1,
+    "stated": 0.525,
+    "observed": 1.0
+   },
+   {
+    "bin": "0.6 to 0.7",
+    "n": 6,
+    "stated": 0.659,
+    "observed": 0.667
+   },
+   {
+    "bin": "0.7 to 0.8",
+    "n": 2,
+    "stated": 0.74,
+    "observed": 1.0
+   },
+   {
+    "bin": "0.8 to 0.9",
+    "n": 4,
+    "stated": 0.865,
+    "observed": 1.0
+   },
+   {
+    "bin": "0.9 to 1.0",
+    "n": 54,
+    "stated": 0.98,
+    "observed": 0.926
+   }
+  ],
+  "straight_through": {
+   "records": 11,
+   "ready_without_review": 0,
+   "ready_share": 0.0,
+   "ready_with_a_wrong_value": 0
+  },
+  "files_not_giving_exactly_one_record": 0,
+  "timing": {
+   "documents": 11,
+   "pages": 13,
+   "wall_seconds": 2.6,
+   "seconds_per_document": 0.23,
+   "page_read_seconds_median": 0.005,
+   "page_read_seconds_p95": 0.041,
+   "status": {
+    "done": 11
+   },
+   "success_rate": 1.0
+  },
+  "evaluation_seconds": 2.7
+ },
+ "machine": {
+  "cpu_count": 2,
+  "python": "3.13.18",
+  "system": "Linux",
+  "workers": 2
+ },
+ "generated_digital": {
+  "fields": {
+   "invoice_number": {
+    "n": 240,
+    "correct": 239,
+    "blank": 1,
+    "wrong": 0,
+    "accuracy": 0.9958,
+    "precision": 1.0
+   },
+   "invoice_date": {
+    "n": 240,
+    "correct": 232,
+    "blank": 5,
+    "wrong": 3,
+    "accuracy": 0.9667,
+    "precision": 0.9872
+   },
+   "supplier_name": {
+    "n": 240,
+    "correct": 238,
+    "blank": 2,
+    "wrong": 0,
+    "accuracy": 0.9917,
+    "precision": 1.0
+   },
+   "customer_name": {
+    "n": 240,
+    "correct": 234,
+    "blank": 4,
+    "wrong": 2,
+    "accuracy": 0.975,
+    "precision": 0.9915
+   },
+   "subtotal": {
+    "n": 240,
+    "correct": 240,
+    "blank": 0,
+    "wrong": 0,
+    "accuracy": 1.0,
+    "precision": 1.0
+   },
+   "tax": {
+    "n": 240,
+    "correct": 240,
+    "blank": 0,
+    "wrong": 0,
+    "accuracy": 1.0,
+    "precision": 1.0
+   },
+   "total": {
+    "n": 240,
+    "correct": 228,
+    "blank": 11,
+    "wrong": 1,
+    "accuracy": 0.95,
+    "precision": 0.9956
+   },
+   "currency": {
+    "n": 240,
+    "correct": 240,
+    "blank": 0,
+    "wrong": 0,
+    "accuracy": 1.0,
+    "precision": 1.0
+   },
+   "all fields": {
+    "n": 1920,
+    "correct": 1891,
+    "blank": 23,
+    "wrong": 6,
+    "accuracy": 0.9849,
+    "precision": 0.9968
+   }
+  },
+  "calibration": [
+   {
+    "bin": "0.5 to 0.6",
+    "n": 29,
+    "stated": 0.556,
+    "observed": 0.897
+   },
+   {
+    "bin": "0.6 to 0.7",
+    "n": 46,
+    "stated": 0.647,
+    "observed": 0.957
+   },
+   {
+    "bin": "0.7 to 0.8",
+    "n": 41,
+    "stated": 0.754,
+    "observed": 1.0
+   },
+   {
+    "bin": "0.8 to 0.9",
+    "n": 91,
+    "stated": 0.871,
+    "observed": 0.989
+   },
+   {
+    "bin": "0.9 to 1.0",
+    "n": 1633,
+    "stated": 0.985,
+    "observed": 1.0
+   }
+  ],
+  "straight_through": {
+   "records": 240,
+   "ready_without_review": 79,
+   "ready_share": 0.3292,
+   "ready_with_a_wrong_value": 1
+  },
+  "files_not_giving_exactly_one_record": 0,
+  "line_items": {
+   "expected": 1283,
+   "extracted": 1283,
+   "matched": 1283,
+   "recall": 1.0,
+   "precision": 1.0
+  },
+  "validation": {
+   "planted": {
+    "total_off": 10,
+    "tax_off": 10,
+    "line_off": 10,
+    "missing_number": 10,
+    "missing_date": 10,
+    "missing_customer": 10
+   },
+   "caught": {
+    "total_off": 10,
+    "tax_off": 10,
+    "line_off": 10,
+    "missing_number": 10,
+    "missing_date": 10,
+    "missing_customer": 9
+   },
+   "recall": 0.9833,
+   "clean_documents": 180,
+   "false_arithmetic_alarms": 5
+  },
+  "timing": {
+   "documents": 240,
+   "pages": 240,
+   "wall_seconds": 26.7,
+   "seconds_per_document": 0.11,
+   "page_read_seconds_median": 0.003,
+   "page_read_seconds_p95": 0.006,
+   "status": {
+    "done": 240
+   },
+   "success_rate": 1.0
+  },
+  "evaluation_seconds": 29.2
+ },
+ "spreadsheets": {
+  "fields": {
+   "invoice_number": {
+    "n": 6762,
+    "correct": 6762,
+    "blank": 0,
+    "wrong": 0,
+    "accuracy": 1.0,
+    "precision": 1.0
+   },
+   "invoice_date": {
+    "n": 6762,
+    "correct": 6759,
+    "blank": 0,
+    "wrong": 3,
+    "accuracy": 0.9996,
+    "precision": 0.9996
+   },
+   "supplier_name": {
+    "n": 6762,
+    "correct": 6759,
+    "blank": 0,
+    "wrong": 3,
+    "accuracy": 0.9996,
+    "precision": 0.9996
+   },
+   "subtotal": {
+    "n": 6762,
+    "correct": 6759,
+    "blank": 0,
+    "wrong": 3,
+    "accuracy": 0.9996,
+    "precision": 0.9996
+   },
+   "tax": {
+    "n": 6762,
+    "correct": 6756,
+    "blank": 3,
+    "wrong": 3,
+    "accuracy": 0.9991,
+    "precision": 0.9996
+   },
+   "total": {
+    "n": 6762,
+    "correct": 6757,
+    "blank": 1,
+    "wrong": 4,
+    "accuracy": 0.9993,
+    "precision": 0.9994
+   },
+   "currency": {
+    "n": 6762,
+    "correct": 6762,
+    "blank": 0,
+    "wrong": 0,
+    "accuracy": 1.0,
+    "precision": 1.0
+   },
+   "customer_name": {
+    "n": 12,
+    "correct": 12,
+    "blank": 0,
+    "wrong": 0,
+    "accuracy": 1.0,
+    "precision": 1.0
+   },
+   "all fields": {
+    "n": 47346,
+    "correct": 47326,
+    "blank": 4,
+    "wrong": 16,
+    "accuracy": 0.9996,
+    "precision": 0.9997
+   }
+  },
+  "rows_expected": 6762,
+  "rows_found": 6762,
+  "timing": {
+   "documents": 36,
+   "pages": 74,
+   "wall_seconds": 34.0,
+   "seconds_per_document": 0.94,
+   "page_read_seconds_median": 0.017,
+   "page_read_seconds_p95": 0.819,
+   "status": {
+    "done": 36
+   },
+   "success_rate": 1.0
+  },
+  "evaluation_seconds": 37.1
+ },
+ "broken_files": {
+  "cases": [
+   {
+    "file": "empty.pdf",
+    "expected": "empty_file",
+    "got": "empty_file",
+    "message": "The file is empty (0 bytes)."
+   },
+   {
+    "file": "empty.csv",
+    "expected": "empty_file",
+    "got": "empty_file",
+    "message": "The file is empty (0 bytes)."
+   },
+   {
+    "file": "empty.png",
+    "expected": "empty_file",
+    "got": "empty_file",
+    "message": "The file is empty (0 bytes)."
+   },
+   {
+    "file": "noise.pdf",
+    "expected": "corrupt_file",
+    "got": "corrupt_file",
+    "message": "The file is named .pdf but its contents are not valid PDF data."
+   },
+   {
+    "file": "noise.xlsx",
+    "expected": "corrupt_file",
+    "got": "corrupt_file",
+    "message": "The file is named .pdf but its contents are not valid PDF data."
+   },
+   {
+    "file": "noise.tiff",
+    "expected": "corrupt_file",
+    "got": "corrupt_file",
+    "message": "The file is named .pdf but its contents are not valid PDF data."
+   },
+   {
+    "file": "header-only.pdf",
+    "expected": "corrupt_file",
+    "got": "corrupt_file",
+    "message": "The PDF is damaged and cannot be opened."
+   },
+   {
+    "file": "cut.pdf",
+    "expected": "corrupt_file",
+    "got": "corrupt_file",
+    "message": "The PDF is damaged and cannot be opened."
+   },
+   {
+    "file": "text.jpg",
+    "expected": "corrupt_file",
+    "got": "corrupt_file",
+    "message": "The file is named .jpg but its contents are not valid JPG data."
+   },
+   {
+    "file": "cut.png",
+    "expected": "corrupt_file",
+    "got": "done",
+    "message": null
+   },
+   {
+    "file": "header-only.jpg",
+    "expected": "corrupt_file",
+    "got": "corrupt_file",
+    "message": "The image cannot be opened. It is damaged or incomplete."
+   },
+   {
+    "file": "cut.xlsx",
+    "expected": "corrupt_file",
+    "got": "corrupt_file",
+    "message": "The workbook is damaged and cannot be opened."
+   },
+   {
+    "file": "not-a-workbook.xlsx",
+    "expected": "unsupported_type",
+    "got": "unsupported_type",
+    "message": "This is a ZIP based file but not an Excel workbook."
+   },
+   {
+    "file": "blank.xlsx",
+    "expected": "no_content",
+    "got": "no_content",
+    "message": "The file opened but every sheet is empty."
+   },
+   {
+    "file": "blank.csv",
+    "expected": "no_content",
+    "got": "no_content",
+    "message": "The file opened but every sheet is empty."
+   },
+   {
+    "file": "locked.pdf",
+    "expected": "encrypted",
+    "got": "encrypted",
+    "message": "The PDF is password protected. Upload an unlocked copy."
+   },
+   {
+    "file": "noise.xls",
+    "expected": "corrupt_file",
+    "got": "corrupt_file",
+    "message": "The .xls workbook is damaged and cannot be opened."
+   },
+   {
+    "file": "pdf-named-jpg.jpg",
+    "expected": "done",
+    "got": "done",
+    "message": null
+   },
+   {
+    "file": "junk-before-header.pdf",
+    "expected": "done",
+    "got": "done",
+    "message": null
+   },
+   {
+    "file": "half-a-photo.jpg",
+    "expected": "done",
+    "got": "done",
+    "message": null
+   }
+  ],
+  "handled_as_intended": 19,
+  "total": 20,
+  "wall_seconds": 7.6,
+  "evaluation_seconds": 8.1
+ },
+ "cross_check": {
+  "pairs_of_files": 12,
+  "planted": {
+   "missing": 19,
+   "total": 14,
+   "number": 11,
+   "date": 17
+  },
+  "found": {
+   "missing": 19,
+   "total": 14,
+   "number": 11,
+   "date": 17
+  },
+  "recall": 1.0,
+  "matching_invoices": 179,
+  "false_alarms": 7,
+  "evaluation_seconds": 47.2
+ },
+ "search": {
+  "keyword": {
+   "queries": 20,
+   "top_1": 0,
+   "top_5": 0,
+   "mean_reciprocal_rank": 0.0
+  },
+  "semantic": {
+   "queries": 20,
+   "top_1": 16,
+   "top_5": 17,
+   "mean_reciprocal_rank": 0.828
+  },
+  "hybrid": {
+   "queries": 20,
+   "top_1": 16,
+   "top_5": 17,
+   "mean_reciprocal_rank": 0.828
+  },
+  "by_invoice_number": {
+   "queries": 60,
+   "top_1": 60,
+   "top_5": 60,
+   "mean_reciprocal_rank": 1.0
+  },
+  "by_supplier": {
+   "queries": 60,
+   "top_1": 58,
+   "top_5": 60,
+   "mean_reciprocal_rank": 0.983
+  },
+  "milliseconds_per_query": 26.8,
+  "misses_semantic": [
+   "janitorial work",
+   "wall paint for outdoors",
+   "trucking goods between cities"
+  ],
+  "evaluation_seconds": 10.2
+ },
+ "long_pdf": {
+  "pages": 1000,
+  "megabytes": 1.8,
+  "status": "done",
+  "wall_seconds": 79.8,
+  "pages_per_second": 12.53,
+  "stage_seconds": {
+   "inspect": 0.0,
+   "read": 6.0,
+   "extract": 37.7,
+   "index": 37.7
+  },
+  "invoices": 796,
+  "records": 796,
+  "split_exactly": 796,
+  "split_rate": 1.0,
+  "fields": {
+   "invoice_number": {
+    "n": 796,
+    "correct": 796,
+    "blank": 0,
+    "wrong": 0,
+    "accuracy": 1.0,
+    "precision": 1.0
+   },
+   "invoice_date": {
+    "n": 796,
+    "correct": 776,
+    "blank": 4,
+    "wrong": 16,
+    "accuracy": 0.9749,
+    "precision": 0.9798
+   },
+   "supplier_name": {
+    "n": 796,
+    "correct": 796,
+    "blank": 0,
+    "wrong": 0,
+    "accuracy": 1.0,
+    "precision": 1.0
+   },
+   "customer_name": {
+    "n": 796,
+    "correct": 795,
+    "blank": 1,
+    "wrong": 0,
+    "accuracy": 0.9987,
+    "precision": 1.0
+   },
+   "subtotal": {
+    "n": 796,
+    "correct": 796,
+    "blank": 0,
+    "wrong": 0,
+    "accuracy": 1.0,
+    "precision": 1.0
+   },
+   "tax": {
+    "n": 796,
+    "correct": 796,
+    "blank": 0,
+    "wrong": 0,
+    "accuracy": 1.0,
+    "precision": 1.0
+   },
+   "total": {
+    "n": 796,
+    "correct": 795,
+    "blank": 0,
+    "wrong": 1,
+    "accuracy": 0.9987,
+    "precision": 0.9987
+   },
+   "currency": {
+    "n": 796,
+    "correct": 796,
+    "blank": 0,
+    "wrong": 0,
+    "accuracy": 1.0,
+    "precision": 1.0
+   },
+   "all fields": {
+    "n": 6368,
+    "correct": 6346,
+    "blank": 5,
+    "wrong": 17,
+    "accuracy": 0.9965,
+    "precision": 0.9973
+   }
+  },
+  "evaluation_seconds": 85.2
+ }
+}

@@ -22,7 +22,9 @@ def done(client, send, drain):
 
 
 def records(client, doc):
-    return [client.get(f"/api/records/{r['id']}").json() for r in client.get("/api/records", params={"document": doc["id"]}).json()["items"]]
+    return [
+        client.get(f"/api/records/{r['id']}").json() for r in client.get("/api/records", params={"document": doc["id"]}).json()["items"]
+    ]
 
 
 # ---------------------------------------------------------------- upload and status
@@ -105,11 +107,21 @@ def test_correction_clears_the_finding_and_is_kept_in_the_history(client, done, 
     assert r["status"] == "needs_review" and r["issues"][0]["rule"] == "total_mismatch"
     right = r["issues"][0]["expected"]
 
-    out = client.patch(f"/api/records/{r['id']}", json={"version": r["version"], "fields": {"total": right}, "note": "typo"}, headers={"X-Reviewer": "Nadia"}).json()
+    out = client.patch(
+        f"/api/records/{r['id']}",
+        json={"version": r["version"], "fields": {"total": right}, "note": "typo"},
+        headers={"X-Reviewer": "Nadia"},
+    ).json()
     assert (out["total"], out["status"], out["issues"]) == (right, "ready", [])
     assert out["evidence"]["total"]["source"] == "person"
     c = out["corrections"][0]
-    assert (c["field"], c["old_value"], c["new_value"], c["reviewer"], c["note"]) == ("total", f"{inv.total.normalize():f}", right.rstrip("0").rstrip("."), "Nadia", "typo")
+    assert (c["field"], c["old_value"], c["new_value"], c["reviewer"], c["note"]) == (
+        "total",
+        f"{inv.total.normalize():f}",
+        right.rstrip("0").rstrip("."),
+        "Nadia",
+        "typo",
+    )
 
 
 def test_two_reviewers_cannot_overwrite_each_other(client, done, invoice):
@@ -235,7 +247,9 @@ def shelf(client, done):
     """Four invoices for clearly different things."""
     rng = random.Random(8)
     files, made = [], []
-    for k, item in enumerate(("Chicken breast, chilled, kg", "Legal review of lease", "24 inch monitor, IPS", "Cleaning contract, monthly")):
+    for k, item in enumerate(
+        ("Chicken breast, chilled, kg", "Legal review of lease", "24 inch monitor, IPS", "Cleaning contract, monthly")
+    ):
         inv = synth.make(rng, synth.TRAIN[k % 3], lines=1)
         inv.items[0]["description"] = item
         made.append(inv)
@@ -250,7 +264,9 @@ def test_keyword_search_finds_part_of_a_number(client, shelf):
     assert hits[0]["record"]["invoice_number"] == n and "number" in hits[0]["matched"]
 
 
-@pytest.mark.parametrize("q, k", [("poultry", 0), ("solicitor's advice on a rental agreement", 1), ("computer screen", 2), ("janitorial work", 3)])
+@pytest.mark.parametrize(
+    "q, k", [("poultry", 0), ("solicitor's advice on a rental agreement", 1), ("computer screen", 2), ("janitorial work", 3)]
+)
 def test_semantic_search_finds_what_the_words_do_not_say(client, shelf, q, k):
     assert client.get("/api/search", params={"q": q, "mode": "semantic"}).json()["hits"][0]["filename"] == f"{k}.pdf"
     assert client.get("/api/search", params={"q": q, "mode": "keyword"}).json()["hits"] == []

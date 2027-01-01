@@ -16,9 +16,7 @@ MIGRATIONS = Path(__file__).parent / "migrations"
 
 @lru_cache
 def pool() -> ConnectionPool:
-    return ConnectionPool(
-        settings().database_url, min_size=1, max_size=12, kwargs={"row_factory": dict_row}, open=True, timeout=10
-    )
+    return ConnectionPool(settings().database_url, min_size=1, max_size=12, kwargs={"row_factory": dict_row}, open=True, timeout=10)
 
 
 def connect():

@@ -99,7 +99,8 @@ class Ranker:
                 total -= 3  # a figure printed once cannot be two fields
             if all(combo):
                 sub, tax, tot = (o[1].value for o in combo)
-                if tax and sub + tax == tot:
+                plausible = all(o[2] >= 0.5 * options[f][0][2] for f, o in zip(AMOUNT_FIELDS, combo))
+                if tax and plausible and sub + tax == tot:
                     total += CONSISTENCY_BONUS
             if total > best_score:
                 best, best_score = combo, total
@@ -117,10 +118,16 @@ class Ranker:
         chosen = out["total"]
         for c, score in ranked:
             shift = abs(c.value - chosen.candidate.value)
-            if shift in {abs(x) for x in shifts} and (c.value * 20) % 1 == 0 and (c.page, c.line) > (chosen.candidate.page, chosen.candidate.line):
+            if (
+                shift in {abs(x) for x in shifts}
+                and (c.value * 20) % 1 == 0
+                and (c.page, c.line) > (chosen.candidate.page, chosen.candidate.line)
+            ):
                 # the two figures back each other up, so neither counts as a rival of the other
                 rest = [s for x, s in ranked if x.value not in (c.value, chosen.candidate.value)]
-                out["total"] = Choice(c, score, self.confidence("total", max(score, chosen.score), rest[0] if rest else 0.001), chosen.candidate)
+                out["total"] = Choice(
+                    c, score, self.confidence("total", max(score, chosen.score), rest[0] if rest else 0.001), chosen.candidate
+                )
                 return
 
     def _choice(self, field: str, ranked, at: int) -> Choice:

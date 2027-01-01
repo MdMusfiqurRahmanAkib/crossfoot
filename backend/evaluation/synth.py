@@ -168,7 +168,9 @@ WORDS = (
     "Orchid|Lakeview|Redbrick|Anchor|Highland|Maple|Falcon|Granite|Jamuna|Coral|Westbrook|Eastern|Union|Padma|Sterling|"
     "Kingsway|Harvest|Beacon|Ironwood|Castle|Monsoon|Bridgewater|Atlas|Tideway|Foxglove|Larkspur|Quarry|Halcyon"
 ).split("|")
-TRADES = "Office|Foods|Builders|Systems|Logistics|Print|Electric|Textiles|Packaging|Engineering|Design|Steel|Paper|Marine|Catering|Hardware".split("|")
+TRADES = "Office|Foods|Builders|Systems|Logistics|Print|Electric|Textiles|Packaging|Engineering|Design|Steel|Paper|Marine|Catering|Hardware".split(
+    "|"
+)
 
 
 def company(rng: random.Random, region: str) -> str:
@@ -257,7 +259,9 @@ def make(rng: random.Random, t: Template, fault: str | None = None, lines: int |
             f"SI{rng.randrange(10000, 99999)}", f"{rng.choice(['CF', 'TX', 'NB', 'HQ'])}-{issued:%y%m}-{rng.randrange(1, 999):03d}",
         ]
     )  # fmt: skip
-    inv = Invoice(t.name, number, issued, company(rng, region), company(rng, region), subtotal, tax, total, gold_currency, items, shown, fault)
+    inv = Invoice(
+        t.name, number, issued, company(rng, region), company(rng, region), subtotal, tax, total, gold_currency, items, shown, fault
+    )
     while inv.customer_name == inv.supplier_name:
         inv.customer_name = company(rng, region)
 
@@ -285,6 +289,7 @@ def make(rng: random.Random, t: Template, fault: str | None = None, lines: int |
 
 
 # ------------------------------------------------------------------ drawing
+
 
 def _font(name: str) -> tuple[str, str]:
     """Regular and bold. Base 14 fonts cover Latin-1, which is all these templates print."""

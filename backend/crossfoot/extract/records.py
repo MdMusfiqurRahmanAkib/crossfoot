@@ -159,7 +159,11 @@ def _extras(ctx: Context) -> dict[str, Decimal]:
     out: dict[str, Decimal] = {}
     names = labels.NAMES
     for c in ctx.amounts:
-        left = dict(zip(names, c.features[: len(names)]))
+        n = len(names)
+        left, above = dict(zip(names, c.features[:n])), dict(zip(names, c.features[n : 2 * n]))
+        up, left_cell = c.features[2 * n], c.features[2 * n + 2]
+        if up == 1 and left_cell != 1:
+            left = above  # label printed over the figure, with nothing or another figure beside it
         if left["quantity"] > 0.5 or c.features[-10]:  # a plain integer such as "5 items"
             continue
         for k in ("discount", "shipping", "rounding"):

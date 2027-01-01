@@ -3,7 +3,13 @@ from crossfoot.layout import Page, Word
 
 
 def test_words_are_ordered_by_position_not_by_arrival():
-    page = Page(1, 200, 100, [Word("Total", 10, 30, 40, 40), Word("World", 50, 11, 80, 21), Word("Hello", 10, 10, 40, 20), Word("9.00", 120, 31, 150, 41)], "text")
+    page = Page(
+        1,
+        200,
+        100,
+        [Word("Total", 10, 30, 40, 40), Word("World", 50, 11, 80, 21), Word("Hello", 10, 10, 40, 20), Word("9.00", 120, 31, 150, 41)],
+        "text",
+    )
     assert page.text == "Hello World\nTotal   9.00"
 
 

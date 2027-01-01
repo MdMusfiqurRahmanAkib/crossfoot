@@ -88,6 +88,11 @@ def test_day_month_order_comes_from_evidence(texts, currency, expected):
     assert day_first_evidence(texts, currency) == expected
 
 
+def test_us_paper_overrules_the_currency_but_settles_nothing():
+    assert day_first_evidence(["03/04/2024"], "GBP", us_paper=True) == (False, "none")
+    assert day_first_evidence(["25/04/2024"], "GBP", us_paper=True) == (True, "seen")
+
+
 def test_bare_dollar_is_not_a_currency():
     code, seen, conf = find_currency(["Total $ 120.00"])
     assert (code, seen, conf) == (None, "$", 0.0)

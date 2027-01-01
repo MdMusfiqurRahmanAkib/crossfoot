@@ -73,6 +73,9 @@ def compare(a: dict, b: dict, tolerance: Decimal) -> list[dict]:
             if number_key(x) != number_key(y):
                 out.append({"field": f, "left": x, "right": y})
         elif x != y:
+            # 03/04/2024 read as 3 April here and booked as 4 March there is one date, read twice
+            if f == "invoice_date" and (a.get("other_date") == y.isoformat() or b.get("other_date") == x.isoformat()):
+                continue
             out.append({"field": f, "left": str(x), "right": str(y)})
     return out
 
@@ -93,9 +96,7 @@ def _by_key(records: list[dict]) -> dict[str, list[dict]]:
 
 def _pair_same_number(ls: list[dict], rs: list[dict]):
     """Short numbers such as 1001 repeat across suppliers, so pair the closest ones first."""
-    scored = sorted(
-        ((_closeness(a, b), i, j) for i, a in enumerate(ls) for j, b in enumerate(rs)), key=lambda t: (-t[0], t[1], t[2])
-    )
+    scored = sorted(((_closeness(a, b), i, j) for i, a in enumerate(ls) for j, b in enumerate(rs)), key=lambda t: (-t[0], t[1], t[2]))
     used_l, used_r, out = set(), set(), []
     for _, i, j in scored:
         if i not in used_l and j not in used_r:
@@ -178,7 +179,12 @@ def summarise(rows: list[Row]) -> dict:
     return {
         "counts": dict(counts),
         "totals": [
-            {"currency": c, "left": plain(left_total[c]), "right": plain(right_total[c]), "difference": plain(right_total[c] - left_total[c])}
+            {
+                "currency": c,
+                "left": plain(left_total[c]),
+                "right": plain(right_total[c]),
+                "difference": plain(right_total[c] - left_total[c]),
+            }
             for c in sorted({*left_total, *right_total})
         ],
     }

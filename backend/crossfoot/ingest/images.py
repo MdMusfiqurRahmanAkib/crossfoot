@@ -19,9 +19,7 @@ def _open(path: Path) -> Image.Image:
     except (UnidentifiedImageError, OSError, SyntaxError) as e:
         raise DocumentError("corrupt_file", "The image cannot be opened. It is damaged or incomplete.") from e
     if im.width * im.height > settings().max_image_megapixels * 1_000_000:
-        raise DocumentError(
-            "too_large", f"The image is {im.width} x {im.height}, over the {settings().max_image_megapixels} MP limit."
-        )
+        raise DocumentError("too_large", f"The image is {im.width} x {im.height}, over the {settings().max_image_megapixels} MP limit.")
     return im
 
 
@@ -64,6 +62,8 @@ def load_frame(path: Path, index: int) -> tuple[np.ndarray, list[str]]:
 def read_frame(path: Path, index: int) -> Page:
     img, notes = load_frame(path, index)
     res = read_image(img)
+    if notes and not res.words:
+        raise DocumentError("corrupt_file", "The image is cut short and nothing on the remaining part can be read.")
     h, w = img.shape[:2]
     if 45 < res.angle < 135 or 225 < res.angle < 315:
         w, h = h, w

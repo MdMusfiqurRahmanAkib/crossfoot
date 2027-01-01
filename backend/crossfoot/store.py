@@ -71,7 +71,9 @@ def load_pages(conn, document_id) -> list[Page]:
     )
     out = []
     for r in rows:
-        p = Page.load(r["number"], r["width"], r["height"], r["layout"].get("words", []), r["source"], r["confidence"], r["angle"], r["label"])
+        p = Page.load(
+            r["number"], r["width"], r["height"], r["layout"].get("words", []), r["source"], r["confidence"], r["angle"], r["label"]
+        )
         p.notes = list(r["notes"])
         out.append(p)
     return out
@@ -111,9 +113,7 @@ def replace_records(conn, document_id, records: list[Record], today: date | None
     return ids
 
 
-_INSERT_ISSUE = (
-    "INSERT INTO issues (record_id, rule, severity, field, message, expected, found, line, related_record) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)"
-)
+_INSERT_ISSUE = "INSERT INTO issues (record_id, rule, severity, field, message, expected, found, line, related_record) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)"
 
 
 def _issue_row(rid, i: rules.Issue):
@@ -209,7 +209,8 @@ def correct_record(conn, record_id, version: int, changes: dict, items: list[dic
         row["evidence"][f] = {**before, "confidence": 1.0, "source": "person", "note": None, "guess": None}
     if items is not None:
         old_items = conn.execute(
-            "SELECT description, quantity, unit_price, amount, page, box FROM line_items WHERE record_id = %s ORDER BY position", (record_id,)
+            "SELECT description, quantity, unit_price, amount, page, box FROM line_items WHERE record_id = %s ORDER BY position",
+            (record_id,),
         ).fetchall()
         conn.execute("DELETE FROM line_items WHERE record_id = %s", (record_id,))
         with conn.cursor() as cur:
@@ -270,7 +271,19 @@ def _text(v) -> str | None:
 def export_csv(rows) -> str:
     """Spreadsheet export. Text that starts like a formula is quoted, because these strings come
     from strangers' documents and end up in someone's Excel."""
-    cols = ["invoice_number", "invoice_date", "supplier_name", "customer_name", "subtotal", "tax", "total", "currency", "status", "filename", "page_from"]
+    cols = [
+        "invoice_number",
+        "invoice_date",
+        "supplier_name",
+        "customer_name",
+        "subtotal",
+        "tax",
+        "total",
+        "currency",
+        "status",
+        "filename",
+        "page_from",
+    ]
     buf = io.StringIO()
     w = csv.writer(buf)
     w.writerow(cols)

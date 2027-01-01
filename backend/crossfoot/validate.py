@@ -55,7 +55,14 @@ def needs_review(issues: list[Issue]) -> bool:
 def _required(rec: Record) -> dict[str, str]:
     if rec.kind == "register_row":
         # a list can only be blamed for the columns it has
-        need = {"invoice_number": ERROR, "total": ERROR, "invoice_date": ERROR, "supplier_name": WARNING, "tax": WARNING, "subtotal": WARNING}
+        need = {
+            "invoice_number": ERROR,
+            "total": ERROR,
+            "invoice_date": ERROR,
+            "supplier_name": WARNING,
+            "tax": WARNING,
+            "subtotal": WARNING,
+        }
         return {f: s for f, s in need.items() if f in (rec.columns or ()) or f == "invoice_number"}
     need = {"supplier_name": ERROR, "invoice_date": ERROR, "total": ERROR, "currency": WARNING, "subtotal": INFO, "tax": INFO}
     if rec.kind == "receipt":
@@ -98,7 +105,9 @@ def _dates(rec: Record, today: date) -> list[Issue]:
     if d > today + timedelta(days=1):
         return [Issue("future_date", ERROR, f"The invoice date {d.isoformat()} is in the future.", "invoice_date", found=d.isoformat())]
     if d < today - timedelta(days=3653):
-        return [Issue("old_date", INFO, f"The invoice date {d.isoformat()} is more than ten years ago.", "invoice_date", found=d.isoformat())]
+        return [
+            Issue("old_date", INFO, f"The invoice date {d.isoformat()} is more than ten years ago.", "invoice_date", found=d.isoformat())
+        ]
     return []
 
 
@@ -106,7 +115,9 @@ def _numbers(rec: Record) -> list[Issue]:
     out = []
     sub, tax, total = (rec.value(f) for f in ("subtotal", "tax", "total"))
     if total is not None and total < 0 and rec.kind not in ("credit_note", "register_row"):
-        out.append(Issue("negative_amount", WARNING, "The total is negative but this is not marked as a credit note.", "total", found=str(total)))
+        out.append(
+            Issue("negative_amount", WARNING, "The total is negative but this is not marked as a credit note.", "total", found=str(total))
+        )
     if total == 0:
         out.append(Issue("zero_total", WARNING, "The total is zero.", "total", found=str(total)))
     if sub and tax and sub > 0 and not 0 <= tax / sub <= Decimal("0.40"):

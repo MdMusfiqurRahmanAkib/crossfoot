@@ -32,11 +32,7 @@ ABBREVIATIONS = {
     "EURO": "EUR", "EUROS": "EUR",
 }  # fmt: skip
 
-_CUR = (
-    r"(?:US\$|S\$|A\$|C\$|CA\$|AU\$|HK\$|NZ\$|R\$|[$€£¥৳₹₨₺₩₫฿₱]|\b(?:"
-    + "|".join(sorted(CODES))
-    + r"|RM|Tk|TK|Rs|RS)(?![A-Za-z])\.?)"
-)
+_CUR = r"(?:US\$|S\$|A\$|C\$|CA\$|AU\$|HK\$|NZ\$|R\$|[$€£¥৳₹₨₺₩₫฿₱]|\b(?:" + "|".join(sorted(CODES)) + r"|RM|Tk|TK|Rs|RS)(?![A-Za-z])\.?)"
 _NUM = (
     r"(?:\d{1,3}(?:[.,]\d{2})*[.,]\d{3}[.,]\d{2}(?!\d)"  # 66.911.80, a comma that OCR took for a point
     r"|\d{1,3}(?:,\d{2,3})+(?:\.\d{1,4})?"  # 1,234.50 and 1,23,456.00
@@ -182,8 +178,10 @@ def find_dates(text: str, day_first: bool = True) -> list[DateReading]:
     return sorted(out, key=lambda r: r.start)
 
 
-def day_first_evidence(texts, currency: str | None) -> tuple[bool, str]:
-    """Is 03/04 the third of April? Returns the answer and how we know: seen | currency | none."""
+def day_first_evidence(texts, currency: str | None, us_paper: bool = False) -> tuple[bool, str]:
+    """Is 03/04 the third of April? Returns the answer and how we know: seen | currency | none.
+
+    "seen" means another date in the document settles it, "none" that a person should look."""
     dmy = mdy = 0
     for t in texts:
         for m in DATE_PATTERNS[1].finditer(t):
@@ -192,6 +190,8 @@ def day_first_evidence(texts, currency: str | None) -> tuple[bool, str]:
             mdy += b > 12 >= a
     if dmy != mdy:
         return dmy > mdy, "seen"
+    if us_paper:  # US Letter: month first is likely, whatever the currency, but not certain
+        return False, "none"
     if currency and currency not in ("USD", "CAD", "PHP"):
         return True, "currency"
     if currency == "USD":
@@ -206,7 +206,9 @@ def find_currency(texts) -> tuple[str | None, str | None, float]:
     """(code, text it was read from, confidence). A bare $ gives (None, "$", 0)."""
     votes, seen, bare = Counter(), {}, None
     code_re = re.compile(r"(?<![A-Za-z])(" + "|".join(sorted(CODES)) + r")(?![A-Za-z])")
-    abbr_re = re.compile(r"(?<![A-Za-z])(US\$|S\$|A\$|C\$|CA\$|AU\$|HK\$|NZ\$|R\$|RM|Ringgit|Taka|(?:TK|Tk|RS|Rs)(?=\.?\s?\d)|(?i:euros?))(?![A-Za-z])")
+    abbr_re = re.compile(
+        r"(?<![A-Za-z])(US\$|S\$|A\$|C\$|CA\$|AU\$|HK\$|NZ\$|R\$|RM|Ringgit|Taka|(?:TK|Tk|RS|Rs)(?=\.?\s?\d)|(?i:euros?))(?![A-Za-z])"
+    )
     for t in texts:
         for m in code_re.finditer(t):
             near_number = bool(re.match(r"\s?[\d(-]", t[m.end() :])) or bool(re.search(r"\d\s?$", t[: m.start()]))

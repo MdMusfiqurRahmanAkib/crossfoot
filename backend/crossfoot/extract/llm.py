@@ -115,7 +115,9 @@ def ask(pages: list[Page], client: httpx.Client | None = None) -> dict:
                     "max_tokens": 4096,
                     "system": PROMPT,
                     "messages": [{"role": "user", "content": user}],
-                    "tools": [{"name": "record_invoice", "description": "Store the fields read from the document.", "input_schema": SCHEMA}],
+                    "tools": [
+                        {"name": "record_invoice", "description": "Store the fields read from the document.", "input_schema": SCHEMA}
+                    ],
                     "tool_choice": {"type": "tool", "name": "record_invoice"},
                 },
             )

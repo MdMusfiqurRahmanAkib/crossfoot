@@ -1,6 +1,6 @@
 """The processing stages. Each is one job, safe to run twice, and commits its own progress.
 
-    inspect  ->  read (one job per page range)  ->  extract  ->  index
+inspect  ->  read (one job per page range)  ->  extract  ->  index
 """
 
 from __future__ import annotations
@@ -100,12 +100,16 @@ def _read(doc: dict, job: Job) -> None:
             if isinstance(page, Exception):
                 failed += 1
                 log.warning("document %s page %s failed: %r", doc["id"], number, page)
-                store.save_failed_page(conn, doc["id"], number, page.message if isinstance(page, DocumentError) else f"{type(page).__name__}: {page}")
+                store.save_failed_page(
+                    conn, doc["id"], number, page.message if isinstance(page, DocumentError) else f"{type(page).__name__}: {page}"
+                )
             else:
                 store.save_page(conn, doc["id"], page, {"words": page.dump()}, ms)
     with connect() as conn:
         detail = f"pages {first} to {last}" if last > first else f"page {first}"
-        store.event(conn, doc["id"], doc["run"], "read", "failed" if failed else "ok", detail + (f", {failed} unreadable" if failed else ""), _ms(t))
+        store.event(
+            conn, doc["id"], doc["run"], "read", "failed" if failed else "ok", detail + (f", {failed} unreadable" if failed else ""), _ms(t)
+        )
     _extract_if_complete(doc)
 
 
@@ -139,7 +143,14 @@ def _read_sheet(doc: dict, t: float) -> None:
             store.save_page(conn, doc["id"], p.page, {"rows": p.grid, "first_row": p.first_row, "words": words}, _ms(t))
         conn.execute("UPDATE documents SET page_count = %s WHERE id = %s", (len(pages), doc["id"]))
         names = list(dict.fromkeys((p.page.label or "").split(", rows")[0] for p in pages))
-        store.event(conn, doc["id"], doc["run"], "read", detail=f"{len(names)} sheet{'s' if len(names) != 1 else ''}: {', '.join(names)[:200]}", ms=_ms(t))
+        store.event(
+            conn,
+            doc["id"],
+            doc["run"],
+            "read",
+            detail=f"{len(names)} sheet{'s' if len(names) != 1 else ''}: {', '.join(names)[:200]}",
+            ms=_ms(t),
+        )
         queue.enqueue(conn, "extract", doc["id"], {"run": doc["run"]})
 
 
@@ -156,7 +167,9 @@ def _extract(doc: dict, job: Job) -> None:
         store.set_status(conn, doc["id"], "extracting")
         pages = store.load_pages(conn, doc["id"])
     if not pages:
-        raise DocumentError("unreadable", "None of the pages could be read.")
+        with connect() as conn:
+            why = conn.execute("SELECT error FROM pages WHERE document_id = %s ORDER BY number LIMIT 1", (doc["id"],)).fetchone()
+        raise DocumentError("unreadable", (why and why["error"]) or "None of the pages could be read.")
 
     if KINDS[doc["media"]] == "sheet":
         records = _sheet_records(doc)
@@ -215,7 +228,7 @@ def _index(doc: dict, job: Job) -> None:
 
 
 def _reconcile(rid: str) -> None:
-    cols = "id, invoice_number, invoice_date, supplier_name, customer_name, subtotal, tax, total, trim(currency) AS currency"
+    cols = "id, invoice_number, invoice_date, supplier_name, customer_name, subtotal, tax, total, trim(currency) AS currency, evidence->'invoice_date'->>'guess' AS other_date"
     with connect() as conn:
         job = conn.execute("SELECT * FROM reconciliations WHERE id = %s", (rid,)).fetchone()
         if job is None:

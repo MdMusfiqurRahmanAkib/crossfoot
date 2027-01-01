@@ -47,7 +47,12 @@ def test_total_mismatch_says_what_was_expected():
 
 @pytest.mark.parametrize(
     "extras, total",
-    [({"discount": D("-5")}, "115.00"), ({"discount": D("5")}, "115.00"), ({"shipping": D("8")}, "128.00"), ({"rounding": D("-0.02")}, "119.98")],
+    [
+        ({"discount": D("-5")}, "115.00"),
+        ({"discount": D("5")}, "115.00"),
+        ({"shipping": D("8")}, "128.00"),
+        ({"rounding": D("-0.02")}, "119.98"),
+    ],
 )
 def test_printed_adjustments_are_taken_into_account(extras, total):
     assert "total_mismatch" not in rules(record(total=D(total), extras=extras))

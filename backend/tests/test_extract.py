@@ -70,7 +70,9 @@ def test_published_values_are_always_printed_on_the_page(pages):
             assert rec.value("invoice_date") is None or rec.value("invoice_date") in dates
 
 
-@pytest.mark.parametrize("fault, field", [("missing_number", "invoice_number"), ("missing_date", "invoice_date"), ("missing_customer", "customer_name")])
+@pytest.mark.parametrize(
+    "fault, field", [("missing_number", "invoice_number"), ("missing_date", "invoice_date"), ("missing_customer", "customer_name")]
+)
 def test_a_missing_field_stays_empty(pages, invoice, fault, field):
     for seed in range(5):
         (rec,) = extract_pages(pages(invoice("plain", fault, seed=seed)[1]))
@@ -131,7 +133,10 @@ def test_lines_continue_over_pages(pages, invoice):
 
 
 def test_a_statement_gives_one_record_per_row(pages):
-    rows = [{"invoice_number": f"KP-{n}", "invoice_date": f"2026-02-{n - 99:02d}", "subtotal": "10.00", "tax": "2.00", "total": "12.00"} for n in range(100, 112)]
+    rows = [
+        {"invoice_number": f"KP-{n}", "invoice_date": f"2026-02-{n - 99:02d}", "subtotal": "10.00", "tax": "2.00", "total": "12.00"}
+        for n in range(100, 112)
+    ]
     recs = extract_pages(pages(samples.statement_pdf(rows, "Kingsway Print Limited")))
     assert [r.value("invoice_number") for r in recs] == [r["invoice_number"] for r in rows]
     assert {r.kind for r in recs} == {"register_row"}
@@ -147,7 +152,13 @@ def test_a_letter_gives_no_record():
 
 
 def test_heading_roles():
-    assert heading_roles(["Description", "Qty", "Unit Price", "Amount (EUR)", "Banana"]) == ["description", "quantity", "unit_price", "amount", None]
+    assert heading_roles(["Description", "Qty", "Unit Price", "Amount (EUR)", "Banana"]) == [
+        "description",
+        "quantity",
+        "unit_price",
+        "amount",
+        None,
+    ]
 
 
 def test_register_headings():

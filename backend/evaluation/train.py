@@ -26,9 +26,10 @@ from sklearn.linear_model import LogisticRegression
 from crossfoot.extract import labels
 from crossfoot.extract.candidates import FIELD_TYPE, Context
 from crossfoot.extract.ranker import MODEL_PATH, Ranker, _by_value, _logit
+from crossfoot.ingest import sheets
 from crossfoot.ingest.pdf import count_pages, read_pages
 
-from . import synth
+from . import samples, synth
 from .data import FIELDS, load_cached_page, roughen, sroie_gold, sroie_split
 from .matching import same, squash
 
@@ -46,9 +47,14 @@ def synthetic(n: int, seed: int):
             t = synth.TRAIN[k] if rng.random() < 0.4 else synth.remix(rng, synth.TRAIN[k])
             fault = rng.choice(synth.FAULTS) if rng.random() < 0.15 else None
             inv = synth.make(rng, t, fault)
-            f = Path(tmp) / f"{i}.pdf"
-            f.write_bytes(synth.draw(inv, t, rng))
-            pages = [p for _, p in read_pages(f, 1, count_pages(f))]
+            if i % 12 == 0:  # some suppliers send a filled-in workbook
+                f = Path(tmp) / f"{i}.xlsx"
+                samples.invoice_xlsx(f, inv)
+                pages = [p.page for p in sheets.to_pages(sheets.read_workbook(f, "xlsx"))]
+            else:
+                f = Path(tmp) / f"{i}.pdf"
+                f.write_bytes(synth.draw(inv, t, rng))
+                pages = [p for _, p in read_pages(f, 1, count_pages(f))]
             if rng.random() < 0.5:
                 pages = roughen(pages, rng)
             yield pages, {k_: inv.gold()[k_] for k_ in FIELDS}, k % FOLDS

@@ -52,9 +52,7 @@ def reviewer(x_reviewer: Annotated[str, Header()] = "") -> str:
 
 
 app = FastAPI(title="Crossfoot", version=__version__, lifespan=lifespan, docs_url="/api/docs", openapi_url="/api/openapi.json")
-app.add_middleware(
-    CORSMiddleware, allow_origins=settings().cors_origins.split(","), allow_methods=["*"], allow_headers=["*"]
-)
+app.add_middleware(CORSMiddleware, allow_origins=settings().cors_origins.split(","), allow_methods=["*"], allow_headers=["*"])
 api = APIRouter(prefix="/api", dependencies=[Depends(require_key)])
 
 
@@ -231,11 +229,15 @@ def reprocess(document_id: uuid.UUID, body: s.ReprocessIn | None = None):
             (document_id,),
         ).fetchone()["n"]
         if touched and not body.discard_corrections:
-            raise HTTPException(409, f"{touched} record(s) were corrected or approved by a person. Set discard_corrections to replace them.")
+            raise HTTPException(
+                409, f"{touched} record(s) were corrected or approved by a person. Set discard_corrections to replace them."
+            )
         conn.execute("UPDATE documents SET run = run + 1, finished_at = NULL WHERE id = %s", (document_id,))
         run = doc["run"] + 1
         if body.scope == "failed_pages":
-            bad = [r["number"] for r in conn.execute("SELECT number FROM pages WHERE document_id = %s AND status = 'failed'", (document_id,))]
+            bad = [
+                r["number"] for r in conn.execute("SELECT number FROM pages WHERE document_id = %s AND status = 'failed'", (document_id,))
+            ]
             if not bad:
                 raise HTTPException(409, "No page of this document failed.")
             conn.execute("DELETE FROM pages WHERE document_id = %s AND status = 'failed'", (document_id,))
@@ -337,9 +339,12 @@ def list_records(
 ):
     """Extracted records, filtered by any combination of fields."""
     with connect() as conn:
-        total = conn.execute(f"SELECT count(*) AS n FROM records r JOIN documents d ON d.id = r.document_id WHERE {f.where}", f.args).fetchone()["n"]
+        total = conn.execute(
+            f"SELECT count(*) AS n FROM records r JOIN documents d ON d.id = r.document_id WHERE {f.where}", f.args
+        ).fetchone()["n"]
         rows = conn.execute(
-            f"{_RECORD} WHERE {f.where} ORDER BY {SORTS[sort]} LIMIT %(limit)s OFFSET %(offset)s", {**f.args, "limit": limit, "offset": offset}
+            f"{_RECORD} WHERE {f.where} ORDER BY {SORTS[sort]} LIMIT %(limit)s OFFSET %(offset)s",
+            {**f.args, "limit": limit, "offset": offset},
         ).fetchall()
     return {"total": total, "items": rows}
 
@@ -349,7 +354,9 @@ def export_records(f: Annotated[Filters, Depends()]):
     with connect() as conn:
         rows = conn.execute(f"{_RECORD} WHERE {f.where} ORDER BY {SORTS['newest']} LIMIT 100000", f.args).fetchall()
     return Response(
-        "\ufeff" + store.export_csv(rows), media_type="text/csv; charset=utf-8", headers={"Content-Disposition": 'attachment; filename="records.csv"'}
+        "\ufeff" + store.export_csv(rows),
+        media_type="text/csv; charset=utf-8",
+        headers={"Content-Disposition": 'attachment; filename="records.csv"'},
     )
 
 
@@ -435,7 +442,8 @@ def run_search(
             keep = {
                 r["id"]
                 for r in conn.execute(
-                    f"SELECT r.id FROM records r JOIN documents d ON d.id = r.document_id WHERE r.id = ANY(%(ids)s) AND {f.where}", {**f.args, "ids": ids}
+                    f"SELECT r.id FROM records r JOIN documents d ON d.id = r.document_id WHERE r.id = ANY(%(ids)s) AND {f.where}",
+                    {**f.args, "ids": ids},
                 )
             }
         hits = [h for h in hits if h["record"] and h["record"]["id"] in keep][:limit]
@@ -467,7 +475,9 @@ def retry_job(job_id: int):
             doc = conn.execute("SELECT * FROM documents WHERE id = %s FOR UPDATE", (job["document_id"],)).fetchone()
             if doc["run"] != job["payload"].get("run"):
                 raise HTTPException(409, "The document has been reprocessed since. This job is obsolete.")
-            store.set_status(conn, doc["id"], {"inspect": "queued", "read": "reading", "extract": "extracting", "index": "indexing"}[job["kind"]])
+            store.set_status(
+                conn, doc["id"], {"inspect": "queued", "read": "reading", "extract": "extracting", "index": "indexing"}[job["kind"]]
+            )
             store.event(conn, doc["id"], doc["run"], job["kind"], "retry", "started again by hand")
             if job["kind"] == "read":
                 conn.execute(
@@ -475,7 +485,9 @@ def retry_job(job_id: int):
                     (doc["id"], job["payload"]["first"], job["payload"]["last"]),
                 )
         conn.execute("UPDATE jobs SET status = 'queued', attempts = 0, run_after = now(), finished_at = NULL WHERE id = %s", (job_id,))
-        return conn.execute("SELECT j.*, d.filename FROM jobs j LEFT JOIN documents d ON d.id = j.document_id WHERE j.id = %s", (job_id,)).fetchone()
+        return conn.execute(
+            "SELECT j.*, d.filename FROM jobs j LEFT JOIN documents d ON d.id = j.document_id WHERE j.id = %s", (job_id,)
+        ).fetchone()
 
 
 # ------------------------------------------------------------------ cross-check
@@ -534,7 +546,9 @@ def get_reconciliation(
             cond += sql.SQL(" AND status = {}").format(sql.Literal(status))
         n = conn.execute(sql.SQL("SELECT count(*) AS n FROM reconciliation_rows WHERE ") + cond).fetchone()["n"]
         rows = conn.execute(
-            sql.SQL(f"SELECT x.*, {side.format('left_record')} AS left, {side.format('right_record')} AS right FROM reconciliation_rows x WHERE ")
+            sql.SQL(
+                f"SELECT x.*, {side.format('left_record')} AS left, {side.format('right_record')} AS right FROM reconciliation_rows x WHERE "
+            )
             + cond
             + sql.SQL(" ORDER BY position LIMIT {} OFFSET {}").format(sql.Literal(limit), sql.Literal(offset))
         ).fetchall()

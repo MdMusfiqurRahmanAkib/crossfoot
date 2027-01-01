@@ -30,6 +30,12 @@ def test_silence_on_one_side_is_not_a_difference():
     assert r.status == "match"
 
 
+def test_the_other_reading_of_an_ambiguous_date_counts_as_agreement():
+    pdf = row("A1", day=date(2024, 4, 3), other_date="2024-03-04")
+    assert reconcile([pdf], [row("A1", day=date(2024, 3, 4))])[0].status == "match"
+    assert reconcile([pdf], [row("A1", day=date(2024, 3, 5))])[0].status == "mismatch"
+
+
 def test_near_miss_is_proposed_not_assumed():
     (r,) = reconcile([row("INV-2O44")], [row("INV-2044")])
     assert r.status == "possible" and "look alike" in r.note

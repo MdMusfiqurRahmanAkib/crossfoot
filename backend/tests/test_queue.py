@@ -65,7 +65,9 @@ def test_failures_are_retried_then_buried(db, drain, monkeypatch):
 
     monkeypatch.setattr(pipeline, "run", broken)
     with db() as c:
-        doc = c.execute("INSERT INTO documents (batch_id, filename, sha256, size_bytes, storage_path) VALUES (gen_random_uuid(), 'a', 'x', 1, 'x') RETURNING id").fetchone()["id"]
+        doc = c.execute(
+            "INSERT INTO documents (batch_id, filename, sha256, size_bytes, storage_path) VALUES (gen_random_uuid(), 'a', 'x', 1, 'x') RETURNING id"
+        ).fetchone()["id"]
         pipeline.start(c, doc, 1)
     drain()
     assert calls == [1, 2, 3]

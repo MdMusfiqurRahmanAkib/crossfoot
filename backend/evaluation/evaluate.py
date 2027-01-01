@@ -112,7 +112,7 @@ class Score:
                 b[0] += 1
                 b[1] += right
                 b[2] += conf
-            self.rows.append([name, f, gold[f], got, kind, rec["evidence"][f]["confidence"] if rec else 0])
+            self.rows.append([name, f, gold[f], got, kind, rec["evidence"][f]["confidence"] if rec and rec.get("evidence") else None])
         return ok_all
 
     def table(self):
@@ -192,7 +192,13 @@ def one_per_file(api, docs, gold, title):
     out = {"fields": score.table(), "calibration": score.calibration(), "straight_through": straight_through(pairs),
            "files_not_giving_exactly_one_record": wrong_count}  # fmt: skip
     if want:
-        out["line_items"] = {"expected": want, "extracted": got, "matched": hit, "recall": round(hit / want, 4), "precision": round(hit / max(1, got), 4)}
+        out["line_items"] = {
+            "expected": want,
+            "extracted": got,
+            "matched": hit,
+            "recall": round(hit / want, 4),
+            "precision": round(hit / max(1, got), 4),
+        }
     return out, flags
 
 
@@ -330,11 +336,17 @@ def spreadsheets(api, seed: int):
         add(f"old-{k}.xls", rows)
     for k in range(9):
         rows = _listing(rng, 80)
-        sep, style, enc, dates = ((";", "de", "cp1252", "%d.%m.%Y"), (",", "plain", "utf-8", "%Y-%m-%d"), ("\t", "plain", "utf-16", "%d/%m/%Y"))[k % 3]
+        sep, style, enc, dates = (
+            (";", "de", "cp1252", "%d.%m.%Y"),
+            (",", "plain", "utf-8", "%Y-%m-%d"),
+            ("\t", "plain", "utf-16", "%d/%m/%Y"),
+        )[k % 3]
         lines = [["Invoice Number", "Date", "Supplier Name", "Subtotal", "Tax", "Total", "Currency"]]
         for x in rows:
             m = [synth.money(Decimal(x[f]), "de") if style == "de" else x[f] for f in ("subtotal", "tax", "total")]
-            lines.append([x["invoice_number"], date.fromisoformat(x["invoice_date"]).strftime(dates), x["supplier_name"], *m, x["currency"]])
+            lines.append(
+                [x["invoice_number"], date.fromisoformat(x["invoice_date"]).strftime(dates), x["supplier_name"], *m, x["currency"]]
+            )
         buf = io.StringIO()
         csv.writer(buf, delimiter=sep).writerows(lines)
         (tmp / f"export-{k}.csv").write_bytes(buf.getvalue().encode(enc))
@@ -359,7 +371,7 @@ def spreadsheets(api, seed: int):
         for g in rows:
             r = by.get(squash(g["invoice_number"])) or (got[0] if len(got) == len(rows) == 1 else None)
             found += r is not None
-            score.add(name, {**r, "evidence": None} if r else None, {f: g[f] for f in FIELDS if f in g}) if r else score.add(name, None, {f: g[f] for f in FIELDS if f in g})
+            score.add(name, r, {f: g[f] for f in FIELDS if f in g})  # list view, so without evidence
     for f in tmp.iterdir():
         f.unlink()
     tmp.rmdir()
@@ -385,16 +397,28 @@ def broken(api, seed: int):
         ("empty.pdf", b"", "empty_file"), ("empty.csv", b"", "empty_file"), ("empty.png", b"", "empty_file"),
         ("noise.pdf", b"\x01" + noise, "corrupt_file"), ("noise.xlsx", b"\x01" + noise, "corrupt_file"), ("noise.tiff", b"\x01" + noise, "corrupt_file"),
         ("header-only.pdf", b"%PDF-1.7\n" + noise, "corrupt_file"), ("cut.pdf", pdf[:300], "corrupt_file"),
-        ("text.jpg", b"hello " * 200, "corrupt_file"), ("cut.png", png[:60], "corrupt_file"), ("header-only.jpg", jpg[:20], "corrupt_file"),
+        ("text.jpg", b"hello " * 200, "corrupt_file"), ("cut.png", png[:60], "unreadable"), ("header-only.jpg", jpg[:20], "corrupt_file"),
         ("cut.xlsx", blank_book[:900], "corrupt_file"), ("not-a-workbook.xlsx", _zip(), "unsupported_type"),
         ("blank.xlsx", blank_book, "no_content"), ("blank.csv", b"\n\n\n", "no_content"), ("locked.pdf", samples.locked_pdf(), "encrypted"),
         ("noise.xls", b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1" + noise, "corrupt_file"),
     ]  # fmt: skip
-    survivable = [("pdf-named-jpg.jpg", pdf + b"\n%1"), ("junk-before-header.pdf", b"\r\n\r\n" + pdf + b"\n%2"), ("half-a-photo.jpg", jpg[: int(len(jpg) * 0.7)])]
+    survivable = [
+        ("pdf-named-jpg.jpg", pdf + b"\n%1"),
+        ("junk-before-header.pdf", b"\r\n\r\n" + pdf + b"\n%2"),
+        ("half-a-photo.jpg", jpg[: int(len(jpg) * 0.7)]),
+    ]
     docs, wall = run_batch(api, [(n, d) for n, d, _ in cases] + survivable)
-    rows = [{"file": n, "expected": e, "got": docs[n]["error_code"] or docs[n]["status"], "message": docs[n]["error_message"]} for n, _, e in cases]
+    rows = [
+        {"file": n, "expected": e, "got": docs[n]["error_code"] or docs[n]["status"], "message": docs[n]["error_message"]}
+        for n, _, e in cases
+    ]
     rows += [{"file": n, "expected": "done", "got": docs[n]["status"], "message": docs[n]["error_message"]} for n, _ in survivable]
-    return {"cases": rows, "handled_as_intended": sum(r["expected"] == r["got"] for r in rows), "total": len(rows), "wall_seconds": round(wall, 1)}
+    return {
+        "cases": rows,
+        "handled_as_intended": sum(r["expected"] == r["got"] for r in rows),
+        "total": len(rows),
+        "wall_seconds": round(wall, 1),
+    }
 
 
 def _zip() -> bytes:
@@ -423,7 +447,7 @@ def long_pdf(api, pages: int, seed: int, scanned: int = 0):
         r = spans.get((g["page_from"], g["page_to"]))
         exact += r is not None
         r = r or next((x for x in recs if x["page_from"] == g["page_from"]), None)
-        score.add(name, {**r, "evidence": None} if r else None, g) if r is None else score.add(name, api.full(r["id"]), g)
+        score.add(name, api.full(r["id"]) if r else None, g)
     score.save(f"bundle{'_scanned' if scanned else ''}")
     stage = {}
     for e in doc["history"]:
@@ -463,7 +487,9 @@ def cross_check(api, sets: int, seed: int):
         samples.register_xlsx(path, booked)
         docs, _ = run_batch(api, [(f"cross-{k}.pdf", data), (f"cross-{k}.xlsx", path.read_bytes())])
         path.unlink()
-        r = api.post("/reconciliations", {"left_documents": [docs[f"cross-{k}.pdf"]["id"]], "right_documents": [docs[f"cross-{k}.xlsx"]["id"]]})
+        r = api.post(
+            "/reconciliations", {"left_documents": [docs[f"cross-{k}.pdf"]["id"]], "right_documents": [docs[f"cross-{k}.xlsx"]["id"]]}
+        )
         while (res := api.get(f"/reconciliations/{r['id']}", limit=1000))["status"] == "queued":
             time.sleep(0.2)
         seen = {squash(x["left"]["invoice_number"]): x for x in res["rows"] if x["left"]}
@@ -548,14 +574,14 @@ def main():
 
     runs = {
         "supplier_invoices": lambda: real_invoices(api, a.invoices),
-        "generated_digital": lambda: generated(api, 240, False, 7001),
-        "spreadsheets": lambda: spreadsheets(api, 7002),
-        "broken_files": lambda: broken(api, 7003),
-        "cross_check": lambda: cross_check(api, 12, 7004),
-        "search": lambda: searching(api, 7005),
-        "long_pdf": lambda: long_pdf(api, 1000, 7006),
-        "generated_scans": lambda: generated(api, 120, True, 7007),
-        "long_scanned_pdf": lambda: long_pdf(api, 0, 7008, scanned=100),
+        "generated_digital": lambda: generated(api, 240, False, 8101),
+        "spreadsheets": lambda: spreadsheets(api, 8102),
+        "broken_files": lambda: broken(api, 8103),
+        "cross_check": lambda: cross_check(api, 12, 8104),
+        "search": lambda: searching(api, 8105),
+        "long_pdf": lambda: long_pdf(api, 1000, 8106),
+        "generated_scans": lambda: generated(api, 120, True, 8107),
+        "long_scanned_pdf": lambda: long_pdf(api, 0, 8108, scanned=100),
         "receipts": lambda: receipts(api, a.sroie),
     }
     for name, run in runs.items():
@@ -566,7 +592,12 @@ def main():
         results[name]["evaluation_seconds"] = round(time.time() - t, 1)
         print(f"== {name} ({time.time() - t:.0f} s)")
         print(json.dumps({k: v for k, v in results[name].items() if k not in ("calibration", "cases")}, indent=1)[:2500], flush=True)
-        results["machine"] = {"cpu_count": __import__("os").cpu_count(), "python": platform.python_version(), "system": platform.system(), "workers": a.workers}
+        results["machine"] = {
+            "cpu_count": __import__("os").cpu_count(),
+            "python": platform.python_version(),
+            "system": platform.system(),
+            "workers": a.workers,
+        }
         path.write_text(json.dumps(results, indent=1))
 
 

@@ -73,7 +73,9 @@ def work_once(name: str) -> bool:
             with connect() as conn:
                 queue.retry_later(conn, job.id, reason, wait)
                 if job.document_id:
-                    store.event(conn, job.document_id, job.payload.get("run", 1), job.kind, "retry", f"{reason[:300]} (trying again in {wait} s)")
+                    store.event(
+                        conn, job.document_id, job.payload.get("run", 1), job.kind, "retry", f"{reason[:300]} (trying again in {wait} s)"
+                    )
     else:
         with connect() as conn:
             queue.finish(conn, job.id)
@@ -93,7 +95,9 @@ def _give_up(job: queue.Job, reason: str, code: str = "internal_error") -> None:
         if job.kind == "read" and job.lost and job.payload["first"] == job.payload["last"]:
             store.save_failed_page(conn, doc["id"], job.payload["first"], reason)
         else:
-            store.set_status(conn, doc["id"], "failed", (code, reason[:500] if code != "internal_error" else "Processing failed after several attempts."))
+            store.set_status(
+                conn, doc["id"], "failed", (code, reason[:500] if code != "internal_error" else "Processing failed after several attempts.")
+            )
             return
     pipeline._extract_if_complete(doc)
 

@@ -44,9 +44,7 @@ def sniff(path: Path, filename: str) -> str:
     if ext == ".csv" and _looks_like_text(head):
         return "csv"
     if ext in ALLOWED_EXTENSIONS:
-        raise DocumentError(
-            "corrupt_file", f"The file is named {ext} but its contents are not valid {ext[1:].upper()} data."
-        )
+        raise DocumentError("corrupt_file", f"The file is named {ext} but its contents are not valid {ext[1:].upper()} data.")
     raise DocumentError("unsupported_type", f"{ext or 'This file type'} is not supported.")
 
 

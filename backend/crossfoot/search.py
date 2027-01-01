@@ -15,7 +15,9 @@ MAX_SUMMARIES = 3000  # beyond this a register is searched by its fields, not by
 
 def index_document(document_id) -> int:
     with connect() as conn:
-        pages = conn.execute("SELECT number, text FROM pages WHERE document_id = %s AND status = 'ok' ORDER BY number", (document_id,)).fetchall()
+        pages = conn.execute(
+            "SELECT number, text FROM pages WHERE document_id = %s AND status = 'ok' ORDER BY number", (document_id,)
+        ).fetchall()
         records = conn.execute(
             """SELECT r.*, (SELECT string_agg(description, '; ' ORDER BY position) FROM line_items i WHERE i.record_id = r.id) AS items
                  FROM records r WHERE document_id = %s ORDER BY position""",

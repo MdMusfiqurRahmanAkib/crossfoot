@@ -116,15 +116,10 @@ class Page:
 
     @cached_property
     def text(self) -> str:
-        return "\n".join(
-            "   ".join(c.text for c in line.cells) for line in self.lines
-        )
+        return "\n".join("   ".join(c.text for c in line.cells) for line in self.lines)
 
     def dump(self) -> list[list]:
-        return [
-            [w.text, round(w.x0, 1), round(w.y0, 1), round(w.x1, 1), round(w.y1, 1), round(w.conf, 3)]
-            for w in self.words
-        ]
+        return [[w.text, round(w.x0, 1), round(w.y0, 1), round(w.x1, 1), round(w.y1, 1), round(w.conf, 3)] for w in self.words]
 
     @classmethod
     def load(cls, number, width, height, words, source, confidence=1.0, angle=0.0, label=None):

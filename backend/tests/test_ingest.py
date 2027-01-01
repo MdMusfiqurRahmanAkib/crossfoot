@@ -148,6 +148,12 @@ def test_photo_cut_short_is_read_and_reported(file, invoice):
     assert any("cut short" in n for n in page.notes)
 
 
+def test_photo_with_nothing_left_is_an_error(file, invoice):
+    png = cv2.imencode(".png", synth.scan(invoice()[1], random.Random(1))[0])[1].tobytes()
+    with pytest.raises(DocumentError):
+        images.read_frame(file("cut.png", png[:60]), 0)
+
+
 def test_blank_scan_is_not_an_error(file):
     page = images.read_frame(file("blank.png", cv2.imencode(".png", np.full((900, 700, 3), 255, np.uint8))[1].tobytes()), 0)
     assert page.words == [] and "no text found on the page" in page.notes

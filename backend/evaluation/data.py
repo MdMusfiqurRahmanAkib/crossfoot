@@ -51,7 +51,21 @@ def load_cached_page(path: Path) -> Page:
     return Page.load(1, d["w"], d["h"], d["words"], "ocr", d["conf"], d["angle"])
 
 
-CONFUSE = {"0": "O", "O": "0", "1": "l", "l": "1", "5": "S", "S": "5", "8": "B", "B": "8", "I": "l", "e": "c", "rn": "m", ":": ".", ".": ","}
+CONFUSE = {
+    "0": "O",
+    "O": "0",
+    "1": "l",
+    "l": "1",
+    "5": "S",
+    "S": "5",
+    "8": "B",
+    "B": "8",
+    "I": "l",
+    "e": "c",
+    "rn": "m",
+    ":": ".",
+    ".": ",",
+}
 
 
 def roughen(pages: list[Page], rng: random.Random) -> list[Page]:
