@@ -1,0 +1,47 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: crossfoot
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-crossfoot}
+      POSTGRES_DB: crossfoot
+    volumes:
+      - db:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U crossfoot"]
+      interval: 3s
+      retries: 20
+
+  api: &backend
+    build: backend
+    environment:
+      XF_DATABASE_URL: postgresql://crossfoot:${DB_PASSWORD:-crossfoot}@db:5432/crossfoot
+      XF_API_KEY: ${XF_API_KEY:-}
+      XF_LLM_MODE: ${XF_LLM_MODE:-assist}
+      XF_LLM_PROVIDER: ${XF_LLM_PROVIDER:-anthropic}
+      XF_LLM_API_KEY: ${XF_LLM_API_KEY:-}
+      XF_LLM_BASE_URL: ${XF_LLM_BASE_URL:-}
+      XF_LLM_MODEL: ${XF_LLM_MODEL:-}
+    volumes:
+      - files:/data
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  worker:
+    <<: *backend
+    command: ["python", "-m", "crossfoot.worker", "--processes", "${WORKERS:-2}"]
+
+  web:
+    build: frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - api
+
+volumes:
+  db:
+  files:

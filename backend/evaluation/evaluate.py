@@ -256,9 +256,10 @@ def generated(api, n: int, scanned: bool, seed: int):
     out, flags = one_per_file(api, docs, gold, title)
 
     caught, planted = Counter(), Counter()
-    clean_flagged = clean = 0
-    for _, fault, rules, _ in flags:
+    clean_flagged = clean = held_back = 0
+    for _, fault, rules, rec in flags:
         if fault:
+            held_back += rec is None or rec["status"] == "needs_review"
             planted[fault] += 1
             caught[fault] += bool(rules & FAULT_RULE[fault])
         else:
@@ -267,6 +268,7 @@ def generated(api, n: int, scanned: bool, seed: int):
             clean_flagged += bool(rules & {"total_mismatch", "lines_mismatch", "line_arithmetic"})
     out["validation"] = {
         "planted": dict(planted), "caught": dict(caught), "recall": round(sum(caught.values()) / max(1, sum(planted.values())), 4),
+        "sent_to_review": held_back,
         "clean_documents": clean, "false_arithmetic_alarms": clean_flagged,
     }  # fmt: skip
     if scanned:
@@ -292,11 +294,12 @@ def _encode(pages, form) -> bytes:
 
 def _listing(rng, n):
     rows = []
-    for _ in range(n):
+    numbers = [f"{rng.choice(['INV-', 'A', '00', 'SI/24/'])}{k}" for k in rng.sample(range(10000, 999999), n)]
+    for number in numbers:
         net = Decimal(rng.randrange(500, 900000)) / 100
         tax = (net * rng.choice([0, 5, 10, 20]) / 100).quantize(Decimal("0.01"))
         day = date(2024, 1, 1) + timedelta(days=rng.randrange(800))
-        rows.append({"invoice_number": f"{rng.choice(['INV-', 'A', '00', 'SI/24/'])}{rng.randrange(10000, 999999)}", "invoice_date": day.isoformat(),
+        rows.append({"invoice_number": number, "invoice_date": day.isoformat(),
                      "supplier_name": synth.company(rng, "en"), "subtotal": str(net), "tax": str(tax), "total": str(net + tax), "currency": "GBP"})  # fmt: skip
     return rows
 
@@ -574,14 +577,14 @@ def main():
 
     runs = {
         "supplier_invoices": lambda: real_invoices(api, a.invoices),
-        "generated_digital": lambda: generated(api, 240, False, 8101),
-        "spreadsheets": lambda: spreadsheets(api, 8102),
-        "broken_files": lambda: broken(api, 8103),
-        "cross_check": lambda: cross_check(api, 12, 8104),
-        "search": lambda: searching(api, 8105),
-        "long_pdf": lambda: long_pdf(api, 1000, 8106),
-        "generated_scans": lambda: generated(api, 120, True, 8107),
-        "long_scanned_pdf": lambda: long_pdf(api, 0, 8108, scanned=100),
+        "generated_digital": lambda: generated(api, 240, False, 9201),
+        "spreadsheets": lambda: spreadsheets(api, 9202),
+        "broken_files": lambda: broken(api, 9203),
+        "cross_check": lambda: cross_check(api, 12, 9204),
+        "search": lambda: searching(api, 9205),
+        "long_pdf": lambda: long_pdf(api, 1000, 9206),
+        "generated_scans": lambda: generated(api, 120, True, 9207),
+        "long_scanned_pdf": lambda: long_pdf(api, 0, 9208, scanned=100),
         "receipts": lambda: receipts(api, a.sroie),
     }
     for name, run in runs.items():

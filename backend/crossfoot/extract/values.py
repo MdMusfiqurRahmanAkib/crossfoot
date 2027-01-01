@@ -71,7 +71,7 @@ MONTHS = {
 _MONTH = r"(?P<mon>[A-Za-z\u00c0-\u017f]{3,10})\.?"
 DATE_PATTERNS = [
     re.compile(r"(?<!\d)(?P<y>(?:19|20)\d\d)(?P<sep>[-/.])(?P<m>\d{1,2})(?P=sep)(?P<d>\d\d(?=\d\d:\d\d)|\d{1,2}(?!\d))"),
-    re.compile(r"(?<![\d.,/-])(?P<a>\d{1,2})(?P<sep>[-/.])(?P<b>\d{1,2})(?P=sep)(?P<y>(?:19|20)\d\d(?=\d{1,2}:\d\d)|(?:(?:19|20)\d\d|\d\d)(?![\d,]|[-/.]\d))"),
+    re.compile(r"(?<![\d.,/-])(?P<a>\d{1,2})(?P<sep>[-/.])(?P<b>\d{1,2})(?P=sep)(?P<y>(?:19|20)\d\d(?=\d{1,2}:\d\d)|(?:(?:19|20)\d\d|\d\d)(?!\d|[-/.,]\d))"),
     re.compile(rf"(?<!\d)(?P<d>\d{{1,2}})(?:st|nd|rd|th|\.)?[\s\-/,]*(?:de\s)?{_MONTH}[\s\-/,']*(?:de\s)?(?P<y>(?:19|20)\d\d|\d\d)(?!\d)"),
     re.compile(rf"(?<![A-Za-z]){_MONTH}\s*(?P<d>\d{{1,2}})(?:st|nd|rd|th)?\s*,?\s*(?P<y>(?:19|20)\d\d)(?!\d)"),
 ]  # fmt: skip
@@ -182,12 +182,11 @@ def day_first_evidence(texts, currency: str | None, us_paper: bool = False) -> t
     """Is 03/04 the third of April? Returns the answer and how we know: seen | currency | none.
 
     "seen" means another date in the document settles it, "none" that a person should look."""
-    dmy = mdy = 0
-    for t in texts:
-        for m in DATE_PATTERNS[1].finditer(t):
-            a, b = int(m["a"]), int(m["b"])
-            dmy += a > 12 >= b
-            mdy += b > 12 >= a
+    found = [m for t in texts for m in DATE_PATTERNS[1].finditer(t)]
+    # a bank sort code such as 20-10-33 looks like a date with a short year, so full years win
+    found = [m for m in found if len(m["y"]) == 4] or found
+    dmy = sum(int(m["a"]) > 12 >= int(m["b"]) for m in found)
+    mdy = sum(int(m["b"]) > 12 >= int(m["a"]) for m in found)
     if dmy != mdy:
         return dmy > mdy, "seen"
     if us_paper:  # US Letter: month first is likely, whatever the currency, but not certain

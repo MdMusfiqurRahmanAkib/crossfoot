@@ -88,6 +88,14 @@ def test_day_month_order_comes_from_evidence(texts, currency, expected):
     assert day_first_evidence(texts, currency) == expected
 
 
+def test_a_sort_code_is_no_evidence_about_dates():
+    assert day_first_evidence(["Invoice Date 10/06/2025", "Due 11/20/2025", "sort code 20-10-33"], "GBP") == (False, "seen")
+
+
+def test_date_followed_by_a_comma():
+    assert [d.raw for d in find_dates("Due 13/04/2025, PO 88")] == ["13/04/2025"]
+
+
 def test_us_paper_overrules_the_currency_but_settles_nothing():
     assert day_first_evidence(["03/04/2024"], "GBP", us_paper=True) == (False, "none")
     assert day_first_evidence(["25/04/2024"], "GBP", us_paper=True) == (True, "seen")
