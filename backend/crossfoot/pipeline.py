@@ -24,6 +24,8 @@ from .reconcile import reconcile, summarise
 
 log = logging.getLogger(__name__)
 
+FINISH = -1  # documents that only need their last steps go before unread ones, so results appear early
+
 
 def run(job: Job) -> None:
     if job.kind == "reconcile":
@@ -151,14 +153,14 @@ def _read_sheet(doc: dict, t: float) -> None:
             detail=f"{len(names)} sheet{'s' if len(names) != 1 else ''}: {', '.join(names)[:200]}",
             ms=_ms(t),
         )
-        queue.enqueue(conn, "extract", doc["id"], {"run": doc["run"]})
+        queue.enqueue(conn, "extract", doc["id"], {"run": doc["run"]}, priority=FINISH)
 
 
 def _extract_if_complete(doc: dict) -> None:
     with connect() as conn:
         n = conn.execute("SELECT count(*) AS n FROM pages WHERE document_id = %s", (doc["id"],)).fetchone()["n"]
         if n >= doc["page_count"]:
-            queue.enqueue(conn, "extract", doc["id"], {"run": doc["run"]})
+            queue.enqueue(conn, "extract", doc["id"], {"run": doc["run"]}, priority=FINISH)
 
 
 def _extract(doc: dict, job: Job) -> None:
@@ -183,7 +185,7 @@ def _extract(doc: dict, job: Job) -> None:
         store.replace_records(conn, doc["id"], records)
         store.set_status(conn, doc["id"], "indexing")
         store.event(conn, doc["id"], doc["run"], "extract", detail=f"{len(records)} record{'s' if len(records) != 1 else ''}", ms=ms)
-        queue.enqueue(conn, "index", doc["id"], {"run": doc["run"]})
+        queue.enqueue(conn, "index", doc["id"], {"run": doc["run"]}, priority=FINISH)
 
 
 def _sheet_records(doc: dict):

@@ -25,7 +25,7 @@ from sklearn.linear_model import LogisticRegression
 
 from crossfoot.extract import labels
 from crossfoot.extract.candidates import FIELD_TYPE, Context
-from crossfoot.extract.ranker import MODEL_PATH, Ranker, _by_value, _logit
+from crossfoot.extract.ranker import MODEL_PATH, Ranker, _by_value, _logit, rival
 from crossfoot.ingest import sheets
 from crossfoot.ingest.pdf import count_pages, read_pages
 
@@ -73,6 +73,11 @@ def collect(docs):
     return [(Context(pages), gold, fold) for pages, gold, fold in docs if pages[0].words]
 
 
+def weight_of(gold: dict) -> float:
+    """Real documents are outnumbered seven to one. Receipts carry three labels, invoices seven."""
+    return 4.0 if len(gold) < len(FIELDS) else 1.0
+
+
 def value_of(c):
     return c.value.isoformat() if hasattr(c.value, "isoformat") else c.value
 
@@ -103,18 +108,20 @@ def constraints(field: str, width: int) -> list[int]:
 
 
 def fit(docs, field):
-    X, y = [], []
+    X, y, w = [], [], []
     for ctx, gold, _ in docs:
         if field not in gold:
             continue
+        weight = weight_of(gold)
         for c in getattr(ctx, POOL[FIELD_TYPE[field]]):
             X.append(c.features)
             y.append(gold[field] is not None and same(field, value_of(c), gold[field]))
+            w.append(weight)
     model = HistGradientBoostingClassifier(
         max_iter=140, learning_rate=0.1, max_leaf_nodes=12, min_samples_leaf=12, l2_regularization=1.0, random_state=0,
         monotonic_cst=constraints(field, len(X[0])),
     )  # fmt: skip
-    return export(model.fit(np.asarray(X, dtype=float), np.asarray(y))), len(y), sum(y)
+    return export(model.fit(np.asarray(X, dtype=float), np.asarray(y), sample_weight=w)), len(y), sum(y)
 
 
 def outcomes(docs, field, model: dict):
@@ -126,9 +133,10 @@ def outcomes(docs, field, model: dict):
         cands = getattr(ctx, POOL[FIELD_TYPE[field]])
         ranked = _by_value(cands, probe.score(field, cands))
         if ranked:
-            first, second = ranked[0][1], ranked[1][1] if len(ranked) > 1 else 0.001
+            other = rival(ranked)
+            first, second = ranked[0][1], other[1] if other else 0.001
             right = gold[field] is not None and same(field, value_of(ranked[0][0]), gold[field])
-            yield [_logit(first), _logit(first) - _logit(second)], right
+            yield [_logit(first), _logit(first) - _logit(second)], right, "receipt" if len(gold) < len(FIELDS) else "invoice"
 
 
 def export(model) -> dict:
@@ -161,18 +169,21 @@ def main():
     docs = collect(synthetic(a.docs, 11)) + collect(receipts(shops, a.sroie, a.cache))
     print(f"{len(docs)} training documents, {len(shops)} of them real receipts, read in {time.time() - started:.0f} s")
 
-    spec = {"version": time.strftime("%Y-%m-%d"), "fields": {}, "calibration": {}}
+    spec = {"version": time.strftime("%Y-%m-%d"), "fields": {}, "calibration": {"invoice": {}, "receipt": {}}}
     for field in FIELDS:
-        margins, right = [], []
+        seen = {"invoice": [], "receipt": []}
         for k in range(FOLDS):
             model, _, _ = fit([d for d in docs if d[2] != k], field)
-            for m, r in outcomes([d for d in docs if d[2] == k], field, model):
-                margins.append(m)
-                right.append(r)
-        lr = LogisticRegression(C=1.0).fit(margins, right)
-        spec["calibration"][field] = [round(float(v), 5) for v in (*lr.coef_[0], lr.intercept_[0])]
+            for margin, right, kind in outcomes([d for d in docs if d[2] == k], field, model):
+                seen[kind].append((margin, right))
+        for kind, pairs in seen.items():
+            if pairs:
+                pairs = [*pairs, ([0.0, 0.0], True), ([0.0, 0.0], False)]  # keeps a perfect fold finite
+                lr = LogisticRegression(C=1.0).fit([m for m, _ in pairs], [r for _, r in pairs])
+                spec["calibration"][kind][field] = [round(float(v), 5) for v in (*lr.coef_[0], lr.intercept_[0])]
+        top = ", ".join(f"{kind}s {np.mean([r for _, r in pairs]):.3f}" for kind, pairs in seen.items() if pairs)
         spec["fields"][field], n, positive = fit(docs, field)
-        print(f"{field:15s} {n:7d} candidates, {positive:5d} positive, out-of-fold top-1 {np.mean(right):.3f}", flush=True)
+        print(f"{field:15s} {n:7d} candidates, {positive:5d} positive, out-of-fold top-1: {top}", flush=True)
 
     a.out.parent.mkdir(exist_ok=True)
     with gzip.GzipFile(a.out, "wb", mtime=0) as f:

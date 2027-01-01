@@ -65,14 +65,16 @@ class Ranker:
             return np.zeros(0)
         return self.models[field].predict(np.asarray([c.features for c in cands], dtype=float))
 
-    def confidence(self, field: str, first: float, second: float) -> float:
-        a, b, c = self.calibration.get(field, (1.0, 0.0, 0.0))
+    def confidence(self, field: str, first: float, second: float, kind: str = "invoice") -> float:
+        """Receipts have their own curves. Their layouts vary more, so equal scores mean less."""
+        table = self.calibration.get("receipt" if kind == "receipt" else "invoice", {})
+        a, b, c = table.get(field) or self.calibration.get("invoice", {}).get(field) or (1.0, 0.0, 0.0)
         z = a * _logit(first) + b * (_logit(first) - _logit(second)) + c
         return 1 / (1 + math.exp(-z))
 
-    def pick(self, field: str, cands: list[Candidate]) -> Choice | None:
+    def pick(self, field: str, cands: list[Candidate], kind: str = "invoice") -> Choice | None:
         ranked = _by_value(cands, self.score(field, cands))
-        return self._choice(field, ranked, 0) if ranked else None
+        return self._choice(field, ranked, 0, kind) if ranked else None
 
     def pick_amounts(self, ctx: Context) -> dict[str, Choice]:
         """Choose subtotal, tax and total together.
@@ -104,7 +106,7 @@ class Ranker:
                     total += CONSISTENCY_BONUS
             if total > best_score:
                 best, best_score = combo, total
-        out = {f: self._choice(f, ranked[f], o[0]) for f, o in zip(AMOUNT_FIELDS, best) if o}
+        out = {f: self._choice(f, ranked[f], o[0], ctx.kind) for f, o in zip(AMOUNT_FIELDS, best) if o}
         self._prefer_rounded(ctx, out, ranked["total"])
         return out
 
@@ -130,11 +132,21 @@ class Ranker:
                 )
                 return
 
-    def _choice(self, field: str, ranked, at: int) -> Choice:
+    def _choice(self, field: str, ranked, at: int, kind: str) -> Choice:
         cand, score = ranked[at]
-        rest = [r for i, r in enumerate(ranked) if i != at]
-        second = rest[0][1] if rest else 0.001
-        return Choice(cand, score, self.confidence(field, score, second), rest[0][0] if rest else None)
+        other = rival(ranked, at)
+        return Choice(cand, score, self.confidence(field, score, other[1] if other else 0.001, kind), other[0] if other else None)
+
+
+def rival(ranked, at: int = 0):
+    """The best candidate that contradicts the chosen one. "Oakfield" and "Oakfield Trading Ltd"
+    at the same spot are two lengths of one answer, not two answers."""
+    chosen = ranked[at][0]
+    for i, (c, s) in enumerate(ranked):
+        nested = isinstance(c.value, str) and c.page == chosen.page and (c.value in chosen.value or chosen.value in c.value)
+        if i != at and not (nested and abs(c.line - chosen.line) <= 2):
+            return c, s
+    return None
 
 
 def _by_value(cands: list[Candidate], scores) -> list[tuple[Candidate, float]]:

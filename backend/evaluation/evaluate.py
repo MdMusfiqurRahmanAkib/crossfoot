@@ -577,14 +577,14 @@ def main():
 
     runs = {
         "supplier_invoices": lambda: real_invoices(api, a.invoices),
-        "generated_digital": lambda: generated(api, 240, False, 9201),
-        "spreadsheets": lambda: spreadsheets(api, 9202),
-        "broken_files": lambda: broken(api, 9203),
-        "cross_check": lambda: cross_check(api, 12, 9204),
-        "search": lambda: searching(api, 9205),
-        "long_pdf": lambda: long_pdf(api, 1000, 9206),
-        "generated_scans": lambda: generated(api, 120, True, 9207),
-        "long_scanned_pdf": lambda: long_pdf(api, 0, 9208, scanned=100),
+        "generated_digital": lambda: generated(api, 240, False, 9301),
+        "spreadsheets": lambda: spreadsheets(api, 9302),
+        "broken_files": lambda: broken(api, 9303),
+        "cross_check": lambda: cross_check(api, 12, 9304),
+        "search": lambda: searching(api, 9305),
+        "long_pdf": lambda: long_pdf(api, 1000, 9306),
+        "generated_scans": lambda: generated(api, 120, True, 9307),
+        "long_scanned_pdf": lambda: long_pdf(api, 0, 9308, scanned=100),
         "receipts": lambda: receipts(api, a.sroie),
     }
     for name, run in runs.items():

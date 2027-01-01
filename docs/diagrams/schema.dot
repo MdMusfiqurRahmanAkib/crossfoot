@@ -1,0 +1,58 @@
+// dot -Tsvg schema.dot -o schema.svg
+digraph schema {
+  graph [rankdir=LR, nodesep=0.35, ranksep=0.9, fontname="Helvetica", bgcolor=white, pad=0.2]
+  node  [shape=plain, fontname="Helvetica", fontsize=11]
+  edge  [fontname="Helvetica", fontsize=9, arrowhead=none, arrowtail=crow, dir=both, penwidth=0.9]
+
+  documents [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3">
+    <tr><td align="left" port="id" sides="B" border="1"><b>documents</b></td></tr>
+    <tr><td align="left">id uuid PK</td></tr><tr><td align="left">batch_id uuid</td></tr><tr><td align="left">filename, media, size_bytes</td></tr>
+    <tr><td align="left">sha256 unique</td></tr><tr><td align="left">status, run</td></tr><tr><td align="left">page_count</td></tr><tr><td align="left">error_code, error_message</td></tr>
+    <tr><td align="left">created, started, finished</td></tr></table>>]
+  pages [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3">
+    <tr><td align="left" port="id" sides="B" border="1"><b>pages</b></td></tr>
+    <tr><td align="left">document_id, number PK</td></tr><tr><td align="left">status, source (text, ocr, sheet)</td></tr><tr><td align="left">text</td></tr>
+    <tr><td align="left">layout jsonb (words or cells)</td></tr><tr><td align="left">confidence, angle, notes</td></tr><tr><td align="left">error, read_ms</td></tr></table>>]
+  records [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3">
+    <tr><td align="left" port="id" sides="B" border="1"><b>records</b></td></tr>
+    <tr><td align="left">id uuid PK</td></tr><tr><td align="left">document_id, position unique</td></tr><tr><td align="left">kind, page_from, page_to</td></tr>
+    <tr><td align="left">invoice_number, invoice_date</td></tr><tr><td align="left">supplier_name, customer_name</td></tr><tr><td align="left">subtotal, tax, total numeric(18,4)</td></tr>
+    <tr><td align="left">currency char(3)</td></tr><tr><td align="left">number_key, supplier_key</td></tr><tr><td align="left">evidence jsonb (per field)</td></tr>
+    <tr><td align="left">status, version</td></tr><tr><td align="left">approved_by, approved_at</td></tr></table>>]
+  line_items [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3">
+    <tr><td align="left" port="id" sides="B" border="1"><b>line_items</b></td></tr>
+    <tr><td align="left">record_id, position PK</td></tr><tr><td align="left">description</td></tr><tr><td align="left">quantity, unit_price, amount</td></tr><tr><td align="left">page, box</td></tr></table>>]
+  issues [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3">
+    <tr><td align="left" port="id" sides="B" border="1"><b>issues</b></td></tr>
+    <tr><td align="left">record_id</td></tr><tr><td align="left">rule, severity, field</td></tr><tr><td align="left">message, expected, found</td></tr><tr><td align="left">related_record</td></tr></table>>]
+  corrections [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3">
+    <tr><td align="left" port="id" sides="B" border="1"><b>corrections</b></td></tr>
+    <tr><td align="left">record_id, field</td></tr><tr><td align="left">old_value, new_value</td></tr><tr><td align="left">reviewer, note, at</td></tr></table>>]
+  chunks [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3">
+    <tr><td align="left" port="id" sides="B" border="1"><b>chunks</b></td></tr>
+    <tr><td align="left">document_id, record_id, page</td></tr><tr><td align="left">text, tsv (GIN)</td></tr><tr><td align="left">embedding vector(384) (HNSW)</td></tr></table>>]
+  events [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3">
+    <tr><td align="left" port="id" sides="B" border="1"><b>events</b></td></tr>
+    <tr><td align="left">document_id, run</td></tr><tr><td align="left">stage, outcome, detail, ms, at</td></tr></table>>]
+  jobs [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3">
+    <tr><td align="left" port="id" sides="B" border="1"><b>jobs</b></td></tr>
+    <tr><td align="left">kind, document_id, payload</td></tr><tr><td align="left">status, priority, attempts</td></tr><tr><td align="left">run_after, leased_until, worker</td></tr><tr><td align="left">last_error</td></tr></table>>]
+  reconciliations [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3">
+    <tr><td align="left" port="id" sides="B" border="1"><b>reconciliations</b></td></tr>
+    <tr><td align="left">id uuid PK, name</td></tr><tr><td align="left">left_documents uuid[]</td></tr><tr><td align="left">right_documents uuid[]</td></tr><tr><td align="left">tolerance, status, summary</td></tr></table>>]
+  rows [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3">
+    <tr><td align="left" port="id" sides="B" border="1"><b>reconciliation_rows</b></td></tr>
+    <tr><td align="left">reconciliation_id, position PK</td></tr><tr><td align="left">status, score</td></tr><tr><td align="left">left_record, right_record</td></tr><tr><td align="left">differences jsonb, note</td></tr></table>>]
+
+  documents -> pages   [arrowtail=none, arrowhead=crow]
+  documents -> records [arrowtail=none, arrowhead=crow]
+  documents -> events  [arrowtail=none, arrowhead=crow]
+  documents -> jobs    [arrowtail=none, arrowhead=crow]
+  records -> line_items  [arrowtail=none, arrowhead=crow]
+  records -> issues      [arrowtail=none, arrowhead=crow]
+  records -> corrections [arrowtail=none, arrowhead=crow]
+  records -> chunks      [arrowtail=none, arrowhead=crow]
+  records -> rows        [arrowtail=none, arrowhead=crow]
+  reconciliations -> rows [arrowtail=none, arrowhead=crow]
+  { rank=same; documents; reconciliations }
+}

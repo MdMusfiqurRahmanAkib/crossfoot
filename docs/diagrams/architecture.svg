@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 640" font-family="Helvetica, Arial, sans-serif" font-size="14">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9" fill="none" stroke="#000" stroke-width="1.4"/></marker>
+    <style>
+      .b { fill: #fff; stroke: #000; stroke-width: 1.3 }
+      .i { fill: #fff; stroke: #000; stroke-width: .8 }
+      .l { fill: none; stroke: #000; stroke-width: 1.2; marker-end: url(#a) }
+      .ll { fill: none; stroke: #000; stroke-width: 1.2; marker-start: url(#a); marker-end: url(#a) }
+      .h { font-weight: bold; font-size: 15px }
+      .s { font-size: 12.5px }
+    </style>
+  </defs>
+  <rect width="1040" height="640" fill="#fff"/>
+
+  <!-- front -->
+  <rect class="b" x="30" y="40" width="190" height="92"/>
+  <text class="h" x="46" y="66">Web interface</text>
+  <text class="s" x="46" y="88">React, served by nginx</text>
+  <text class="s" x="46" y="106">upload, review, search,</text>
+  <text class="s" x="46" y="122">cross-check</text>
+
+  <path class="ll" d="M220 86 H338"/>
+  <text class="s" x="238" y="78">REST, JSON</text>
+
+  <rect class="b" x="340" y="40" width="200" height="92"/>
+  <text class="h" x="356" y="66">API</text>
+  <text class="s" x="356" y="88">FastAPI. Accepts files, answers</text>
+  <text class="s" x="356" y="106">queries, records corrections.</text>
+  <text class="s" x="356" y="122">Never runs OCR itself.</text>
+
+  <!-- files -->
+  <path class="l" d="M540 86 H708"/>
+  <text class="s" x="556" y="78">store original by hash</text>
+  <path class="b" d="M710 52 v68 a95 12 0 0 0 190 0 v-68"/>
+  <ellipse class="b" cx="805" cy="52" rx="95" ry="12"/>
+  <text class="h" x="805" y="92" text-anchor="middle">File store</text>
+  <text class="s" x="805" y="111" text-anchor="middle">original documents</text>
+
+  <!-- database -->
+  <path class="ll" d="M440 132 V218"/>
+  <text class="s" x="450" y="172">document row and first job</text>
+  <text class="s" x="450" y="188">in one transaction</text>
+
+  <path class="b" d="M30 236 v176 a255 16 0 0 0 510 0 v-176"/>
+  <ellipse class="b" cx="285" cy="236" rx="255" ry="16"/>
+  <text class="h" x="285" y="276" text-anchor="middle">PostgreSQL 16</text>
+  <rect class="i" x="52" y="292" width="148" height="104"/>
+  <text x="64" y="312" font-weight="bold" class="s">Queue</text>
+  <text class="s" x="64" y="332">jobs, with leases,</text>
+  <text class="s" x="64" y="349">retries and a place</text>
+  <text class="s" x="64" y="366">for dead ones</text>
+  <rect class="i" x="211" y="292" width="148" height="104"/>
+  <text x="223" y="312" font-weight="bold" class="s">Results</text>
+  <text class="s" x="223" y="332">documents, pages,</text>
+  <text class="s" x="223" y="349">records, lines, issues,</text>
+  <text class="s" x="223" y="366">corrections, history,</text>
+  <text class="s" x="223" y="383">cross-checks</text>
+  <rect class="i" x="370" y="292" width="148" height="104"/>
+  <text x="382" y="312" font-weight="bold" class="s">Search</text>
+  <text class="s" x="382" y="332">full text index,</text>
+  <text class="s" x="382" y="349">trigrams, pgvector</text>
+
+  <!-- workers -->
+  <rect class="b" x="620" y="206" width="390" height="268"/>
+  <text class="h" x="638" y="232">Workers, one process per core</text>
+  <path class="ll" d="M540 330 H618"/>
+  <text class="s" x="550" y="304">claim a job,</text>
+  <text class="s" x="550" y="320">save results</text>
+  <path class="l" d="M805 132 V204"/>
+  <text class="s" x="815" y="174">read original</text>
+
+  <g>
+    <rect class="i" x="638" y="246" width="354" height="42"/>
+    <text class="s" x="650" y="264"><tspan font-weight="bold">Inspect</tspan>  What is it really, how many pages? Cut into</text>
+    <text class="s" x="650" y="280">page ranges, one job each.</text>
+    <rect class="i" x="638" y="302" width="354" height="42"/>
+    <text class="s" x="650" y="320"><tspan font-weight="bold">Read</tspan>  PDFium for digital pages, PP-OCR for scans,</text>
+    <text class="s" x="650" y="336">openpyxl and xlrd for sheets. Output: words with boxes.</text>
+    <rect class="i" x="638" y="358" width="354" height="42"/>
+    <text class="s" x="650" y="376"><tspan font-weight="bold">Extract</tspan>  Split into invoices, pick fields among printed</text>
+    <text class="s" x="650" y="392">candidates, read lines, run the checks.</text>
+    <rect class="i" x="638" y="414" width="354" height="42"/>
+    <text class="s" x="650" y="432"><tspan font-weight="bold">Index</tspan>  Embed passages with MiniLM on the same</text>
+    <text class="s" x="650" y="448">machine.</text>
+  </g>
+  <path class="l" d="M815 288 V301"/><path class="l" d="M815 344 V357"/><path class="l" d="M815 400 V413"/>
+
+  <!-- optional model -->
+  <path class="ll" stroke-dasharray="5 4" d="M815 476 V528"/>
+  <text class="s" x="825" y="500">only for records that are incomplete,</text>
+  <text class="s" x="825" y="516">uncertain or do not add up</text>
+  <rect class="b" stroke-dasharray="5 4" x="700" y="530" width="230" height="76"/>
+  <text class="h" x="716" y="555">Language model, optional</text>
+  <text class="s" x="716" y="576">Anthropic, OpenAI or a local server.</text>
+  <text class="s" x="716" y="593">Answers must quote the document.</text>
+</svg>

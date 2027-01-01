@@ -49,8 +49,10 @@ ADDRESS = re.compile(
 
 _NEXT_LABEL = re.compile(r"\s+(?=[A-Za-z.]+(?:\s[A-Za-z.]+)?\s?:)")  # "Sanjay Date: 31/12" is a name, then a label
 _TITLE = re.compile(r"\b(?:invoices?|receipts?|rechnung|facture|factuur|statement)\b", re.I)
+LEGAL = re.compile(r"\b(?:ltd|limited|llc|inc|corp|gmbh|ag|kg|bhd|s/b|plc|llp|b\.?v|n\.?v|sarl|sas|srl|spa)\b\.?\)?$", re.I)
+_CHATTER = re.compile(r"\b(?:thank|thanks|tq|welcome|please|visit|again|shopping|your|you|have a|goods sold|refund|exchange)\b", re.I)
 # "AEON CO. (M) BHD (126926-H)": the company number is not part of the name
-_REGISTRATION = re.compile(r"\s*(?:\(\s*(?=[^)]*\d{3})[\w\s./:-]{4,24}\)?|\b\d{5,8}\s?-\s?[A-Z])\s*$")
+_REGISTRATION = re.compile(r"\s*(?:\(\s*(?=[^)]*\d{3})[\w\s./:-]{4,24}\)?\s*$|\b\d{5,8}\s?-\s?[A-Z]\b.*$)")
 _TITLE_TAIL = re.compile(r"\s+(?:tax |sales |cash |simplified )?(?:invoice|receipt|bill)$", re.I)
 
 
@@ -87,6 +89,16 @@ class Context:
         self.squashed = re.sub(r"[^a-z0-9]", "", self.folded)
         hosts = re.findall(r"(?:@|www\.|https?://)([a-z0-9-]+)", self.folded)
         self.hosts = [h.replace("-", "") for h in hosts if len(h) > 3]
+
+    @cached_property
+    def kind(self) -> str:
+        top = " ".join(ln.text for ln in self.pages[0].lines[:12]).lower()
+        if re.search(r"credit (note|memo)|gutschrift|note de cr[eé]dit|creditnota", top):
+            return "credit_note"
+        first = self.pages[0]
+        cues = len(re.findall(r"\b(cash|change|tendered|cashier|receipt|thank you|approval code|member)\b", self.folded))
+        narrow = first.height > 1.6 * first.width and len(self.pages) == 1
+        return "receipt" if cues >= 3 or (cues >= 1 and narrow) else "invoice"
 
     # ------------------------------------------------------------ label evidence
 
@@ -291,7 +303,7 @@ class Context:
             letters = sum(ch.isalpha() for ch in value)
             if letters < 3 or letters < 0.5 * len(value.replace(" ", "")) or len(value) > 90:
                 continue
-            if labels.is_heading_word(value) or _TITLE.search(value) or find_dates(value):
+            if labels.is_heading_word(value) or _TITLE.search(value) or _CHATTER.search(value) or find_dates(value):
                 continue
             begin = text.index(value, start)
             box = _box(cell, begin, begin + len(value))
@@ -300,17 +312,31 @@ class Context:
             c.features = self._name_features(page, cell, value, before, box)
             out.append(c)
 
-            # a long company name wrapped over two lines, only looked for in the letterhead
-            if cell.line < 8 and not SUFFIX.search(value) and cell.line + 1 < len(page.lines):
-                for below in page.lines[cell.line + 1].cells:
-                    if abs(_mid(below) - _mid(cell)) < 0.12 * page.width and SUFFIX.search(below.text) and len(below.text) < 40:
-                        if re.search(r"\d{3}", below.text) or labels.find(below.text):
-                            continue
-                        joined = f"{value} {below.text.strip(' :,')}"
-                        jbox = (min(box[0], below.x0), box[1], max(box[2], below.x1), below.y1)
-                        j = Candidate(joined, joined, page.number, cell.line, jbox, min(cell.conf, below.conf))
-                        j.features = self._name_features(page, cell, joined, before, jbox)
-                        out.append(j)
+            if cell.line < 8 and not LEGAL.search(value):
+                self._wrapped_names(out, page, cell, value, before, box)
+
+    def _wrapped_names(self, out, page: Page, cell: Cell, value: str, before: str, box) -> None:
+        """A letterhead name that runs over two or three lines. Each longer version is offered as a
+        candidate of its own, and the ranker decides where the name ends."""
+        conf = cell.conf
+        for down in (1, 2):
+            if cell.line + down >= len(page.lines):
+                return
+            below = min(page.lines[cell.line + down].cells, key=lambda c: abs(_mid(c) - _mid(cell)))
+            text = _REGISTRATION.sub("", below.text).strip(" :,")
+            if abs(_mid(below) - _mid(cell)) > 0.15 * page.width or len(text) > 40 or re.search(r"\d{2}", text) or _CHATTER.search(text):
+                return
+            if labels.find(text) and not SUFFIX.search(text):
+                return
+            value = f"{value} {text}"
+            box = (min(box[0], below.x0), box[1], max(box[2], below.x1), below.y1)
+            conf = min(conf, below.conf)
+            if SUFFIX.search(text):
+                c = Candidate(value, value, page.number, cell.line, box, conf)
+                c.features = self._name_features(page, cell, value, before, box)
+                out.append(c)
+            if LEGAL.search(text):
+                return
 
     def _name_features(self, page, cell, value, before, box) -> list[float]:
         words = value.split()

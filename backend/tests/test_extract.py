@@ -221,4 +221,17 @@ def test_json_trees_match_scikit_learn():
 
 
 def test_model_covers_every_field():
-    assert set(ranker().models) == set(ranker().calibration) == {*FIELDS} - {"currency"}
+    fields = {*FIELDS} - {"currency"}
+    assert set(ranker().models) == fields == set(ranker().calibration["invoice"])
+    assert {"supplier_name", "invoice_date", "total"} <= set(ranker().calibration["receipt"])
+
+
+def test_two_lengths_of_one_name_are_not_rivals():
+    from crossfoot.extract.candidates import Candidate
+    from crossfoot.extract.ranker import rival
+
+    def c(value, line):
+        return Candidate(value, value, 1, line, (0, 0, 1, 1), 1.0)
+
+    ranked = [(c("Oakfield Trading Ltd", 0), 0.6), (c("Oakfield", 0), 0.5), (c("Granite Group", 7), 0.2)]
+    assert rival(ranked)[0].value == "Granite Group"

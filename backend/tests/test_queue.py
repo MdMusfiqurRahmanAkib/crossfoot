@@ -45,6 +45,14 @@ def test_first_slice_of_a_new_file_overtakes_a_long_one(db):
     assert {"small": 0} in order[:2]
 
 
+def test_documents_are_finished_before_new_ones_are_started(db, send, invoice, client):
+    send(*[(f"{k}.pdf", invoice(seed=k)[1]) for k in range(1, 5)])
+    while client.get("/api/stats").json()["in_progress"] == 4:
+        assert worker.work_once("w")
+    waiting = [d["status"] for d in client.get("/api/documents").json()["items"]]
+    assert waiting.count("done") == 1 and "extracting" not in waiting
+
+
 def test_an_expired_lease_is_claimed_again_and_marked_lost(db):
     add(db)
     with db() as c:

@@ -84,15 +84,14 @@ def extract_pages(pages: list[Page]) -> list[Record]:
 
 def extract_record(pages: list[Page]) -> Record | None:
     ctx = Context(pages)
-    kind = _kind(ctx)
-    rec = Record(kind, pages[0].number, pages[-1].number, {f: Field() for f in FIELDS})
+    rec = Record(ctx.kind, pages[0].number, pages[-1].number, {f: Field() for f in FIELDS})
 
     r = ranker()
     picks: dict[str, Choice | None] = {
-        "invoice_number": r.pick("invoice_number", ctx.ids),
-        "invoice_date": r.pick("invoice_date", ctx.dates),
-        "supplier_name": r.pick("supplier_name", ctx.names),
-        "customer_name": r.pick("customer_name", ctx.names),
+        "invoice_number": r.pick("invoice_number", ctx.ids, ctx.kind),
+        "invoice_date": r.pick("invoice_date", ctx.dates, ctx.kind),
+        "supplier_name": r.pick("supplier_name", ctx.names, ctx.kind),
+        "customer_name": r.pick("customer_name", ctx.names, ctx.kind),
         **r.pick_amounts(ctx),
     }
     a, b = picks["supplier_name"], picks["customer_name"]
@@ -142,16 +141,6 @@ def _currency(ctx: Context) -> Field:
     if ctx.currency_raw:
         return Field(raw=ctx.currency_raw, guess="USD", source="ranker", note="a bare $ does not say which dollar")
     return Field()
-
-
-def _kind(ctx: Context) -> str:
-    top = " ".join(ln.text for ln in ctx.pages[0].lines[:12]).lower()
-    if re.search(r"credit (note|memo)|gutschrift|note de cr[eé]dit|creditnota", top):
-        return "credit_note"
-    first = ctx.pages[0]
-    cues = len(re.findall(r"\b(cash|change|tendered|cashier|receipt|thank you|approval code|member)\b", ctx.folded))
-    narrow = first.height > 1.6 * first.width and len(ctx.pages) == 1
-    return "receipt" if cues >= 3 or (cues >= 1 and narrow) else "invoice"
 
 
 def _extras(ctx: Context) -> dict[str, Decimal]:

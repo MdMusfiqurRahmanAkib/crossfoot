@@ -1,0 +1,108 @@
+# Crossfoot
+
+Reads invoices, receipts and registers from PDF, scans, photos, Excel and CSV. Pulls out the figures, checks that they add up, compares one set of documents with another, and makes all of it searchable.
+
+To *crossfoot* is an accounting term: add a table down and across, and see whether both ways give the same total. That is the job here.
+
+![A reviewer checking an invoice whose total is wrong](docs/screens/review.png)
+
+- **It does not make up values.** Fields are chosen from what is printed on the page. What is missing or unclear stays empty and is shown to a person, with a suggestion if there is one.
+- **Every figure can be traced.** Click a field and the page shows where it was read.
+- **One file can hold many invoices.** A PDF of LONG_PAGES pages with LONG_INVOICES invoices is split and read in LONG_SECONDS seconds on two cores.
+- **PDF against PDF, PDF against Excel.** Two sets of documents are compared row by row: different amounts, mistyped numbers, missing entries.
+- **Runs on your own machine.** OCR, extraction and search need no external service. A language model can be connected for difficult pages.
+
+## Start
+
+You need [Docker](https://docs.docker.com/get-docker/) with Compose. Then:
+
+```bash
+git clone <this repository>
+cd crossfoot
+docker compose up --build
+```
+
+Open <http://localhost:8080> and drop the files from [`samples/`](samples/CONTENTS.md) on the page. API documentation is at <http://localhost:8000/api/docs> when running without Docker, or through the web port at <http://localhost:8080/api/docs>.
+
+Settings are optional. Copy `.env.example` to `.env` to change the number of workers, set an API key, or connect a language model.
+
+### Without Docker
+
+Python 3.11 or newer, Node 22, and PostgreSQL 16 with the [pgvector](https://github.com/pgvector/pgvector#installation) extension. The easiest way to get the database alone is `docker compose up db`.
+
+```bash
+cd backend
+python -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+pip install -r requirements-dev.txt
+
+cd ../frontend && npm ci && npm run build && cd ../backend
+
+uvicorn crossfoot.api.app:app                  # first terminal, serves the web page too
+python -m crossfoot.worker --processes 2       # second terminal
+```
+
+Open <http://localhost:8000>. The default database address is `postgresql://crossfoot:crossfoot@localhost:5432/crossfoot`, and `XF_DATABASE_URL` changes it.
+
+## Try this
+
+1. Upload everything in `samples/`, including `problem-files/`. The five broken files fail with five different explanations, the rest go through.
+2. Open **Review**. One invoice has a wrong total, one is a duplicate, one has no number.
+3. Open **Cross-check**. Put `march-invoices.pdf` on the left and `march-register.xlsx` on the right. Five differences were planted.
+4. **Search** for "steel for a building site". No document contains that phrase.
+
+The [walkthrough video](docs/walkthrough.mp4) shows the same round in about three minutes.
+
+## Results
+
+Measured on documents the system had not seen, with the language model off. The [evaluation report](docs/evaluation.md) has the method, every table, and what does not work well.
+
+RESULTS_TABLE
+
+![Outcome per field](docs/evaluation.png)
+
+## How it works
+
+![Architecture](docs/diagrams/architecture.svg)
+
+Files are stored by the API and read by background workers, page by page. Every reader, whether for PDF, scan or spreadsheet, produces words with positions. From there a single extractor lists all printed candidates for each field, a small trained model ranks them, and rules check the outcome. Jobs, results and the search index live in one PostgreSQL database.
+
+| Document | About |
+|---|---|
+| [Architecture](docs/architecture.md) | parts, life of a document, extraction, checks, security, scaling |
+| [Decisions](docs/decisions.md) | why not Redis, Tesseract, PyMuPDF, pandas, or a language model for everything |
+| [Database](docs/database.md) | schema and the reasons behind it |
+| [API](docs/api.md) | endpoints and examples |
+| [Evaluation](docs/evaluation.md) | measured accuracy, speed, failures |
+
+## Tests
+
+```bash
+cd backend && pytest            # needs PostgreSQL with pgvector, see XF_TEST_DATABASE_URL in tests/conftest.py
+cd frontend && npm test
+```
+
+BACKEND_TESTS backend tests cover file detection, PDF, OCR, spreadsheets, extraction, the language model step, validation, cross-checking, the queue and the API, including workers that die halfway. FRONTEND_TESTS frontend tests cover the review screen. The last results are in [`docs/test-results.txt`](docs/test-results.txt).
+
+## Layout
+
+```
+backend/crossfoot/
+  ingest/       what is this file, PDF, images, OCR, sheets
+  extract/      candidates, ranker, tables, splitting, language model
+  validate.py   the checks
+  reconcile.py  comparing two sets
+  pipeline.py   the stages, worker.py runs them, queue.py hands them out
+  api/          REST endpoints
+backend/evaluation/   generated documents, training, measuring, report
+frontend/src/         the web page
+samples/              documents to try
+```
+
+## Known limits
+
+- No user accounts. An API key protects the whole installation, and corrections are signed with whatever name was entered.
+- Latin script only for labels. The OCR model reads more than the extractor understands.
+- Supplier names that exist only as a logo are left blank.
+- Line items on till receipts are often incomplete.
+- The language model step is tested against a simulated server only. It has not been run against a live model.
