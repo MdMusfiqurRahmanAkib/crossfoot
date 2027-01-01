@@ -1,0 +1,12 @@
+.env
+storage/
+data/
+node_modules/
+dist/
+__pycache__/
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+backend/evaluation/results/_*

@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.pdf binary
+*.onnx binary
+*.gz binary
+*.xlsx binary
+*.tiff binary
+*.mp4 binary
+samples/ledger-export.csv binary
+samples/problem-files/* binary
