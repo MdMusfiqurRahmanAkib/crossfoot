@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useLayoutEffect, useRef, useState } from 'react'
 import { type DocDetail, FIELDS, type FieldName, type Issue, type Item, type RecordDetail, type RecordSummary, get, send } from '../api'
 import { Mark, MarkKey, type MarkName } from '../components/Marks'
 import { PageView, type Spot } from '../components/PageView'
@@ -309,8 +309,11 @@ function Figure({ value, show, onChange, field, label: name, id, text, hint, onF
   onKeyDown?: (e: React.KeyboardEvent<HTMLInputElement>) => void
 }) {
   const [on, setOn] = useState(false)
+  const input = useRef<HTMLInputElement>(null)
+  // swapping the text on focus drops the selection that Tab made, and typing would then append
+  useLayoutEffect(() => { if (on) input.current?.select() }, [on])
   return (
-    <input id={id} className={text ? undefined : 'num'} inputMode={text ? undefined : 'decimal'} placeholder={on ? hint : undefined} data-field={field} aria-label={name} value={on ? (value ?? '') : show(value)}
+    <input ref={input} id={id} className={text ? undefined : 'num'} inputMode={text ? undefined : 'decimal'} placeholder={on ? hint : undefined} data-field={field} aria-label={name} value={on ? (value ?? '') : show(value)}
       onFocus={() => { setOn(true); onFocus?.() }} onBlur={() => setOn(false)} onKeyDown={onKeyDown} onChange={(e) => onChange(e.target.value)} />
   )
 }

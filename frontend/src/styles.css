@@ -182,6 +182,8 @@ input[type='checkbox'] { accent-color: #000; }
   .source { position: static; max-height: 60vh; }
   .tray { flex-direction: column; align-items: flex-start; }
   .ledger { display: block; overflow-x: auto; }
+  .ledger td:first-child { min-width: 130px; }
+  .ledger td.progress { min-width: 210px; }
   .hits li { padding-right: 0; }
   .hit-total { position: static; display: block; }
 }

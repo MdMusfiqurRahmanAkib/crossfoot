@@ -63,6 +63,17 @@ test('a corrected total is sent with the version that was open, and the finding 
   expect(Object.keys(patch.body.fields)).toEqual(['total'])
 })
 
+test('tabbing into an amount and typing replaces it', async () => {
+  const user = userEvent.setup()
+  render(<RecordPage id="r1" />)
+  const total = (await screen.findByLabelText('Total, GBP')) as HTMLInputElement
+  screen.getByLabelText('Tax').focus()
+  await user.tab()
+  expect(document.activeElement).toBe(total)
+  await user.keyboard('120.00')
+  expect(total.value).toBe('120.00')
+})
+
 test('a record with open errors cannot be approved by accident', async () => {
   render(<RecordPage id="r1" />)
   expect(await screen.findByRole('button', { name: 'Approve despite the errors' })).toBeTruthy()
