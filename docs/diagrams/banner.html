@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>Crossfoot banner</title>
+<style>
+@import url('../../frontend/node_modules/@fontsource-variable/libre-franklin/index.css');
+body { margin: 0; background: #fff; color: #000; font: 400 25px/1 'Libre Franklin Variable', 'Franklin Gothic Book', Arial, sans-serif; font-variant-numeric: tabular-nums lining-nums; }
+main { box-sizing: border-box; width: 1280px; height: var(--h, 400px); padding: 0 72px; display: flex; align-items: center; justify-content: space-between; border: 2px solid #000; }
+h1 { font-size: 92px; font-weight: 740; letter-spacing: -0.035em; margin: 0 0 22px; }
+p { font-size: 27px; line-height: 1.38; margin: 0; width: 470px; }
+table { border-collapse: collapse; }
+td, th { padding: 11px 0 11px 40px; text-align: right; font-weight: 400; }
+th { font-size: 20px; }
+td:first-child, th:first-child { padding-left: 0; text-align: left; font-size: 20px; }
+tr:first-child th { border-bottom: 1.5px solid #000; }
+tr:last-child td { border-top: 1.5px solid #000; border-bottom: 5px double #000; }
+td:last-child, tr:last-child td { font-weight: 660; }
+.ring { position: relative; color: #b3141b; }
+.ring svg { position: absolute; left: 20px; top: -7px; width: 116px; height: 62px; overflow: visible; }
+</style>
+<main>
+  <div>
+    <h1>Crossfoot</h1>
+    <p>Reads invoices and receipts, checks that the figures add up, and compares one set with another.</p>
+  </div>
+  <table>
+    <tr><th></th><th>Paper</th><th>Toner</th><th>Freight</th><th>Total</th></tr>
+    <tr><td>March</td><td>1,240</td><td>380</td><td>95</td><td>1,715</td></tr>
+    <tr><td>April</td><td>1,180</td><td>410</td><td>95</td><td class="ring">1,865<svg viewBox="0 0 116 62"><path d="M88 7C58-1 14 5 6 28c-7 21 31 31 62 27 28-4 45-17 39-32C102 9 72 2 46 8" fill="none" stroke="#b3141b" stroke-width="3" stroke-linecap="round"/></svg></td></tr>
+    <tr><td>May</td><td>1,310</td><td>365</td><td>110</td><td>1,785</td></tr>
+    <tr><td>Total</td><td>3,730</td><td>1,155</td><td>300</td><td>5,185</td></tr>
+  </table>
+</main>

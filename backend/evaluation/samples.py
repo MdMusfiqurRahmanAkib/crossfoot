@@ -3,7 +3,7 @@
     python -m evaluation.samples ../samples
 
 Every company and figure is invented. The pile contains planted problems, listed in
-samples/CONTENTS.md, so there is something for validation and cross-checking to find.
+samples/README.md, so there is something for validation and cross-checking to find.
 """
 
 from __future__ import annotations
@@ -248,7 +248,7 @@ def build(out: Path) -> None:
     (bad / "damaged.xlsx").write_bytes((out / "march-register.xlsx").read_bytes()[:3000])
     (bad / "locked.pdf").write_bytes(locked_pdf())
 
-    (out / "CONTENTS.md").write_text(
+    (out / "README.md").write_text(
         f"""# Sample documents
 
 Invented companies, invented figures. Rebuild with `python -m evaluation.samples ../samples` from `backend/`.
